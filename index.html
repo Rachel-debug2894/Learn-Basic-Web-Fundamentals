@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Trio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #3a86ff;
+        --secondary: #ff006e;
+        --accent: #8338ec;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --success: #38b000;
+      }
+
+      body {
+        font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      .navbar {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        position: relative;
+        margin: 0 10px;
+      }
+header h2{
+  margin: 0;
+}
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #4cc9f0, #4361ee, #3a0ca3);
+        color: white;
+        padding: 120px 0 100px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,112C96,96,192,64,288,64C384,64,480,96,576,117.3C672,139,768,149,864,138.7C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-weight: 800;
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-hero {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-hero:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 50px;
+        padding-bottom: 15px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary);
+        border-radius: 2px;
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+        color: var(--accent);
+      }
+
+      .course-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+        height: 100%;
+        border: none;
+        background: white;
+      }
+
+      .course-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .course-img {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .course-img::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom right,
+          rgba(0, 0, 0, 0.3),
+          rgba(0, 0, 0, 0.1)
+        );
+      }
+
+      .course-content {
+        padding: 25px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        border: none;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: #2a75ff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(58, 134, 255, 0.4);
+      }
+
+      .footer {
+        background: linear-gradient(to right, #212529, #343a40);
+        color: white;
+        padding: 70px 0 20px;
+      }
+
+      .social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin-right: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .social-icon:hover {
+        background: var(--primary);
+        transform: translateY(-5px) rotate(5deg);
+      }
+
+      .contact-info {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .contact-info i {
+        margin-right: 15px;
+        font-size: 1.5rem;
+        color: var(--primary);
+        min-width: 30px;
+        margin-top: 5px;
+      }
+
+      .curriculum-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+        height: 100%;
+        border: none;
+        padding: 30px;
+        background: white;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .curriculum-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: linear-gradient(to bottom, var(--primary), var(--accent));
+        z-index: -1;
+        transition: all 0.5s ease;
+        opacity: 0.9;
+      }
+
+      .curriculum-card:hover::before {
+        height: 100%;
+      }
+
+      .curriculum-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        color: white;
+      }
+
+      .curriculum-card:hover .curriculum-icon {
+        color: white;
+      }
+
+      .curriculum-card:hover h4 {
+        color: white;
+      }
+
+      .curriculum-icon {
+        font-size: 3rem;
+        margin-bottom: 25px;
+        color: var(--accent);
+        transition: all 0.3s ease;
+      }
+
+      .contact-card {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .program-highlight {
+        background: rgba(58, 134, 255, 0.05);
+        border-left: 4px solid var(--primary);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 8px;
+      }
+
+      .stat-box {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-box h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0;
+      }
+
+      .floating-shape {
+        position: absolute;
+        z-index: 0;
+        opacity: 0.1;
+      }
+
+      .shape-1 {
+        top: 20%;
+        left: 5%;
+        width: 150px;
+        height: 150px;
+        background: var(--primary);
+        border-radius: 50%;
+      }
+
+      .shape-2 {
+        bottom: 10%;
+        right: 5%;
+        width: 100px;
+        height: 100px;
+        background: var(--secondary);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+
+      .badge {
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .section {
+          padding: 60px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+          <h2>CodeTrio<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-ubuntu" viewBox="0 0 16 16">
+  <path d="M2.273 9.53a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.547Zm9.467-4.984a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546M7.4 13.108a5.54 5.54 0 0 1-3.775-2.88 3.27 3.27 0 0 1-1.944.24 7.4 7.4 0 0 0 5.328 4.465c.53.113 1.072.169 1.614.166a3.25 3.25 0 0 1-.666-1.9 6 6 0 0 1-.557-.091m3.828 2.285a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546m3.163-3.108a7.44 7.44 0 0 0 .373-8.726 3.3 3.3 0 0 1-1.278 1.498 5.57 5.57 0 0 1-.183 5.535 3.26 3.26 0 0 1 1.088 1.693M2.098 3.998a3.3 3.3 0 0 1 1.897.486 5.54 5.54 0 0 1 4.464-2.388c.037-.67.277-1.313.69-1.843a7.47 7.47 0 0 0-7.051 3.745"/>
+</svg></h2>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#curriculum">Curriculum</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#courses">Programs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="container text-center hero-content">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <h1
+              class="hero-title"
+              data-aos="fade-down"
+              data-aos-duration="1000">
+              Interactive Learning Website for<br>Web Fundamentals
+            </h1>
+            <p
+              class="hero-subtitle"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="200">
+              Join our platform to observe IT Engineering Curriculums of<br>West Yangon Technology University
+              and learn Web Fundamentals
+            </p>
+            <div
+              class="d-flex justify-content-center gap-3 flex-wrap"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="400">
+              <a href="#courses" class="btn btn-light btn-hero">Our Programs</a>
+              <a href="#curriculum" class="btn btn-outline-light btn-hero"
+                >View Curriculum</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="row align-items-center">
+            <h2 class="section-title">About West Yangon Technology University</h2>
+            <p class="mb-4">
+              West Yangon Technological University (WYTU), established in 2005 in Hlaingthaya Township, Yangon, is a leading public engineering university in Myanmar. It is regarded as the third-best engineering institution after YTU and MTU.
+            </p>
+            <p>
+             WYTU offers undergraduate and postgraduate degrees in engineering, architecture, and technology across diverse fields, including civil, mechanical, electrical, IT, and textile engineering. The university is ISO 9001:2015 certified, a member of AUN-QA, and has several programs provisionally accredited by the EEAC.
+            </p>
+            <p>
+              With a large campus and strong industry links, WYTU emphasizes both academic excellence and practical training, producing thousands of skilled engineers and architects for Myanmar’s development.
+            </p>
+            <div class="row mt-5">
+              <div class="col-md-6 mb-4">
+                <div class="stat-box">
+                  <h3 class="mb-0">2,500+</h3>
+                  <p class="mb-0">Students</p>
+                </div>
+              </div>
+              <div class="col-md-6 mb-4">
+                <div class="stat-box">
+                  <h3 class="mb-0">120+</h3>
+                  <p class="mb-0">Teachers</p>
+                </div>
+              </div>
+            </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">CEIT Curriculums</h2>
+        <div class="row">
+          <div
+            class="col-md-8 mx-auto text-center mb-5"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <p class="lead">
+              Our comprehensive curriculum is designed to develop well-rounded
+              individuals prepared for future challenges.
+            </p>
+          </div>
+        </div>
+        <div class="row justify-content-center g-4">
+          <div
+            class="col-md-6 col-lg-5"
+            data-aos="flip-left"
+            data-aos-delay="300"
+          >
+            <a href="curriculum.html" class="text-decoration-none">
+              <div class="curriculum-card">
+              <div class="curriculum-icon">
+                <i class="bi bi-journal-bookmark"></i>
+              </div>
+              <h4>Old Curriculum</h4>
+              <p>
+                Our time-tested approach focuses on foundational knowledge, core
+                subjects, and structured learning pathways that have proven
+                successful for decades.
+              </p>
+              <span class="badge bg-primary mt-3">Proven Results</span>
+            </div></a>
+          </div>
+          <div
+            class="col-md-6 col-lg-5"
+            data-aos="flip-right"
+            data-aos-delay="500"
+          >
+            <a href="curriculum2.html" class="text-decoration-none">
+            <div class="curriculum-card">
+              <div class="curriculum-icon">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <h4>New Curriculum</h4>
+              <p>
+                Our innovative approach integrates technology, project-based
+                learning, and 21st-century skills to prepare students for the
+                future.
+              </p>
+              <span class="badge bg-success mt-3">Future Ready</span>
+            </div></a>
+          </div>
+        </div>
+
+        <div
+          class="program-highlight mt-5"
+          data-aos="fade-up"
+          data-aos-delay="400"
+        >
+          <h4>
+            <i class="bi bi-stars me-2"></i>Key Features of Our Curriculum
+          </h4>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i
+              >Project-based learning approach
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i
+              >Technology integration across all subjects
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i
+              >Individualized learning paths
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i
+              >Real-world application of concepts
+            </li>
+            <li>
+              <i class="bi bi-check-circle-fill text-success me-2"></i>Regular
+              assessments and progress tracking
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="courses" class="section">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Our Programs</h2>
+        <div class="row justify-content-center g-4">
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-right"
+            data-aos-delay="200"
+          >
+            <div class="course-card">
+              <div class="course-img" style="background: #BA55D3">
+                <i class="bi bi-code-slash"></i>
+              </div>
+              <div class="course-content">
+                <h4>HTML Fundamentals</h4>
+                <p>
+                  Learn the building blocks of web development with our
+                  comprehensive HTML course covering structure, semantics, and
+                  modern practices.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-4"
+                >
+                  <a href="D:\Project Website\HTML Course Page.html" class="btn btn-sm btn-primary">Learn More</a>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="course-card">
+              <div class="course-img" style="background: #264de4">
+                <i class="bi bi-palette2"></i>
+              </div>
+              <div class="course-content">
+                <h4>CSS Styling</h4>
+                <p>
+                  Master the art of web design with our CSS program covering
+                  layouts, responsive design, animations, and modern frameworks.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-4"
+                >
+                  <a href="D:\Project Website\csspage.html" class="btn btn-sm btn-primary">Learn More</a>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-left"
+            data-aos-delay="400"
+          >
+            <div class="course-card">
+              <div
+                class="course-img"
+                style="background: #FF8C00; color: #fff"
+              >
+                <i class="bi bi-gear"></i>
+              </div>
+              <div class="course-content">
+                <h4>JavaScript Programming</h4>
+                <p>
+                  Dive into dynamic web development with our JavaScript course
+                  covering fundamentals, DOM manipulation, and modern ES6+
+                  features.
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-4"
+                >
+                  <a href="D:\Project Website\javascript.html" class="btn btn-sm btn-primary"
+                    >Learn More</a
+                  >
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="contact-card" data-aos="flip-up">
+              <div class="row justify-content-center">
+                <div class="col-md-10">
+                  <h3 class="mb-4 text-center">Get In Touch</h3>
+                  <div class="contact-info">
+                    <i class="bi bi-geo-alt"></i>
+                    <div>
+                      <h5>Our Location</h5>
+                      <p>
+                        No.(5) Main Rd., Ah Pyin Padan Village, Hlaing Thar Yar,
+                        Yangon, Myanmar.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="contact-info">
+                    <i class="bi bi-telephone"></i>
+                    <div>
+                      <h5>Phone Number</h5>
+                      <p>01-710705, 09-250073993</p>
+                    </div>
+                  </div>
+                  <div class="contact-info">
+                    <i class="bi bi-envelope"></i>
+                    <div>
+                      <h5>Email Address</h5>
+                      <p>info@codetrio.edu.mm</p>
+                    </div>
+                  </div>
+                  <div class="contact-info">
+                    <i class="bi bi-clock"></i>
+                    <div>
+                      <h5>Office Hours</h5>
+                      <p>Monday-Friday: 9am - 4pm</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 text-center">
+                    <h4 class="mb-3">Connect With Us</h4>
+                    <div class="d-flex justify-content-center">
+                      <a href="#" class="social-icon"
+                        ><i class="bi bi-facebook"></i
+                      ></a>
+                      <a href="#" class="social-icon"
+                        ><i class="bi bi-twitter"></i
+                      ></a>
+                      <a href="#" class="social-icon"
+                        ><i class="bi bi-instagram"></i
+                      ></a>
+                      <a href="#" class="social-icon"
+                        ><i class="bi bi-linkedin"></i
+                      ></a>
+                      <a href="#" class="social-icon"
+                        ><i class="bi bi-youtube"></i
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-4 mb-md-0">
+            
+              <h4>CodeTrio<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-ubuntu" viewBox="0 0 16 16">
+  <path d="M2.273 9.53a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.547Zm9.467-4.984a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546M7.4 13.108a5.54 5.54 0 0 1-3.775-2.88 3.27 3.27 0 0 1-1.944.24 7.4 7.4 0 0 0 5.328 4.465c.53.113 1.072.169 1.614.166a3.25 3.25 0 0 1-.666-1.9 6 6 0 0 1-.557-.091m3.828 2.285a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546m3.163-3.108a7.44 7.44 0 0 0 .373-8.726 3.3 3.3 0 0 1-1.278 1.498 5.57 5.57 0 0 1-.183 5.535 3.26 3.26 0 0 1 1.088 1.693M2.098 3.998a3.3 3.3 0 0 1 1.897.486 5.54 5.54 0 0 1 4.464-2.388c.037-.67.277-1.313.69-1.843a7.47 7.47 0 0 0-7.051 3.745"/>
+</svg></h4>
+          
+            
+          </div>
+          <div class="col-md-3 mb-4 mb-md-0">
+            <h5 class="mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#" class="text-white text-decoration-none">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="#about" class="text-white text-decoration-none"
+                  >About</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#curriculum" class="text-white text-decoration-none"
+                  >Curriculum</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#courses" class="text-white text-decoration-none"
+                  >Programs</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="text-white text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h5 class="mb-3">Opening Hours</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">Monday-Friday: 9am - 4pm</li>
+              <li class="mb-2">Saturday: Closed</li>
+              <li>Sunday: Closed</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="mt-4 mb-4" />
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-0">
+              &copy;2024-2025 WYTU 2ndYear GroupIV Project. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="mb-0">Designed for Education</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize animations
+      document.addEventListener("DOMContentLoaded", function () {
+        AOS.init({
+          duration: 1000,
+          once: true,
+          easing: "ease-in-out",
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector(".navbar");
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 50) {
+            navbar.style.padding = "10px 0";
+            navbar.style.boxShadow = "0 2px 15px rgba(0, 0, 0, 0.1)";
+          } else {
+            navbar.style.padding = "15px 0";
+            navbar.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.1)";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

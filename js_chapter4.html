@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Course - Chapter 4: Functions</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+        padding: 20px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 1.8rem;
+        margin-left: 15px;
+      }
+
+      .logo-icon {
+        background: white;
+        color: #ff5722;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin-left: 25px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 8px 15px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        margin-bottom: 50px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .chapter-info {
+        background: rgba(255, 152, 0, 0.9);
+        display: inline-block;
+        padding: 8px 25px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #ff5722;
+        color: white;
+        padding: 14px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+      }
+
+      .btn:hover {
+        background: #e64a19;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Main Content */
+      .chapter-content {
+        margin-bottom: 60px;
+      }
+
+      .section-title {
+        color: #ff5722;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #ff9800;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: #ff5722;
+      }
+
+      h3 {
+        color: #ff9800;
+        font-size: 1.8rem;
+        margin: 30px 0 20px;
+        padding-left: 15px;
+        border-left: 4px solid #ff9800;
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #444;
+      }
+
+      /* Boxes */
+      .concept-box {
+        background: #ffecb3;
+        border-left: 5px solid #ff9800;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .note-box {
+        background: #fff8e1;
+        border-left: 5px solid #ffc107;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .warning-box {
+        background: #ffebee;
+        border-left: 5px solid #f44336;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      /* Code Styling */
+      .code-container {
+        background: #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .code {
+        color: #f8f8f2;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .code-comment {
+        color: #75715e;
+      }
+
+      .code-keyword {
+        color: #f92672;
+      }
+
+      .code-function {
+        color: #66d9ef;
+      }
+
+      .code-string {
+        color: #a6e22e;
+      }
+
+      .code-number {
+        color: #ae81ff;
+      }
+
+      /* Table Styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #ff9800;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+        padding: 15px 20px;
+        font-size: 1.2rem;
+      }
+
+      td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        font-size: 1.1rem;
+      }
+
+      tr:nth-child(even) {
+        background: #ffecb3;
+      }
+
+      tr:hover {
+        background: #ffe082;
+      }
+
+      /* Vertical Layout Enhancements */
+      .vertical-section {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .section-header {
+        background: #ff9800;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+      }
+
+      .section-divider {
+        height: 3px;
+        background: linear-gradient(to right, #ff9800, #ff5722);
+        margin: 40px 0;
+        border: none;
+      }
+
+      .content-block {
+        margin: 30px 0;
+        padding: 20px;
+        border-left: 4px solid #ff5722;
+        background: #ffecb3;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .example-box {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #ff9800;
+        margin: 25px 0;
+      }
+
+      .example-title {
+        color: #ff9800;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .flowchart {
+        max-width: 100%;
+        margin: 20px auto;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Function Visualization */
+      .function-visual {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+      }
+
+      .function-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 400px;
+        border: 2px solid #ff9800;
+      }
+
+      .func-name {
+        color: #ff5722;
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .func-params {
+        background: #ffecb3;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      .func-body {
+        padding: 15px;
+        background: #ffe0b2;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      .func-return {
+        background: #ffcc80;
+        padding: 10px;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+        color: white;
+        padding: 50px 0 30px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 300px;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        color: #ff9800;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #bbbbbb;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ff9800;
+        padding-left: 5px;
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid #ff9800;
+        font-size: 1.1rem;
+        color: #bbbbbb;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo {
+          margin-bottom: 20px;
+          justify-content: center;
+        }
+
+        nav ul {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        nav li {
+          margin: 5px 10px;
+        }
+
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        .footer-section {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">JS</div>
+            <h1>JavaScript Courses</h1>
+          </div>
+          <nav>
+            <ul>
+              <<li><a href="index.html">Home</a></li>
+              <li><a href="index.html#curriculum">Curriculum</a></li>
+              <li><a href="index.html#courses">Programs</a></li>
+              <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="chapter-info">Chapter 4</div>
+          <h2>Functions</h2>
+          <p style="color: #bbbbbb">
+            Functions များသည် JavaScript ၏ အဓိကအစိတ်အပိုင်းများဖြစ်ပြီး
+            ကုဒ်များကို ထပ်ခါထပ်ခါအသုံးပြုနိုင်ရန်၊ စနစ်တကျဖွဲ့စည်းနိုင်ရန်
+            ကူညီပေးပါသည်။
+          </p>
+          <a href="#content" class="btn">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="content">
+      <div class="chapter-content">
+        <!-- Introduction Section -->
+        <div class="vertical-section">
+          <h2 class="section-title">Functions (လုပ်ဆောင်ချက်များ)</h2>
+
+          <div class="concept-box">
+            <p>
+              <strong>Function</strong> ဆိုသည်မှာ လုပ်ဆောင်ချက်တစ်ခုကို
+              လုပ်ဆောင်ရန် ရေးသားထားသော ကုဒ်အစုအဝေးတစ်ခုဖြစ်ပါသည်။ Function
+              များကို မည်သည့်နေရာမှမဆို ခေါ်ယူအသုံးပြုနိုင်ပြီး ထပ်ခါတလဲလဲ
+              လုပ်ဆောင်ရမည့် အရာများအတွက် အထူးသင့်လျော်ပါသည်။
+            </p>
+          </div>
+
+          <div class="function-visual">
+            <div class="function-card">
+              <div class="func-name">calculateArea</div>
+              <div class="func-params">width, height</div>
+              <div class="func-body">return width * height;</div>
+              <div class="func-return">Area Value</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Function Declaration -->
+        <div class="vertical-section">
+          <h3>Function ကြေငြာနည်းများ</h3>
+          <p>
+            JavaScript တွင် Function များကို ကြေငြာရန် နည်းလမ်း (၄)
+            မျိုးရှိပါသည်။
+          </p>
+
+          <div class="content-block">
+            <h4>1. Function Declaration</h4>
+            <p>
+              Function ကို ပုံမှန်ကြေငြာနည်းဖြစ်ပြီး မည်သည့်နေရာမှမဆို
+              ခေါ်ယူအသုံးပြုနိုင်ပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// Function ကြေငြာခြင်း</span>
+<span class="code-keyword">function</span> <span class="code-function">greet</span>() {
+  console.log(<span class="code-string">"မင်္ဂလာပါ!"</span>);
+}
+
+<span class="code-comment">// Function ကို ခေါ်ယူအသုံးပြုခြင်း</span>
+<span class="code-function">greet</span>(); <span class="code-comment">// "မင်္ဂလာပါ!"</span>
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>2. Function Expression</h4>
+            <p>Function ကို variable တစ်ခုထဲသို့ သိမ်းဆည်းထားခြင်းဖြစ်ပါသည်။</p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// Function expression</span>
+<span class="code-keyword">const</span> greet = <span class="code-keyword">function</span>() {
+  console.log(<span class="code-string">"မင်္ဂလာပါ!"</span>);
+};
+
+<span class="code-function">greet</span>(); <span class="code-comment">// "မင်္ဂလာပါ!"</span>
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>3. Arrow Function (ES6)</h4>
+            <p>
+              ES6 နှင့်အတူ မိတ်ဆက်လာသော ခေတ်မီ function ရေးသားနည်းဖြစ်ပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// Arrow function</span>
+<span class="code-keyword">const</span> greet = () => {
+  console.log(<span class="code-string">"မင်္ဂလာပါ!"</span>);
+};
+
+<span class="code-function">greet</span>(); <span class="code-comment">// "မင်္ဂလာပါ!"</span>
+
+<span class="code-comment">// တစ်ကြောင်းတည်း arrow function</span>
+<span class="code-keyword">const</span> square = n => n * n;
+console.log(<span class="code-function">square</span>(5)); <span class="code-comment">// 25</span>
+            </pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Parameters and Arguments -->
+        <div class="vertical-section">
+          <h3>Parameters (အချက်အလက်) နှင့် Arguments (တန်ဖိုးများ)</h3>
+          <p>
+            Function များကို ပြင်ပမှ တန်ဖိုးများ ပေးပို့နိုင်ရန် Parameters
+            များကို အသုံးပြုပါသည်။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// name သည် parameter ဖြစ်သည်</span>
+<span class="code-keyword">function</span> <span class="code-function">greet</span>(name) {
+  console.log(<span class="code-string">"မင်္ဂလာပါ, "</span> + name + <span class="code-string">"!"</span>);
+}
+
+<span class="code-comment">// "မြန်မာ" သည် argument ဖြစ်သည်</span>
+<span class="code-function">greet</span>(<span class="code-string">"မြန်မာ"</span>); <span class="code-comment">// "မင်္ဂလာပါ, မြန်မာ!"</span>
+<span class="code-function">greet</span>(<span class="code-string">"အောင်အောင်"</span>); <span class="code-comment">// "မင်္ဂလာပါ, အောင်အောင်!"</span>
+
+<span class="code-comment">// Parameter အများအပြားထည့်သွင်းခြင်း</span>
+<span class="code-keyword">function</span> <span class="code-function">addNumbers</span>(a, b) {
+  <span class="code-keyword">return</span> a + b;
+}
+
+<span class="code-keyword">let</span> result = <span class="code-function">addNumbers</span>(<span class="code-number">5</span>, <span class="code-number">10</span>);
+console.log(result); <span class="code-comment">// 15</span>
+          </pre>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>Note:</strong> Parameters များသည် function ၏ လက်ခံသည့်
+              variable များဖြစ်ပြီး Arguments များသည် function ကို ခေါ်ယူသည့်အခါ
+              ပေးပို့သော တန်ဖိုးများဖြစ်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Return Statement -->
+        <div class="vertical-section">
+          <h3>Return Statement</h3>
+          <p>
+            Function တစ်ခုမှ တန်ဖိုးတစ်ခုကို ပြန်လည်ပေးပို့ရန် return keyword
+            ကို အသုံးပြုပါသည်။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// စတုရန်းဧရိယာ တွက်ချက်ခြင်း</span>
+<span class="code-keyword">function</span> <span class="code-function">calculateArea</span>(width, height) {
+  <span class="code-keyword">return</span> width * height;
+}
+
+<span class="code-keyword">let</span> area = <span class="code-function">calculateArea</span>(<span class="code-number">10</span>, <span class="code-number">5</span>);
+console.log(<span class="code-string">"ဧရိယာ: "</span> + area); <span class="code-comment">// "ဧရိယာ: 50"</span>
+
+<span class="code-comment">// အပူချိန် ဖာရင်ဟိုက်မှ စင်တီဂရိတ်သို့ ပြောင်းလဲခြင်း</span>
+<span class="code-keyword">function</span> <span class="code-function">fahrenheitToCelsius</span>(f) {
+  <span class="code-keyword">return</span> (f - <span class="code-number">32</span>) * <span class="code-number">5</span> / <span class="code-number">9</span>;
+}
+
+<span class="code-keyword">let</span> celsius = <span class="code-function">fahrenheitToCelsius</span>(<span class="code-number">77</span>);
+console.log(<span class="code-string">"စင်တီဂရိတ်: "</span> + celsius.toFixed(<span class="code-number">1</span>)); <span class="code-comment">// "စင်တီဂရိတ်: 25.0"</span>
+          </pre>
+          </div>
+
+          <div class="warning-box">
+            <p>
+              <strong>Important:</strong> Return statement ပြီးနောက် function
+              သည်processကို ရပ်တန့်သွားပါသည်။ Return နောက်မှcodeများကို
+              လုပ်ဆောင်မည်မဟုတ်ပါ။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Function Scope -->
+        <div class="vertical-section">
+          <h3>Function Scope (လုပ်ဆောင်ချက်ဧရိယာ)</h3>
+          <p>
+            Function အတွင်း ကြေငြာထားသော variable များသည် function scope ရှိပြီး
+            function ၏ အပြင်ဘက်မှ ဝင်ရောက်ကြည့်ရှု၍ မရပါ။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-keyword">let</span> globalVar = <span class="code-string">"အပြင်ဘက်"</span>; <span class="code-comment">// Global variable</span>
+
+<span class="code-keyword">function</span> <span class="code-function">myFunction</span>() {
+  <span class="code-keyword">let</span> localVar = <span class="code-string">"အတွင်းဘက်"</span>; <span class="code-comment">// Local variable</span>
+  console.log(globalVar); <span class="code-comment">// "အပြင်ဘက်" - ဝင်ရောက်ကြည့်ရှုနိုင်သည်</span>
+  console.log(localVar);  <span class="code-comment">// "အတွင်းဘက်"</span>
+}
+
+<span class="code-function">myFunction</span>();
+
+<span class="code-comment">// Global scope မှ local variable ကို ဝင်ရောက်ကြည့်ရှုခြင်း (မှားယွင်းမှု)</span>
+console.log(localVar); <span class="code-comment">// Error: localVar is not defined</span>
+          </pre>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>Scope စည်းမျဉ်း:</strong> Function အတွင်းမှ variable
+              များသည် function ၏ အပြင်ဘက်မှ မမြင်နိုင်ပါ။ သို့သော် function
+              အတွင်းမှ global variable များကို မြင်နိုင်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Practical Examples -->
+        <div class="vertical-section">
+          <h3>လက်တွေ့အသုံးချနည်းများ</h3>
+
+          <div class="example-box">
+            <h4 class="example-title">Example 1: BMI တွက်ချက်ခြင်း</h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">function</span> <span class="code-function">calculateBMI</span>(weight, height) {
+  <span class="code-comment">// BMI = ကိုယ်အလေးချိန်(kg) / (အရပ်မီတာ)^2</span>
+  <span class="code-keyword">let</span> bmi = weight / (height * height);
+  <span class="code-keyword">return</span> bmi;
+}
+
+<span class="code-keyword">let</span> myWeight = <span class="code-number">70</span>; <span class="code-comment">// kg</span>
+<span class="code-keyword">let</span> myHeight = <span class="code-number">1.75</span>; <span class="code-comment">// meters</span>
+<span class="code-keyword">let</span> myBMI = <span class="code-function">calculateBMI</span>(myWeight, myHeight);
+
+console.log(<span class="code-string">"သင့် BMI: "</span> + myBMI.toFixed(<span class="code-number">1</span>));
+            </pre>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <h4 class="example-title">Example 2: ငွေလဲနှုန်း တွက်ချက်ခြင်း</h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">function</span> <span class="code-function">convertCurrency</span>(amount, fromCurrency, toCurrency) {
+  <span class="code-comment">// ရိုးရှင်းသော ငွေလဲနှုန်း (လက်တွေ့တွင် API မှတ်တမ်းများကို သုံးရပါမည်)</span>
+  <span class="code-keyword">const</span> exchangeRates = {
+    USD: <span class="code-number">2100</span>,  <span class="code-comment">// 1 USD = 2100 MMK</span>
+    SGD: <span class="code-number">1550</span>,  <span class="code-comment">// 1 SGD = 1550 MMK</span>
+    THB: <span class="code-number">60</span>     <span class="code-comment">// 1 THB = 60 MMK</span>
+  };
+  
+  <span class="code-comment">// MMK သို့ ပြောင်းလဲခြင်း</span>
+  <span class="code-keyword">let</span> mmk = amount * exchangeRates[fromCurrency];
+  
+  <span class="code-comment">// ပစ်မှတ်ငွေကြေးသို့ ပြန်လည်ပြောင်းလဲခြင်း</span>
+  <span class="code-keyword">let</span> result = mmk / exchangeRates[toCurrency];
+  
+  <span class="code-keyword">return</span> result;
+}
+
+<span class="code-keyword">let</span> usdToSgd = <span class="code-function">convertCurrency</span>(<span class="code-number">100</span>, <span class="code-string">"USD"</span>, <span class="code-string">"SGD"</span>);
+console.log(<span class="code-string">"100 USD = "</span> + usdToSgd.toFixed(<span class="code-number">2</span>) + <span class="code-string">" SGD"</span>);
+            </pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Points Section -->
+        <div class="vertical-section">
+          <div class="section-header">အဓိက အချက်များ</div>
+
+          <div class="content-block">
+            <h4>Function များ၏ အရေးပါမှု</h4>
+            <p>
+              ကုဒ်များကို ပြန်လည်အသုံးပြုနိုင်ခြင်း၊ စနစ်တကျဖွဲ့စည်းနိုင်ခြင်း၊
+              ပြုပြင်ထိန်းသိမ်းရလွယ်ကူခြင်းတို့ကို ဖြစ်စေပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Function အမျိုးအစားများ</h4>
+            <p>
+              Function Declaration, Expression, Arrow Function နှင့် IIFE
+              (Immediately Invoked Function Expression) များ အသုံးပြုနိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Scope စနစ်</h4>
+            <p>
+              Global Scope, Function Scope, Block Scope များကို နားလည်ရန်
+              အရေးကြီးပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>အကောင်းဆုံးအလေ့အကျင့်များ</h4>
+            <p>
+              Function များကို တစ်ခုတည်းသော လုပ်ဆောင်ချက်အတွက် ရေးသားပါ၊
+              ရှင်းလင်းသော function အမည်များ ပေးပါ၊ parameter များကို
+              လိုအပ်သလောက်သာ အသုံးပြုပါ။
+            </p>
+          </div>
+          <a
+            href="js_chapter5.html"
+            align="center"
+            class="btn"
+            style="display: block; width: 100%; margin-bottom: 15px"
+            >နောက်Chapterသို့</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>JavaScript Course</h3>
+          <p style="color: #bbbbbb">
+            အခြေခံမှစ၍ အဆင့်မြင့် JavaScript နည်းပညာများကို လေ့လာနိုင်ရန်
+            ရည်ရွယ်ပါသည်။
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>အခန်းဆက်များ</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="javascript.html">Chapter 1: JavaScript Introduction</a>
+            </li>
+            <li>
+              <a href="js_chapter2.html">Chapter 2: Variables & Data Types</a>
+            </li>
+            <li>
+              <a href="js_chapter3.html">Chapter 3: Control Structures</a>
+            </li>
+            <li><a href="js_chapter4.html">Chapter 4: Functions</a></li>
+            <li><a href="js_chapter5.html">Chapter 5: Arrays & Objects</a></li>
+            <li><a href="js_chapter6.html">Chapter 6: DOM & Events</a></li>
+            <li>
+              <a href="js_chapter7.html"
+                >Chpater 7: Advanced JavaScript Concepts</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

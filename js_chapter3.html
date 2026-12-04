@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Course - Chapter 3: Control Structures</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+        padding: 20px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 1.8rem;
+        margin-left: 15px;
+      }
+
+      .logo-icon {
+        background: white;
+        color: #ff5722;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin-left: 25px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 8px 15px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        margin-bottom: 50px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .chapter-info {
+        background: rgba(255, 152, 0, 0.9);
+        display: inline-block;
+        padding: 8px 25px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #ff5722;
+        color: white;
+        padding: 14px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+      }
+
+      .btn:hover {
+        background: #e64a19;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Main Content */
+      .chapter-content {
+        margin-bottom: 60px;
+      }
+
+      .section-title {
+        color: #ff5722;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #ff9800;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: #ff5722;
+      }
+
+      h3 {
+        color: #ff9800;
+        font-size: 1.8rem;
+        margin: 30px 0 20px;
+        padding-left: 15px;
+        border-left: 4px solid #ff9800;
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #444;
+      }
+
+      /* Boxes */
+      .concept-box {
+        background: #e6f7ff;
+        border-left: 5px solid #ffc107;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .note-box {
+        background: #fff8e1;
+        border-left: 5px solid #2196f3;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .warning-box {
+        background: #ffebee;
+        border-left: 5px solid #f44336;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      /* Code Styling */
+      .code-container {
+        background: #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .code {
+        color: #f8f8f2;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .code-comment {
+        color: #75715e;
+      }
+
+      .code-keyword {
+        color: #f92672;
+      }
+
+      .code-function {
+        color: #66d9ef;
+      }
+
+      .code-string {
+        color: #a6e22e;
+      }
+
+      .code-number {
+        color: #ae81ff;
+      }
+
+      /* Table Styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #ff9800;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+        padding: 15px 20px;
+        font-size: 1.2rem;
+      }
+
+      td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        font-size: 1.1rem;
+      }
+
+      tr:nth-child(even) {
+        background: #e6f7ff;
+      }
+
+      tr:hover {
+        background: #d1e7ff;
+      }
+
+      /* Vertical Layout Enhancements */
+      .vertical-section {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .section-header {
+        background: #4a90e2;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+      }
+
+      .section-divider {
+        height: 3px;
+        background: linear-gradient(to right, #ff9800, #ff5722);
+        margin: 40px 0;
+        border: none;
+      }
+
+      .content-block {
+        margin: 30px 0;
+        padding: 20px;
+        border-left: 5px solid #ffc107;
+        background: #e6f7ff;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .example-box {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #4caf50;
+        margin: 25px 0;
+      }
+
+      .example-title {
+        color: #4caf50;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .flowchart {
+        max-width: 100%;
+        margin: 20px auto;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+        color: white;
+        padding: 50px 0 30px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 300px;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        color: #ff9800;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #bbbbbb;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ff9800;
+        padding-left: 5px;
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid #455a64;
+        font-size: 1.1rem;
+        color: #bbbbbb;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo {
+          margin-bottom: 20px;
+          justify-content: center;
+        }
+
+        nav ul {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        nav li {
+          margin: 5px 10px;
+        }
+
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        .footer-section {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">JS</div>
+            <h1>JavaScript Courses</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#curriculum">Curriculum</a></li>
+              <li><a href="index.html#courses">Programs</a></li>
+              <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="chapter-info">Chapter-3</div>
+          <h2>Control Structures</h2>
+          <p style="color: #bbbbbb">
+            Control Structures များသည် သင်၏ code များကို အခြေအနေအလိုက်
+            ထိန်းချုပ်ရန်၊ လုပ်ဆောင်ချက်များ ထပ်ခါတလဲလဲ လုပ်ဆောင်ရန်
+            အသုံးပြုပါသည်။
+          </p>
+          <a href="#content" class="btn">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="content">
+      <div class="chapter-content">
+        <!-- Introduction Section -->
+        <div class="vertical-section">
+          <h2 class="section-title">Control Structures</h2>
+
+          <div class="concept-box">
+            <p>
+              <strong>Control Structures</strong> များသည် သင်၏ program
+              လုပ်ဆောင်ပုံကို ထိန်းချုပ်ပေးပါသည်။ ၎င်းတို့သည်
+              ဆုံးဖြတ်ချက်ချခြင်း (decision making) နှင့် လုပ်ဆောင်ချက်များ
+              ထပ်ခါတလဲလဲ လုပ်ဆောင်ခြင်း (repetition) အတွက် အဓိက အသုံးပြုပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Conditional Statements -->
+        <div class="vertical-section">
+          <h3>
+            Conditional Statements (အခြေအနေပေါ်မူတည်သည့် ညွှန်ကြားချက်များ)
+          </h3>
+          <p>
+            Conditional Statements များသည် သတ်မှတ်ထားသော အခြေအနေများပေါ် မူတည်၍
+            code များကို လုပ်ဆောင်စေပါသည်။
+          </p>
+
+          <div class="content-block">
+            <h4>if Statement</h4>
+            <p>
+              အခြေအနေ တစ်ခုခု မှန်ကန်ပါက code block တစ်ခုကို လုပ်ဆောင်စေပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">let</span> age = <span class="code-number">18</span>;
+
+<span class="code-keyword">if</span> (age >= <span class="code-number">18</span>) {
+  console.log(<span class="code-string">"သင့်အသက်သည် မဲပေးပိုင်ခွင့်ရှိပါသည်"</span>);
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>if...else Statement</h4>
+            <p>
+              အခြေအနေ မှန်ကန်ပါက code block တစ်ခု၊ မဟုတ်ပါက အခြား code block
+              တစ်ခုကို လုပ်ဆောင်စေပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">let</span> time = <span class="code-number">14</span>;
+
+<span class="code-keyword">if</span> (time < <span class="code-number">12</span>) {
+  console.log(<span class="code-string">"မနက်ခင်းပါ"</span>);
+} <span class="code-keyword">else</span> {
+  console.log(<span class="code-string">"နေ့လည်ဖြစ်ပါသည်"</span>);
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>if...else if...else Statement</h4>
+            <p>
+              အခြေအနေ အမျိုးမျိုးကို စစ်ဆေး၍ code block များကို
+              လုပ်ဆောင်စေပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">let</span> score = <span class="code-number">85</span>;
+
+<span class="code-keyword">if</span> (score >= <span class="code-number">90</span>) {
+  console.log(<span class="code-string">"အဆင့် A"</span>);
+} <span class="code-keyword">else if</span> (score >= <span class="code-number">80</span>) {
+  console.log(<span class="code-string">"အဆင့် B"</span>);
+} <span class="code-keyword">else if</span> (score >= <span class="code-number">70</span>) {
+  console.log(<span class="code-string">"အဆင့် C"</span>);
+} <span class="code-keyword">else</span> {
+  console.log(<span class="code-string">"ကျရှုံးပါသည်"</span>);
+}
+            </pre>
+            </div>
+          </div>
+
+          <img
+            src="https://www.tutorialspoint.com/cprogramming/images/decision_making.jpg"
+            alt="Conditional Flowchart"
+            class="flowchart"
+            style="max-width: 600px"
+          />
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Switch Statement -->
+        <div class="vertical-section">
+          <h3>Switch Statement</h3>
+          <p>
+            Switch Statement သည် variable တစ်ခု၏ တန်ဖိုးပေါ် မူတည်၍ code block
+            များစွာထဲမှ တစ်ခုကို လုပ်ဆောင်စေပါသည်။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-keyword">let</span> day = <span class="code-number">3</span>;
+<span class="code-keyword">let</span> dayName;
+
+<span class="code-keyword">switch</span> (day) {
+  <span class="code-keyword">case</span> <span class="code-number">1</span>:
+    dayName = <span class="code-string">"တနင်္လာ"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">2</span>:
+    dayName = <span class="code-string">"အင်္ဂါ"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">3</span>:
+    dayName = <span class="code-string">"ဗုဒ္ဓဟူး"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">4</span>:
+    dayName = <span class="code-string">"ကြာသပတေး"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">5</span>:
+    dayName = <span class="code-string">"သောကြာ"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">6</span>:
+    dayName = <span class="code-string">"စနေ"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">case</span> <span class="code-number">7</span>:
+    dayName = <span class="code-string">"တနင်္ဂနွေ"</span>;
+    <span class="code-keyword">break</span>;
+  <span class="code-keyword">default</span>:
+    dayName = <span class="code-string">"မသိသောနေ့"</span>;
+}
+
+console.log(dayName); <span class="code-comment">// "ဗုဒ္ဓဟူး"</span>
+          </pre>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>Important:</strong> switch statement တွင် break keyword
+              ကို သုံးရန် အရေးကြီးပါသည်။ break မပါပါက code သည် နောက် case
+              များဆီသို့ ဆက်လက်လုပ်ဆောင်သွားမည်ဖြစ်သည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Loops -->
+        <div class="vertical-section">
+          <h3>Loops (ထပ်ခါတလဲလဲလုပ်ဆောင်ခြင်းများ)</h3>
+          <p>
+            Loops များသည် code block တစ်ခုကို အကြိမ်ကြိမ်
+            လုပ်ဆောင်စေလိုသောအခါတွင် အသုံးပြုပါသည်။
+          </p>
+
+          <div class="content-block">
+            <h4>for Loop</h4>
+            <p>
+              Code block တစ်ခုကို သတ်မှတ်ထားသော အကြိမ်ရေမျှ လုပ်ဆောင်စေပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// 1 မှ 5 အထိ ဂဏန်းများကို ရိုက်ထုတ်ခြင်း</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-number">1</span>; i <= <span class="code-number">5</span>; i++) {
+  console.log(i);
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>while Loop</h4>
+            <p>အခြေအနေ မှန်ကန်နေသမျှ code block ကို ဆက်လက်လုပ်ဆောင်စေပါသည်။</p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// 1 မှ 5 အထိ ဂဏန်းများကို ရိုက်ထုတ်ခြင်း</span>
+<span class="code-keyword">let</span> i = <span class="code-number">1</span>;
+<span class="code-keyword">while</span> (i <= <span class="code-number">5</span>) {
+  console.log(i);
+  i++;
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>do...while Loop</h4>
+            <p>
+              Code block ကို တစ်ကြိမ် လုပ်ဆောင်ပြီးမှ အခြေအနေကို စစ်ဆေးပါသည်။
+            </p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// 1 မှ 5 အထိ ဂဏန်းများကို ရိုက်ထုတ်ခြင်း</span>
+<span class="code-keyword">let</span> i = <span class="code-number">1</span>;
+<span class="code-keyword">do</span> {
+  console.log(i);
+  i++;
+} <span class="code-keyword">while</span> (i <= <span class="code-number">5</span>);
+            </pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Break and Continue -->
+        <div class="vertical-section">
+          <h3>Break and Continue Statements</h3>
+          <p>
+            Break နှင့် Continue သည် loops များအတွင်း လုပ်ဆောင်ပုံကို
+            ထိန်းချုပ်ရန် အသုံးပြုပါသည်။
+          </p>
+
+          <div class="content-block">
+            <h4>Break Statement</h4>
+            <p>Loop ကို အလယ်မှ ရပ်တန့်စေပါသည်။</p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// 5 ရောက်သည့်အခါ loop ကို ရပ်တန့်ခြင်း</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-number">1</span>; i <= <span class="code-number">10</span>; i++) {
+  <span class="code-keyword">if</span> (i === <span class="code-number">5</span>) {
+    <span class="code-keyword">break</span>;
+  }
+  console.log(i); <span class="code-comment">// 1, 2, 3, 4</span>
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h4>Continue Statement</h4>
+            <p>Loop iteration တစ်ခုကို ကျော်သွားစေပါသည်။</p>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// ဂဏန်းစုံများကိုသာ ရိုက်ထုတ်ခြင်း</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-number">1</span>; i <= <span class="code-number">10</span>; i++) {
+  <span class="code-keyword">if</span> (i % <span class="code-number">2</span> !== <span class="code-number">0</span>) {
+    <span class="code-keyword">continue</span>;
+  }
+  console.log(i); <span class="code-comment">// 2, 4, 6, 8, 10</span>
+}
+            </pre>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>Usage:</strong> Break ကို switch statements နှင့် loops
+              များတွင် အသုံးပြုနိုင်ပြီး၊ Continue ကို loops များတွင်သာ
+              အသုံးပြုနိုင်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Practical Examples -->
+        <div class="vertical-section">
+          <h3>လက်တွေ့ဥပမာများ</h3>
+
+          <div class="example-box">
+            <h4 class="example-title">Example 1: Summing Numbers</h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// 1 မှ 10 အထိ ဂဏန်းများကို ပေါင်းခြင်း</span>
+<span class="code-keyword">let</span> sum = <span class="code-number">0</span>;
+
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-number">1</span>; i <= <span class="code-number">10</span>; i++) {
+  sum += i;
+}
+
+console.log(<span class="code-string">"စုစုပေါင်း: "</span> + sum); <span class="code-comment">// 55</span>
+            </pre>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <h4 class="example-title">Example 2: Checking Weekend Days</h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-keyword">let</span> day = <span class="code-string">"စနေ"</span>;
+
+<span class="code-keyword">if</span> (day === <span class="code-string">"စနေ"</span> || day === <span class="code-string">"တနင်္ဂနွေ"</span>) {
+  console.log(<span class="code-string">"ဒီနေ့ အားလပ်ရက်နေ့ဖြစ်ပါသည်"</span>);
+} <span class="code-keyword">else</span> {
+  console.log(<span class="code-string">"ဒီနေ့ အလုပ်လုပ်ရမည့်နေ့ဖြစ်ပါသည်"</span>);
+}
+            </pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Points Section -->
+        <div class="vertical-section">
+          <div class="section-header">အဓိက အချက်များ</div>
+
+          <div class="content-block">
+            <h4>Conditional Statements</h4>
+            <p>
+              အခြေအနေများပေါ် မူတည်၍ ဆုံးဖြတ်ချက်ချရန် if, else if, else နှင့်
+              switch တို့ကို အသုံးပြုပါ။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Loops</h4>
+            <p>
+              Code များကို ထပ်ခါတလဲလဲ လုပ်ဆောင်ရန် for, while နှင့် do-while
+              loops များကို အသုံးပြုပါ။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Break and Continue</h4>
+            <p>
+              Loop များ၏ လုပ်ဆောင်ပုံကို ထိန်းချုပ်ရန် break နှင့် continue ကို
+              အသုံးပြုပါ။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>အကောင်းဆုံးအလေ့အကျင့်များ</h4>
+            <p>
+              Infinite loops များ ဖြစ်မလာစေရန် အထူးဂရုပြုပါ၊ switch statements
+              များတွင် break များ ထည့်သွင်းပါ၊ loop များအတွက် နားလည်လွယ်သော
+              variable အမည်များ ပေးပါ။
+            </p>
+          </div>
+          <div style="margin-top: 30px; text-align: center">
+            <a
+              href="js_chapter4.html"
+              class="btn"
+              style="display: block; width: 100%; margin-bottom: 15px"
+              >နောက်Chapterသို့</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>JavaScript Course</h3>
+            <p style="color: #bbbbbb">
+              အခြေခံမှစ၍ အဆင့်မြင့် JavaScript နည်းပညာများကို လေ့လာနိုင်ရန်
+              ရည်ရွယ်ပါသည်။
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>အခန်းဆက်များ</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="javascript.html">Chapter 1: JavaScript Introduction</a>
+              </li>
+              <li>
+                <a href="js_chapter2.html">Chapter 2: Variables & Data Types</a>
+              </li>
+              <li>
+                <a href="js_chapter3.html">Chapter 3: Control Structures</a>
+              </li>
+              <li><a href="js_chapter4.html">Chapter 4: Functions</a></li>
+              <li>
+                <a href="js_chapter5.html">Chapter 5: Arrays & Objects</a>
+              </li>
+              <li><a href="js_chapter6.html">Chapter 6: DOM & Events</a></li>
+              <li>
+                <a href="js_chapter7.html"
+                  >Chpater 7: Advanced JavaScript Concepts</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

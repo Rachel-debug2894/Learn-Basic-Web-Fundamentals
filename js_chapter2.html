@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Course - Chapter 2: Variables & Data Types</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+        padding: 20px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 1.8rem;
+        margin-left: 15px;
+      }
+
+      .logo-icon {
+        background: white;
+        color: #ff5722;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin-left: 25px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 8px 15px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        margin-bottom: 50px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .chapter-info {
+        background: rgba(255, 152, 0, 0.9);
+        display: inline-block;
+        padding: 8px 25px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #ff5722;
+        color: white;
+        padding: 14px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+      }
+
+      .btn:hover {
+        background: #e64a19;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Main Content */
+      .chapter-content {
+        margin-bottom: 60px;
+      }
+
+      .content-main {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .sidebar {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        color: #ff5722;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #ff9800;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: #ff5722;
+      }
+
+      h3 {
+        color: #ff9800;
+        font-size: 1.8rem;
+        margin: 30px 0 20px;
+        padding-left: 15px;
+        border-left: 4px solid #ff9800;
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #444;
+      }
+
+      /* Boxes */
+      .concept-box {
+        background: #fff8e1;
+        border-left: 5px solid #ffc107;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .note-box {
+        background: #e3f2fd;
+        border-left: 5px solid #2196f3;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .warning-box {
+        background: #ffebee;
+        border-left: 5px solid #f44336;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      /* Code Styling */
+      .code-container {
+        background: #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .code {
+        color: #f8f8f2;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .code-comment {
+        color: #75715e;
+      }
+
+      .code-keyword {
+        color: #f92672;
+      }
+
+      .code-function {
+        color: #66d9ef;
+      }
+
+      .code-string {
+        color: #a6e22e;
+      }
+
+      .code-number {
+        color: #ae81ff;
+      }
+
+      /* Table Styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #ff9800;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+        padding: 15px 20px;
+        font-size: 1.2rem;
+      }
+
+      td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        font-size: 1.1rem;
+      }
+
+      tr:nth-child(even) {
+        background: #fff8e1;
+      }
+
+      tr:hover {
+        background: #ffecb3;
+      }
+
+      /* Sidebar */
+      .sidebar-title {
+        color: #ff5722;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ff9800;
+        text-align: center;
+      }
+
+      .topics-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+
+      .topics-list li {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        transition: all 0.3s ease;
+      }
+
+      .topics-list li:hover {
+        background: #fff8e1;
+        padding-left: 20px;
+      }
+
+      .topics-list li a {
+        color: #333;
+        text-decoration: none;
+        font-size: 1.1rem;
+        display: block;
+      }
+
+      .topics-list li a:hover {
+        color: #ff5722;
+      }
+
+      .key-points {
+        background: #e3f2fd;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 30px 0;
+      }
+
+      .key-points h4 {
+        color: #1976d2;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .key-points ul {
+        padding-left: 20px;
+      }
+
+      .key-points li {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      /* Examples */
+      .example-container {
+        margin: 30px 0;
+      }
+
+      .example-box {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #4caf50;
+        margin: 25px 0;
+      }
+
+      .example-title {
+        color: #4caf50;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+        color: white;
+        padding: 50px 0 30px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 300px;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        color: #ff9800;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #bbbbbb;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ff9800;
+        padding-left: 5px;
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid #455a64;
+        font-size: 1.1rem;
+        color: #bbbbbb;
+      }
+
+      /* Vertical Layout Enhancements */
+      .vertical-section {
+        margin: 50px 0;
+      }
+
+      .section-header {
+        background: #ff9800;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px 8px 0 0;
+        font-size: 1.8rem;
+        margin-bottom: 0;
+      }
+
+      .section-content {
+        background: white;
+        padding: 30px;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .section-divider {
+        height: 3px;
+        background: linear-gradient(to right, #ff9800, #ff5722);
+        margin: 40px 0;
+        border: none;
+      }
+
+      .content-block {
+        margin: 30px 0;
+        padding: 20px;
+        border-left: 4px solid #ff5722;
+        background: #fff8e1;
+        border-radius: 0 8px 8px 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo {
+          margin-bottom: 20px;
+          justify-content: center;
+        }
+
+        nav ul {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        nav li {
+          margin: 5px 10px;
+        }
+
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        h3 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">JS</div>
+            <h1>JavaScript Courses</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#curriculum">Curriculum</a></li>
+              <li><a href="index.html#courses">Programs</a></li>
+              <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="chapter-info">Chapter 2</div>
+          <h2>Variables & Data Types</h2>
+          <p style="color: #bbbbbb">
+            ကိန်းရှင်များနှင့် ဒေတာအမျိုးအစားများသည် JavaScript ၏
+            အခြေခံအုတ်မြစ်များဖြစ်ပါသည်။ ဤအခန်းတွင် သင်ယူရရှိမည့်
+            အကြောင်းအရာများကို အသေးစိတ်လေ့လာပါမည်။
+          </p>
+          <a href="#content" class="btn">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="content">
+      <div class="chapter-content">
+        <!-- Introduction Section -->
+        <div class="vertical-section">
+          <h2 class="section-title">Variables & Data Types</h2>
+
+          <div class="concept-box">
+            <p>
+              <strong>Variables (ကိန်းရှင်များ)</strong> ဆိုသည်မှာ ဒေတာများကို
+              သိမ်းဆည်းထားရန် နေရာဖြစ်ပြီး၊
+              <strong>Data Types (ဒေတာအမျိုးအစားများ)</strong> ဆိုသည်မှာ
+              သိမ်းဆည်းထားသော ဒေတာ၏ အမျိုးအစားကို ဖော်ပြခြင်းဖြစ်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Variables Declaration -->
+        <div class="vertical-section">
+          <h3>Variables ကြေငြာခြင်း (၃) မျိုး</h3>
+          <p>
+            JavaScript တွင် variable များကို ကြေငြာရန် နည်းလမ်း (၃)
+            မျိုးရှိပါသည်။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// 1. var (အဟောင်းဆုံးနည်းလမ်း - ယခုအခါ သုံးသင့်ပါသည်)</span>
+<span class="code-keyword">var</span> name = <span class="code-string">"မြန်မာ"</span>;
+
+<span class="code-comment">// 2. let (ပြောင်းလဲနိုင်သော variable)</span>
+<span class="code-keyword">let</span> age = <span class="code-number">25</span>;
+age = <span class="code-number">26</span>; <span class="code-comment">// ပြောင်းလဲနိုင်သည်</span>
+
+<span class="code-comment">// 3. const (ပြောင်းလဲ၍မရသော variable)</span>
+<span class="code-keyword">const</span> pi = <span class="code-number">3.14</span>;
+<span class="code-comment">// pi = 3.15; // မှားယွင်းမှုဖြစ်စေသည်</span>
+          </pre>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>မှတ်သားရန်:</strong> let နှင့် const တို့သည် ES6
+              (ECMAScript 2015) မှ စတင်မိတ်ဆက်ခဲ့သော
+              ခေတ်မီနည်းလမ်းများဖြစ်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- Variables Comparison -->
+        <div class="vertical-section" id="Comparison">
+          <h3>Variables အမျိုးအစားများ နှိုင်းယှဉ်ခြင်း</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Reassignable</th>
+                <th>Scope</th>
+                <th>Hoisting</th>
+                <th>Recommended Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>var</td>
+                <td>Yes</td>
+                <td>Function</td>
+                <td>Yes (undefined)</td>
+                <td>အသုံးမပြုသင့်ပါ</td>
+              </tr>
+              <tr>
+                <td>let</td>
+                <td>Yes</td>
+                <td>Block</td>
+                <td>No (TDZ)</td>
+                <td>ပြောင်းလဲနိုင်သောတန်ဖိုးများအတွက်</td>
+              </tr>
+              <tr>
+                <td>const</td>
+                <td>No</td>
+                <td>Block</td>
+                <td>No (TDZ)</td>
+                <td>ပြောင်းလဲ၍မရသောတန်ဖိုးများအတွက်</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="warning-box">
+            <p>
+              <strong>Important:</strong> const ဖြင့် ကြေငြာထားသော object နှင့်
+              array များ၏ property များကိုမူ ပြောင်းလဲနိုင်ပါသေးသည်။ သို့သော်
+              variable ကိုယ်တိုင်ကို ပြန်လည်သတ်မှတ်၍မရပါ။
+            </p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Data Types -->
+        <div class="vertical-section" id="dataType">
+          <h3>7 Fundamental Data Types</h3>
+          <p>JavaScript တွင် အဓိက ဒေတာအမျိုးအစား (၇) မျိုးရှိပါသည်။</p>
+
+          <!-- Primitive Data Types -->
+          <div class="example-box">
+            <h4 class="example-title">Primitive Data Types</h4>
+
+            <div class="content-block">
+              <p><strong>1. String</strong> - စာသားများ</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">let</span> greeting = <span class="code-string">"မင်္ဂလာပါ!"</span>;
+<span class="code-keyword">let</span> country = <span class="code-string">'မြန်မာ'</span>;
+              </pre>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <p><strong>2. Number</strong> - ကိန်းဂဏန်းများ</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">let</span> age = <span class="code-number">30</span>;
+<span class="code-keyword">const</span> pi = <span class="code-number">3.14159</span>;
+              </pre>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <p><strong>3. Boolean</strong> - true/false</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">let</span> isStudent = <span class="code-keyword">true</span>;
+<span class="code-keyword">let</span> isWorking = <span class="code-keyword">false</span>;
+              </pre>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <p><strong>4. Undefined</strong> - သတ်မှတ်မထားသော</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">let</span> address; <span class="code-comment">// undefined</span>
+              </pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-Primitive Data Types -->
+          <div class="example-box">
+            <h4 class="example-title">Non-Primitive Data Types</h4>
+
+            <div class="content-block">
+              <p><strong>5. Null</strong> - တန်ဖိုးမရှိဟု သတ်မှတ်ခြင်း</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">let</span> phone = <span class="code-keyword">null</span>;
+              </pre>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <p><strong>6. Object</strong> - key-value စုံတွဲများ</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">const</span> person = {
+  name: <span class="code-string">"အောင်အောင်"</span>,
+  age: <span class="code-number">25</span>,
+  isStudent: <span class="code-keyword">true</span>
+};
+              </pre>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <p><strong>7. Array</strong> - ဒေတာအစုအဝေး</p>
+              <div class="code-container">
+                <pre class="code">
+<span class="code-keyword">const</span> colors = [<span class="code-string">"အနီ"</span>, <span class="code-string">"အပြာ"</span>, <span class="code-string">"အစိမ်း"</span>];
+<span class="code-keyword">const</span> numbers = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>];
+              </pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Type Conversion -->
+        <div class="vertical-section" id="Tconversion">
+          <h3>Type Conversion (ဒေတာအမျိုးအစား ပြောင်းလဲခြင်း)</h3>
+          <p>
+            JavaScript တွင် ဒေတာအမျိုးအစားများကို အလိုအလျောက် သို့မဟုတ် လက်ဖြင့်
+            ပြောင်းလဲနိုင်ပါသည်။
+          </p>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// String to Number</span>
+<span class="code-keyword">let</span> str = <span class="code-string">"42"</span>;
+<span class="code-keyword">let</span> num = <span class="code-function">Number</span>(str); <span class="code-comment">// 42 (number)</span>
+
+<span class="code-comment">// Number to String</span>
+<span class="code-keyword">let</span> score = <span class="code-number">100</span>;
+<span class="code-keyword">let</span> scoreStr = <span class="code-function">String</span>(score); <span class="code-comment">// "100" (string)</span>
+
+<span class="code-comment">// Boolean Conversion</span>
+<span class="code-keyword">let</span> hasValue = <span class="code-keyword">true</span>;
+<span class="code-keyword">let</span> hasValueStr = hasValue.<span class="code-function">toString</span>(); <span class="code-comment">// "true"</span>
+
+<span class="code-comment">// Automatic Conversion (Type Coercion)</span>
+<span class="code-keyword">let</span> result = <span class="code-string">"5"</span> + <span class="code-number">2</span>; <span class="code-comment">// "52" (string)</span>
+<span class="code-keyword">let</span> total = <span class="code-string">"10"</span> - <span class="code-number">3</span>; <span class="code-comment">// 7 (number)</span>
+          </pre>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Operators -->
+        <div class="vertical-section" id="Op">
+          <h3>Operators (လုပ်ဆောင်ချက်များ)</h3>
+          <p>JavaScript တွင် အဓိက operator အမျိုးအစား (၆) မျိုးရှိပါသည်။</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Operator Type</th>
+                <th>Symbols</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arithmetic (ဂဏန်းသင်္ချာ)</td>
+                <td>+, -, *, /, %</td>
+                <td>10 + 5 = 15</td>
+              </tr>
+              <tr>
+                <td>Assignment (တန်ဖိုးသတ်မှတ်)</td>
+                <td>=, +=, -=, *=</td>
+                <td>x = 10; x += 5 → 15</td>
+              </tr>
+              <tr>
+                <td>Comparison (နှိုင်းယှဉ်)</td>
+                <td>==, ===, !=, !==, >, <</td>
+                <td>5 == "5" → true<br />5 === "5" → false</td>
+              </tr>
+              <tr>
+                <td>Logical (ယုတ္တိ)</td>
+                <td>&&, ||, !</td>
+                <td>true && false → false</td>
+              </tr>
+              <tr>
+                <td>Ternary (သုံးဆင့်)</td>
+                <td>? :</td>
+                <td>age >= 18 ? "လူကြီး" : "လူငယ်"</td>
+              </tr>
+              <tr>
+                <td>Type (အမျိုးအစား)</td>
+                <td>typeof, instanceof</td>
+                <td>typeof "hello" → "string"</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-box">
+            <p>
+              <strong>Important Distinction:</strong> == နှင့် === တို့၏
+              ကွာခြားချက်ကို သိထားရန် အရေးကြီးပါသည်။ == သည် တန်ဖိုးကိုသာ
+              နှိုင်းယှဉ်ပြီး === သည် တန်ဖိုးနှင့် အမျိုးအစား နှစ်မျိုးလုံး
+              နှိုင်းယှဉ်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Variable Naming -->
+        <div class="vertical-section" id="Vname">
+          <h3>Variable Naming Rules (ကိန်းရှင်အမည်ပေးခြင်း စည်းမျဉ်းများ)</h3>
+          <p>
+            ကိန်းရှင်အမည်များ ပေးရာတွင် အောက်ပါစည်းမျဉ်းများကို လိုက်နာရပါမည်။
+          </p>
+
+          <ul class="key-points">
+            <li>
+              အမည်သည် စာလုံး (a-z, A-Z)၊ underscore (_) သို့မဟုတ် dollar sign
+              ($) ဖြင့် စတင်ရပါမည်
+            </li>
+            <li>ဂဏန်းများဖြင့် စတင်၍မရပါ</li>
+            <li>
+              JavaScript ၏ ကြိုတင်သတ်မှတ်ထားသော စကားလုံးများ (reserved words)
+              ကို အသုံးပြု၍မရပါ
+            </li>
+            <li>အမည်များတွင် space မထည့်ရပါ (camelCase ကို အသုံးပြုပါ)</li>
+            <li>
+              ကိန်းရှင်အမည်များသည် သက်ဆိုင်ရာ လုပ်ဆောင်ချက်ကို ဖော်ပြနိုင်ရပါမည်
+            </li>
+          </ul>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// မှန်သော နမူနာများ</span>
+<span class="code-keyword">let</span> firstName = <span class="code-string">"ခိုင်ဝင်း"</span>;
+<span class="code-keyword">const</span> MAX_USERS = <span class="code-number">100</span>;
+<span class="code-keyword">let</span> is_active = <span class="code-keyword">true</span>;
+
+<span class="code-comment">// မှားသော နမူနာများ</span>
+<span class="code-keyword">let</span> 1stPlace; <span class="code-comment">// ဂဏန်းဖြင့်စတင်၍မရ</span>
+<span class="code-keyword">let</span> function; <span class="code-comment">// ကြိုတင်သတ်မှတ်ထားသော စကားလုံး</span>
+<span class="code-keyword">let</span> full name; <span class="code-comment">// space ပါ၍မရ</span>
+          </pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Content -->
+      <div class="sidebar">
+        <h3 class="sidebar-title">Chapter-2</h3>
+        <ul class="topics-list">
+          <li>
+            <a href="#content"
+              ><i class="fas fa-arrow-right"></i> Variables မိတ်ဆက်</a
+            >
+          </li>
+          <li>
+            <a href="#Comparison"
+              ><i class="fas fa-arrow-right"></i> var, let, const
+              ကွာခြားချက်များ</a
+            >
+          </li>
+          <li>
+            <a href="#dataType"
+              ><i class="fas fa-arrow-right"></i> Data Types အမျိုးအစားများ</a
+            >
+          </li>
+          <li>
+            <a href="#dataType"
+              ><i class="fas fa-arrow-right"></i> Primitive vs Non-Primitive</a
+            >
+          </li>
+          <li>
+            <a href="#Tconversion"
+              ><i class="fas fa-arrow-right"></i> Type Conversion</a
+            >
+          </li>
+          <li>
+            <a href="#Op"
+              ><i class="fas fa-arrow-right"></i> Operators အမျိုးမျိုး</a
+            >
+          </li>
+          <li>
+            <a href="#Vname"
+              ><i class="fas fa-arrow-right"></i> Variable Naming Rules</a
+            >
+          </li>
+        </ul>
+
+        <div class="key-points">
+          <h4>အဓိက သိထားရမည့်အချက်များ</h4>
+          <ul>
+            <li>Variable ကြေငြာရာတွင် let နှင့် const ကိုသာ အဓိကသုံးပါ</li>
+            <li>const ဖြင့် ကြေငြာပါက တန်ဖိုးပြောင်းလဲ၍မရ</li>
+            <li>JavaScript ဒေတာအမျိုးအစား (၇) မျိုးရှိသည်</li>
+            <li>== နှင့် === တို့၏ ကွာခြားချက်ကို သိထားပါ</li>
+            <li>ကိန်းရှင်အမည်ပေးရာတွင် camelCase ကို အသုံးပြုပါ</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center">
+          <a
+            href="js_chapter3.html"
+            class="btn"
+            style="display: block; width: 100%; margin-bottom: 15px"
+            >နောက်Chapterသို့</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>JavaScript Course</h3>
+          <p style="color: #bbbbbb">
+            အခြေခံမှစ၍ အဆင့်မြင့် JavaScript နည်းပညာများကို လေ့လာနိုင်ရန်
+            ရည်ရွယ်ပါသည်။
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>အခန်းဆက်များ</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="javascript.html">Chapter 1: JavaScript Introduction</a>
+            </li>
+            <li>
+              <a href="js_chapter2.html">Chapter 2: Variables & Data Types</a>
+            </li>
+            <li>
+              <a href="js_chapter3.html">Chapter 3: Control Structures</a>
+            </li>
+            <li><a href="js_chapter4.html">Chapter 4: Functions</a></li>
+            <li><a href="js_chapter5.html">Chapter 5: Arrays & Objects</a></li>
+            <li><a href="js_chapter6.html">Chapter 6: DOM & Events</a></li>
+            <li>
+              <a href="js_chapter7.html"
+                >Chpater 7: Advanced JavaScript Concepts</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

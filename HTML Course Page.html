@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Course – Lesson Page</title>
+  <style>
+    /* Body */
+    body {
+      font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #fceaff, #e0f7fa, #e6f0ff);
+      color: #333;
+      font-size: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 40px;
+      background-color: #A1B0F3;
+      margin-top: 0px;
+      font-size: 18px;
+    }
+    header h2{
+  margin: 0;
+color: black;}
+    .logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4e00c2;
+}
+ nav a {
+      color: black;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #6a1b9a;
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-image: url("images/HTML Background.jpg");
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 130px 20px;
+      position: relative;
+      color: white;
+    }
+
+    .hero h2, .hero p, .hero .btn {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ba68c8, #64b5f6);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      background: linear-gradient(90deg, #f3e5f5, #e1f5fe);
+      -webkit-background-clip: text;
+      color: #8e24aa;
+      margin: 40px 0 20px;
+    }
+
+    /* Overview */
+    .overview {
+      background: linear-gradient(135deg, #f3e5f5, #e1f5fe);
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      line-height: 1.6;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(135deg, #e1bee7, #bbdefb);
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .sidebar-title {
+      color: #333;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .topics-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topics-list li {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .topics-list li:hover {
+      background: rgba(255,255,255,0.6);
+      padding-left: 20px;
+    }
+
+    .topics-list li a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1.1rem;
+      display: block;
+    }
+
+    /* Section Wrapper */
+    .section {
+      padding: 50px;
+      background: linear-gradient(135deg, #f3e5f5, #e1f5fe);
+      border-radius: 12px;
+      margin: 40px auto;
+      width: 70%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Chapter */
+    .chapter {
+      background: #ffffff;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 900px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-left: 6px solid #ba68c8;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .chapter:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .chapter h2 {
+      background: linear-gradient(90deg, #e1bee7, #bbdefb);
+      color: #2c2c54;
+      font-size: 1.4rem;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: -15px -15px 15px -15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .chapter h3 {
+      color: #8e24aa;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* Paragraph */
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Code Box */
+    .code-box {
+      background: #fafafa;
+      padding: 15px;
+      border-left: 5px solid #8e24aa;
+      border-radius: 8px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin: 20px 0;
+    }
+
+    .code {
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      flex: 1;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+      color: #2e2e2e;
+    }
+
+    .example {
+      padding: 10px;
+      max-width: 30%;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      flex: 1;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .example img {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+
+    .caption {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #ba68c8;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    td {
+      background-color: #f9f9f9;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f3e5f5;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #A1B0F3;
+      text-align: center;
+      padding: 30px;
+      font-size: 18px;
+      margin-top: 50px;
+    }
+
+    .link {
+      background-color: #e1f5fe;
+      padding: 50px 20px;}
+      .box {
+      background: linear-gradient( #fceaff, #e0f7fa, #e6f0ff);
+      border-radius: 30px;
+      padding: 20px 15px;
+      margin: 20px auto;
+      width: 50%;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      position: relative;}
+      .box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);}
+      .box a {
+      color: #0077cc;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;}
+      .box a:hover {
+      color: #005fa3;}
+      .icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #dff2fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 18px;
+      color: #0077cc;}
+      .extra-files {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      margin-left: 45px;}
+      .extra-files a {
+      display: block;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #0088dd;
+      margin: 8px 0;}
+      .extra-files a:hover {
+      color: #005fa3;}
+      .box.active .extra-files {
+      max-height: 500px; 
+      padding-top: 10px;}
+      .extra-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      margin-top: 15px;}
+
+    .box.active .extra-content {
+      max-height: 1000px; 
+      padding-top: 10px;}
+    .lecture-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;}
+    .lecture-table th, 
+    .lecture-table td {
+      border: 1px solid #cce5f7;
+      padding: 12px;
+      text-align: left;}
+      .lecture-table th {
+      background: #0077cc;
+      color: white;
+      font-weight: 600;}
+      .lecture-table tr:nth-child(even) {
+      background: #f0f8fc;}
+      .lecture-table td a {
+      color: #005fa3;
+      text-decoration: none;
+      font-weight: 500;}
+      .lecture-table td a:hover {
+      color: #003f73;}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h2>CodeTrio<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-ubuntu" viewBox="0 0 16 16">
+  <path d="M2.273 9.53a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.547Zm9.467-4.984a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546M7.4 13.108a5.54 5.54 0 0 1-3.775-2.88 3.27 3.27 0 0 1-1.944.24 7.4 7.4 0 0 0 5.328 4.465c.53.113 1.072.169 1.614.166a3.25 3.25 0 0 1-.666-1.9 6 6 0 0 1-.557-.091m3.828 2.285a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546m3.163-3.108a7.44 7.44 0 0 0 .373-8.726 3.3 3.3 0 0 1-1.278 1.498 5.57 5.57 0 0 1-.183 5.535 3.26 3.26 0 0 1 1.088 1.693M2.098 3.998a3.3 3.3 0 0 1 1.897.486 5.54 5.54 0 0 1 4.464-2.388c.037-.67.277-1.313.69-1.843a7.47 7.47 0 0 0-7.051 3.745"/>
+</svg></h2>
+<div class="nav-container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#curriculum">Curriculum</a>
+      <a href="index.html#courses">Programs</a>
+      <a href="index.html#contact">Contact Us</a>
+    </nav></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>HTML COURSE</h2>
+    <p>HTML ဆိုတာ Website တစ်ခု တည်ဆောက်ဖို့ သုံးတဲ့ အခြေခံဘာသာစကားပါ။ ဒီဘာသာစကားထဲမှာ Tag လို့ခေါ်တဲ့ အမှတ်အသားတွေကို သုံးပြီး စာသား၊ ဓာတ်ပုံ၊ ခေါင်းစဉ် စတဲ့ အကြောင်းအရာတွေကို သီးခြားခွဲပြီး ဖော်ပြနိုင်ပါတယ်။ အဲဒီကြောင့် HTML ကို Website တစ်ခုလုပ်ဖို့ အခြေခံအဆောက်အအုံအနေနဲ့ သုံးကြပါတယ်။</p>
+    <a href="#chapter" class="btn">Start Learning</a>
+  </section>
+
+  <!-- Course Overview -->
+  <section>
+    <h2 class="section-title">Course Overview</h2>
+    <div class="overview">
+      <p>This course is designed for absolute beginners who want to learn how to build a basic but beautiful web page using HTML. Throughout this course, you'll learn:</p>
+      <ul>
+        <li>What HTML is and how it works</li>
+        <li>Basic structure and elements of an HTML page</li>
+        <li>Creating headings, paragraphs, and formatted text</li>
+        <li>Embedding images, links, and multimedia</li>
+        <li>Creating forms and tables</li>
+        <li>Using Frame</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sidebar Content -->
+      <div class="sidebar">
+        <h3 class="sidebar-title">HTML Course Content</h3>
+        <ul class="topics-list">
+          <li>
+            <a href="#chapter-1">
+              <i class="fas fa-arrow-right"></i>Chapter 1: Structuring Documents For the Web</a>
+          </li>
+          <li>
+            <a href="#chapter-2">
+              <i class="fas fa-arrow-right"></i>Chapter 2: Basic Elements and Lists</a>
+          </li>
+          <li>
+            <a href="#chapter-3"><i class="fas fa-arrow-right"></i>Chapter 3: Basic HTML Links</a>
+          </li>
+          <li>
+            <a href="#chapter-4"><i class="fas fa-arrow-right"></i>Chapter 4: Images, Audio and Video</a>
+          </li>
+          <li>
+            <a href="#chapter-5"><i class="fas fa-arrow-right"></i>Chapter 5: Table</a>
+          </li>
+          <li>
+            <a href="#chapter-6"><i class="fas fa-arrow-right"></i>Chapter 6: Forms</a>
+          </li>
+          <li>
+            <a href="#chapter-7"><i class="fas fa-arrow-right"></i>Chapter 7: Frames</a>
+          </li>
+        </ul>
+      </div>
+
+  <!-- Chapter section (Full Width Style) -->
+<section id="chapter" style="background-color: #e0f7fa; padding: 60px 20px;">
+  <h2 class="section-title" style="color: #8e24aa; font-size: 2.5rem; margin-bottom: 40px;"><code class="btn">HTML သင်ခန်းစာများ</code></h2>
+
+  <!-- Chapter 1 -->
+  <section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-1" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 1: Structuring Documents For the Web</h2>
+
+    <h3>1.1: HTML ဆိုတာဘာလဲ</h3>
+    <p>
+      HTML ဆိုတာ HyperText Markup Language ကို ခေါ်ပါတယ်။ Web page တစ်ခုအတွက် structure ဖန်တီးရာမှာ အသုံးပြုတဲ့ ဘာသာစကားဖြစ်ပါတယ်။အခြားသော Markup Language များလည်းရှိပါသေးတယ်။ XML, YAML, Markdown စသည်တို့ပါ။Language မတူလို့ ရေးသားပုံ မတူပေမယ့်၊ Markup Language များ၏ ရည်ရွယ်ချက်ကတော့ အတူတူပါပဲ။ဘာကြောင့်ဒီlanguage ကိုသုံးရတာလဲဆိုရင် လူတွေအနေနဲ့ကြည့်မယ်ဆိုရင်ဒီweb pageတွေမှာဘယ်ဟာကခေါင်းစဉ်၊စာကိုယ်၊ဓာတ်ပုံတွေ၊ဇယားတွေကိုခွဲခြားသိပေမဲ့ ကွန်ပျူတာမှာပေါ့ ဒါတွေကိုခွဲခြားသိနိုင်စွမ်းမရှိပါဘူး။ ဒါကြောင့်ကွန်ပျူတာကနားလည်နိုင်တဲ့ HyperText Markup Language ကိုသုံးပီး website တွေကိုရေးသားရခြင်းဖြစ်ပါတယ်။<br><br>
+      HTML တွင် tag များကို အသုံးပြုပြီး content များကို header, paragraph, image, link စတဲ့ format များဖြင့်ပြသနိုင်ပါတယ်။HTML tag တွေကိုလေ့လာပြီး မိမိကိုယ်တိုင်စမ်းသပ်ရေးသားလို့ရအောင် နှစ်သက်ရာ Code Editor တွေကိုသုံးပီးရေးလို့ရပါတယ်။လက်ရှိမှာတော့ VS Code တို့ Sublime Text တို့ကတော့အသုံးများဆုံးဖြစ်ပါတယ်။ Download ပြုလုပ်ပီး သုံးလို့ရအောင်လို့ ဒီ code editorနှစ်ခုရဲ့ linkကိုပါအောက်မှာဖော်ပြပေးထားပါတယ်။
+      <ul>
+        <li><a href="https://code.visualstudio.com/download">https://code.visualstudio.com/download</a></li>
+        <li><a href="https://www.sublimetext.com/download_thanks?target=win-x64">https://www.sublimetext.com/download_thanks?target=win-x64</a></li>
+      </ul>
+    </p>
+    <hr class="blue-break">
+    <h3>1.2: HTML Basic and Element Structure</h3>
+    <p>
+      <ol>
+        <li>HTML တွင် အဓိကအရေးကြီးသော Structure များကတော့-</li>
+      <ul>
+        <li>&lt;!DOCTYPE html&gt; — စာမျက်နှာသည် HTML5 ဖြစ်ကြောင်း ပြောသည်။</li>
+        <li>&lt;html&gt; — HTML စာမျက်နှာ၏ root element ဖြစ်သည်။</li>
+        <li>&lt;head&gt; — Metadata, title, styles စသဖြင့် နေရာမရအချက်အလက်များကိုပါဝင်စေသည်။</li>
+        <li>&lt;body&gt; — ဝက်ဘ်မှာ မြင်ရမည့်အကြောင်းအရာအားလုံးပါဝင်သည်။</li>
+      </ul>
+    </ol>
+    </p>
+     <div class="code-box">
+    <div class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;index.htm&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My First Heading&lt;/h1&gt;
+    &lt;p&gt;My first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/1.1.png" alt="Example Output">
+    </div>
+</div>
+
+    <p>ထပ်မံလေ့လာရမယ့် Element တွေအကြောင်း ထပ်မပြောခင် Element တွေရဲ့ ဖွဲ့စည်းပုံ အကြောင်းအရင်ရှင်းပြချင်ပါတယ်။ HTML Element တစ်ခုမှာ အများအားဖြင့် အခုလို အပိုင်း(4)ပိုင်းပါဝင်ပါတယ်။</p><br/>
+      <div class="example">
+    <img src="images/1.2.png" width="300"/>
+    <div class="caption">Element Structure</div>
+  </div>
+    <br/>
+  <p>အဖွင့် Tag နဲ့ အပိတ်Tagကြားထဲမှာ Content တည်ရှိပီး၊ အဖွင့်Tagထဲမှာ Attribute လို့ခေါ်တဲ့ သတ်မှတ်ချက်တွေပါဝင်နိုင်ပါတယ်။ Content နဲ့ အပိတ် Tagမပါတဲ့ Element တွေလည်းရှိပါသေးတယ်။ သူတို့ကိုတော့ Void Tag, Empty Tag စသဖြင့်ခေါ်ကြတယ်။ HTML မှာ Element ပေါင်း(100) လောက်ရှိသလို၊ Attribute တွေလည်းအများကြီးရှိနေပါတယ်။</p></li>
+  <hr class="blue-break">
+  <h3>1.3: Basic Text Formatting</h3>
+  <p>
+  HTML မှာ ခေါင်းစဥ်တွေကိုထည့်သွင်းအတွက် &lt;hn&gt; Elements တွေဖြစ်တဲ့ &lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;, &lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt; တို့ကို ကိုယ်ရေးContentပေါ်မှာမူတည်ပြီးသူ့နေရာနဲ့သူလိုအပ်ချက်အလိုက်ရွေးချယ်အသုံးပြုနိုင်ပါတယ်။</p>
+  <div class="code-box" >
+    <div class="code">
+  &lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;index.htm&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Heading 1&lt;/h1&gt;
+    &lt;h2&gt;Heading 2&lt;/h2&gt;
+    &lt;h3&gt;Heading 3&lt;/h3&gt;
+    &lt;h4&gt;Heading 1&lt;/h4&gt;
+    &lt;h5&gt;Heading 1&lt;/h5&gt;
+    &lt;h6&gt;Heading 1&lt;/h6&gt;
+  &lt;/body&gt;
+  &lt;/html&gt;
+ </div>
+ <div class="example">
+<img src="images/1.3.png" alt="hn elements" />
+      </div>
+      <br/>
+    </div>
+
+      <p>basic text formattingမှာ  &lt;hn&gt; Elements အပြင်နောက်ထပ် ၃ မျိုးရှိပါသေးတယ်။၎င်းတို့ကတော့ &lt;p&gt;, &lt;pre&gt;, &lt;br/&gt; tagတွေပဲဖြစ်ပါတယ်။ဒီtagတွေ ရဲ့အကြောင်းကိုတော့အောက်က table(1.1) မှာရှင်းပြပေးထားပါတယ်။</p>
+      <div style="overflow-x: auto;">
+         <table>
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&lt;p&gt;</td>
+              <td>စာပိုဒ်တွေကိုထည့်သွင်းဖို့အတွက် Paragraphရဲ့အတိုကောက်ဖြစ်တဲ့&lt;p&gt;Elementကိုသုံးရပါတယ်။</td>
+            </tr>
+            <tr>
+              <td>&lt;pre&gt;</td>
+              <td>HTMLထဲမှာcode နမူနာတွေရေးပြချင်တဲ့အခါမှာ သုံးတယ်။ဒါ့အပြင်HTML ရဲ့တခြားနေရာမှာSpaceတွေ Tabတွေ Enterတွေထည့်ချင်သလောက်ထည့်အလုပ်မလုပ်ပါဘူး။ &lt;pre&gt;ထဲမှာရေးထားတဲ့ Contentမှာတော့ Spaceတွေ Tabတွေ Enterတွေပါရင်ပါတဲ့အတိုင်းအလုပ်လုပ်ပေးပါတယ်။</td>
+            </tr>
+            <tr>
+              <td>&lt;br/&gt;</td>
+              <td>&lt;br/&gt; tag ဟာ စာကြောင်းသစ် ခွဲရန် သုံးတဲ့ HTML element တစ်ခုပါ။Normal text မှာ Enter ခေါက်တာလိုပဲ စာကြောင်းကို ခွဲပေးမှာ ဖြစ်ပြီး၊ block element (ဥပမာ &lt;p&gt;) တစ်ခုလုံး မဖွင့်ဘဲ လိုချင်သလောက် line break လုပ်နိုင်ပါတယ်။</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <hr class="blue-break">
+    </div></section>
+
+    <!-- Chapter 2 -->
+    <section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-2" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 2: Basic Elements and Lists</h2>
+      <h3>2.1: Presentational Elements</h3>
+      <p>
+        HTML ထဲမှာ Presentational Elements ဆိုတာက စာသား၊ အကြောင်းအရာတို့ကို ပုံဖော်ဖော်ပြပုံ (visual appearance) ပြောင်းပေးမယ့် tag များ ဖြစ်တယ်။Presentational Elementsတွေကတော့-&lt;b&gt; ,&lt;i&gt;, &lt;u&gt;, &lt;s&gt;, &lt;strike&gt;, &lt;tt&gt;, &lt;sup&gt;, &lt;sub&gt;, &lt;big&gt;, &lt;small&gt;, &lt;hr/&gt; တီု့ပဲဖြစ်ပါတယ်။ဒီသင်ခန်းစာမှာတော့ tag တိုင်းရဲ့လုပ်လုပ်ပုံနဲ့အသုံးပြုပုံကိုရှင်းလင်းပြောပြပေးသွားမှာပဲဖြစ်ပါတယ်။
+        <ul>
+          <li>&lt;b&gt; tag ကို HTML ထဲမှာ စာသားကို အထူးပြုဖို့ သုံးတယ်။ ဒီ tag ကို သုံးတာက စာသားရဲ့ဆိုလိုရင်း မပြောင်းပေမဲ့ အထူးသဖြင့် သတိစိုက်စေချင်တဲ့ စကားလုံး၊ စာပိုဒ်တစ်ခုကို ငြိမ့်ထူစေချင်တဲ့အခါ အသုံးပြုတာပဲဖြစ်ပါတယ်။ ဥပမာ Warning စကားလုံးတစ်ခုကို အထူလေးထားလိုက်ရင် ဖတ်သူက အလွယ်တကူ တွေ့နိုင်မှာပဲဖြစ်တယ်။</li>
+          <li>&lt;i&gt;tag သည် စာသားItalic ပုံစံ စာလုံးအစောင်းနဲ့ဖော်ပြစေချင်ရင်အသုံးပြုတယ်။ အဓိပ္ပါယ်အရ,&lt;i&gt; သည် အဓိကအကြောင်းအရာမဟုတ်သော စကားလုံးများ (ဥပမာ — နိုင်ငံခြားစကားဝေါဟာရ, စာနယ်ဇင်းခေါင်းစဉ်, စာအုပ်နာမည်) ကို သီးခြားပြသဖို့ သုံးတတ်တယ်။</li>
+          <li>&lt;u&gt; အရေးကြီးတဲ့ စာလုံးတွေကို underline တားပြီးပြချင်ရင် အသုံးပြုနိုင်တယ်။ </li>
+          <li>&lt;s&gt;, နှင့်&lt;strike&gt;ဒီ tag နှစ်ခုလုံးက စာသားကို အကြောင်းမရှိတော့ကြောင်း ဖျက်ကြောင်းဖော်ပြဖို့ အသုံးပြုတယ်။ ဥပမာ၊ စျေးနှုန်းတစ်ခုကို အဟောင်းထားပြီး, အသစ်တစ်ခုထည့်ချင်တဲ့အခါ သုံးတယ်။</li>
+          <li>&lt;tt&gt;သည် Teletype Text ကို ဆိုလိုပြီး, Monospace font (စာလုံးအချင်းတူ) ဖြင့် ဖော်ပြပေးတယ်။ အရင်က computer terminal သို့မဟုတ် typewriter ပုံစံကဲ့သို့သော စာပုံဖော်မှုအတွက် သုံးခဲ့တယ်။</li>
+          <li>&lt;sup&gt; tag သည် superscript (စာကြောင်းပေါ်ပိုင်း) တွင် တင်ရေးချင်တဲ့စာလုံးများအတွက် သုံးတယ်။ ဥပမာ၊ သင်္ချာထဲက power notation (x²) သို့မဟုတ် အညွှန်းစကားလုံးများ (e.g., 1st) တို့အတွက် အသုံးများတယ်။</li>
+          <li>&lt;sub&gt;tag သည် subscript (စာကြောင်းအောက်ပိုင်း) တွင် ဆင်းရေးချင်တဲ့ စာလုံးများအတွက် သုံးတယ်။ ဥပမာ၊ ဓာတုဗေဒ formula (H₂O) တွင် ₂ ကဲ့သို့သော နံပါတ်များတွင်အသုံးများပါတယ်။</li>
+          <li>&lt;big&gt; tag သည် စာလုံးအရွယ်ကြီးဖို့ သုံးတယ်။အဓိပ္ပါယ်မပြောင်းပေမဲ့ သီးခြားကြီးမားစွာ ဖော်ပြချင်ရင်သုံးတတ်တယ်။</li>
+          <li>&lt;small&gt; tag သည် စာလုံးအရွယ်လေးကို သေးစေဖို့ သုံးတယ်။ အဓိကအနေနဲ့တော့ footnotes, copyright text, သို့မဟုတ် သေးငယ်စွာ ဖော်ပြလိုတဲ့ အကြောင်းအရာများအတွက် သုံးတတ်တယ်။</li>
+          <li>&lt;hr/&gt; tag သည် Horizontal Rule (မျဉ်းတစ်ကြောင်း) တင်ရန်အသုံးပြုတယ်။ အကြောင်းအရာနှစ်ခုကို visually ခွဲချင်တဲ့အခါ သုံးပါတယ်။</li>
+        </ul>
+      </p>
+        <p>ဒီtagတွေရဲ့နမူနာ codeနဲ့ example outputကီုအောက်မှာဖော်ပြပေးထားပါတယ်။</p>
+        <div class="code-box">
+    <div class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;index.htm&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Presentational Elements&lt;/h2&gt;
+     &lt;b&gt;Bold Tag&lt;/b&gt;
+     &lt;i&gt;Italic Tag&lt;/i&gt;
+     &lt;u&gt;Underline Tag&lt;/u&gt;
+     &lt;s&gt;20000&lt;/s&gt;
+     &lt;strike&gt;15000&lt;/strike&gt;
+     &lt;tt&gt;Type&lt;/tt&gt;
+     1&lt;sup&gt;st&lt;/sup&gt;
+     H&lt;sub&gt;2&lt;/sub&gt;O
+     &lt;big&gt;Bigger&lt;/big&gt;
+     &lt;small&gt;smaller&lt;/small&gt;
+     Hello&lt;hr/&gt;Bye Bye
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/2.1.png" alt="Example Output" width="400" height="500">
+    </div>
+</div>
+   <hr class="blue-break">
+  <h3>2.2: Phrase Elements</h3>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Description</th>
+          <th>Example Input</th>
+          <th>Example Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>&lt;em&gt;</td>
+          <td>စာသားကို အရေးပါစွာ အာရုံစိုက်ဖော်ပြရာမှာ သုံးသည်။ အများအားဖြင့် italic ပုံစံနဲ့ ပြသပေးသည်။</td>
+          <td>This is&lt;b&gt;emphasis&lt;/&gt;text.</th>
+          <td>This is <em>emphasis</em>text.</td>
+        </tr>
+        <tr>
+          <td>&lt;strong&gt;</td>
+          <td>အလွန်အရေးကြီးသော စာသားကို ဖော်ပြရန် သုံးသည်။ bold ပုံစံနဲ့ ပြပြီး semantic အဓိပ္ပါယ်ပါဝင်သည်။</td>
+          <td>It is&lt;strong&gt;very important&lt;/strong&gt;.</th>
+          <td>It is <strong>very important</strong>.</td>
+        </tr>
+        <tr>
+          <td>&lt;address&gt;</td>
+          <td>လိပ်စာတွေကို &lt;address&gt; Element နဲ့ဖော်ပြနိုင်ပါတယ်</td>
+          <td>&lt;address&gt;123 HTML St., Web City&lt;/address&gt;</th>
+          <td><address>123 HTML St., Web City</address></td>
+        </tr>
+        <tr>
+          <td>&lt;time&gt;</td>
+          <td>ရက်စွဲနဲ့အချိန်တွေကို &lt;time&gt;  သုံးပြီးဖော်ပြလို့ရပါတယ်</td>
+          <td>&lt;time&gt;August 3, 2025&lt;/time&gt;</th>
+          <td><time datetime="2025-08-03">August 3, 2025</time></td>
+        </tr>
+        <tr>
+          <td>&lt;abbr&gt;</td>
+          <td>အတိုကောက် စကားလုံးကို အဓိပ္ပါယ်ဖော်ပြရန် သုံးသည်။</td>
+          <td>&lt;abbr title="World Health Organization"&gt;WHO&lt;/abbr&gt;</th>
+          <td><abbr title="World Health Organization">WHO</abbr></td>
+        </tr>
+        <tr>
+          <td>&lt;blockquote&gt;</td>
+          <td>ဆောင်ပုဒ်တွေ၊ဆိုရိုးစကားတွေ၊ အကိုးအကားတွေကို Quote လုပ်ပြီးပြချင်တယ်ဆိုရင် &lt;blockquote&gt; ကိုအသုံးပြုနိုင်တယ်</td>
+          <td>&lt;blockquote&gt;HTML is the foundation of the web.&lt;/blockquote&gt;</th>
+          <td><blockquote>HTML is the foundation of the web.</blockquote></td>
+        </tr>
+        <tr>
+          <td>&lt;q&gt;</td>
+          <td> အတိုချုံးထားသော Quote (inline) ကို ဖော်ပြပါတယ်</td>
+          <td>He said &lt;q&gt;Hello&lt;/q&gt; to me.</th>
+          <td>He said <q>Hello</q> to me.</td>
+        </tr>
+        <tr>
+          <td>&lt;dfn&gt;</td>
+          <td>Definition တစ်ခု၏အဓိကစကားလုံးကိုဖော်ပြပေးခြင်း </td>
+          <td>&lt;dfn&gt;HTML&lt;/dfn&gt; is a markup language.</th>
+          <td><dfn>HTML</dfn> is a markup language.</td>
+        </tr>
+        <tr>
+          <td>&lt;cite&gt;</td>
+          <td>စာသားတွေကို Highlight တားချင်တဲ့အခါမှာ အသုံးပြုတယ်</td>
+          <td>&lt;mark&gt;Highlighted&lt;/mark&gt;</th>
+          <td><mark>Highlighted</mark></td>
+        </tr>
+        <tr>
+          <td>&lt;cite&gt;</td>
+          <td>စာအုပ်၊ စာရေးဆရာ၊ အနုပညာလက်ရာများ၏ ခေါင်းစဉ် ဖော်ပြရန် သုံးသည်</td>
+          <td>&lt;cite&gt;Hamlet&lt;/cite&gt; by Shakespeare</th>
+          <td><cite>Hamlet</cite> by Shakespeare</td>
+        </tr>
+        <tr>
+          <td>&lt;code&gt;</td>
+          <td>Programming code ကို ဖော်ပြရာမှာ codeနမူနာတွေကို HTML ထဲမှာ ထည့်ရေးပြချင်တဲ့အခါ &lt;code&gt; ကိုသုံးပါတယ်</td>
+          <td>&lt;code&gt;console.log("Hello");&lt;/code&gt;</th>
+          <td><code>console.log("Hello");</code></td>
+        </tr>
+        <tr>
+          <td>&lt;kbd&gt;</td>
+          <td>Keyboard မှ ထည့်သွင်းရမည့် စာသားကို ဖော်ပြရာမှာသုံးတယ်</td>
+          <td>&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt;</th>
+          <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+        </tr>
+        <tr>
+          <td>&lt;var&gt;</td>
+          <td>Programming variable ကို ဖော်ပြရာမှာအသုံးပြုနိုင်ပါတယ်</td>
+          <td>&lt;var&gt;x&lt;/var&gt; = 5;</th>
+          <td><var>x</var> = 5;</td>
+        </tr>
+        <tr>
+          <td>&lt;samp&gt;</td>
+          <td>Program output ကို ဖော်ပြရာတွင်အသုံးပြုပါတယ်</td>
+          <td>&lt;samp&gt;File not found&lt;/samp&gt;</th>
+          <td><samp>File not found</samp></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="blue-break">
+  <h3>2.3: Lists</h3>
+  <p>
+      HTML Listတွေကိုဖော်ပြဖို့အတွက် &lt;ul&gt;, &lt;ol&gt; ဆိုပြီး Elementနှစ်မျိုးရှိပါတယ်။Listထဲမှာထည့်မယ့်Itemအတွက်ကတော့&lt;li&gt;ကိုသုံးရပါမယ်။HTML မှာအဓိက Listအမျိုးအစား(၃)မျိုးရှိပါတယ်။
+      <ul><dl>
+        <li><dt>Ordered List</dt></li>
+        <dd>Ordered Listအတွက်ကတော့&lt;ol&gt;ကိုအသုံးပြုပီးသေချာစီစဥ်ထားတဲ့စာရင်းတွေကိုရေးချင်တဲ့အခါမှာအသုံးပြုပါတယ်။Ordered listတွင် itemများကို သို့မဟုတ် တို့ဖြင့်သေချာဖော်ညွှန်းပြလေ့ရှိပါတယ်။</dd>
+        <li><dt>Unordered List</dt></li>
+        <dd>Unordered Listအတွက်ကတော့&lt;ul&gt;ကိုအသုံးပြုပီး အချက်အလက်တွေကိုအစီအစဥ်မလိုအပ်ဘဲ နဲ့ဖော်ပြတာပဲဖြစ်ပါတယ်။</dd>
+        <li><dt>Nested List</dt></li>
+        <dd>Nested List က List တစ်ခုထဲမှာ နောက်ထပ် List တစ်ခု ထည့်သွင်းထားတာကို ခေါ်တယ်။အကြောင်းအရာကို အဓိကအပိုင်း၊ ရိုးရိုးအပိုင်း အဖြစ် ခွဲခြားဖော်ပြနိုင်တယ်။Nested Listရေးသားနည်းကိုဥပမာပြောပြရရင်အဓိက List (&lt;ol&gt; or &lt;ul&gt; ) ထဲမှာ &lt;li&gt; ထည့်ပြီး အဲဒီ &lt;li&gt; ထဲမှာ နောက်ထပ် &lt;ol&gt; or &lt;ul&gt; ထည့်ပြီးရေးခြင်းဖြစ်ပါတယ်။</dd>
+      </dl>
+    </ul>
+  </p>
+  <hr class="blue-break">
+</div></section>
+
+
+<section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-3" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 3: Basic HTML Links</h2>
+    <h3>3.1: Basic HTML Links</h3>
+    <p>HTML မှာ Link ဆိုတာက သင့်ရဲ့ websiteစာမျက်နှာတစ်ခုကနေ တခြားစာမျက်နှာ၊ တခြားwebsite၊ ဒါမှမဟုတ် ဖိုင်တစ်ခုဆီသွားနိုင်အောင် ချိတ်ဆက်ပေးတဲ့အရာပါ။
+အဓိကအားဖြင့် &lt;a&gt; ဆိုတဲ့ Anchor Tag ကို သုံးပြီး linkတစ်ခု ဖန်တီးရပါတယ်။လင့်ခ် တစ်ခုကို ဖန်တီးချင်ရင် href ဆိုတဲ့ attribute ထဲမှာ သွားမယ့် လိပ်စာ (URL) ကို ထည့်ပေးရပါတယ်။ဥပမာ၊ Google သို့သွားချင်ရင် <code class="btn">&lt;a href="https://www.google.com"&gt;Google သို့ သွားမယ်&lt;/a&gt;</code>ဆိုပြီးရေးရုံပါပဲ။</p>
+<p>ထို့ပြင် target="_blank" ဆိုတဲ့ attribute ကိုထည့်ပြီးဒီလိုမျိုးရေးလိုက်ရင် လင့်ခ်ကို Tab အသစ် ထဲမှာဖွင့်ပေးပါလိမ့်မယ်။<code class="btn">&lt;a href="https://www.google.com" target="_blank" &gt;Google သို့ သွားမယ်&lt;/a&gt;</code></p>
+<p>အဲဒါကြောင့် Basic Link တွေကိုအလွယ်တကူအကြောင်းသိထားရင် Website အများစုမှာ အသုံးချနိုင်ပါတယ်။</p>
+  <hr class="blue-break">
+  <h3>3.2: Internal Link</h3>
+  <p>Website တစ်ခုမှာ တူညီတဲ့ Page အတွင်းက အပိုင်းတစ်ခုကနေ တခြားအပိုင်းတစ်ခုဆီ သွားချင်တဲ့အခါ Internal Link ကို သုံးပါတယ်။ ဒီနည်းက especially စာအများကြီးပါတဲ့ စာမျက်နှာများ၊ စာအုပ်ပုံစံ website တွေမှာ အရမ်းအသုံးဝင်ပါတယ်။Internal Link ဆိုတာ တူညီတဲ့ HTML file အတွင်း ရှိနေရာတစ်ခုမှ တခြားနေရာတစ်ခုဆီ သွားဖို့သုံးတဲ့ Link ဖြစ်ပါတယ်။ဥပမာ – စာအုပ်ဇယား (Table of Contents) ထဲက "ဆက်သွယ်ရန်" ဆိုတဲ့ Menu ကို နှိပ်လိုက်တာနဲ့ စာမျက်နှာအောက်ခြေက Contact Section ဆီ အလိုလျောက်ကျသွားတာမျိုးပါ။Internal Link သုံးချင်ရင် သွားချင်တဲ့ Section ကို id attribute နဲ့ သီးသန့်အမည်ပေးရပါတယ်။id ဆိုတာ HTML element တစ်ခုကို ခွဲခြားဖို့ သီးသန့်ပေးထားတဲ့ အမှတ်အသားလိုမျိုးပါ။ဥပမာ –  <b>&lt;section id="contact"&gt;</b> ဆိုရင် "contact" ဟာ အဲဒီ section ရဲ့ သီးသန့်နာမည်ဖြစ်ပါတယ်။</p>
+    <p>Internal Link ကို ဘယ်လို ချိတ်သလဲဆိုရင်-Link တစ်ခုဆီမှာ သွားချင်တဲ့ id ကို # (hash symbol) နဲ့ ထည့်ပေးရပါတယ်။ဥပမာ – &lt;a href="#contact"&gt;ဆက်သွယ်ရန်&lt;/a&gt;။ ဒီမှာ #contact ဆိုတာက id="contact" ရှိတဲ့ Section ဆီ သွားမယ်လို့ဆိုလိုတာပါ။Internal Linkရဲ့အသုံးဝင်တဲ့နေရာတွေကတော့-
+    <ul>
+      <li>စာဇယားနဲ့ အကြောင်းအရာများ – Chapter 1, Chapter 2, Chapter 3 လို ခြားပြီးတစ်ချက်နှိပ်ရုံနဲ့ သီးသန့်နေရာဆီ သွားနိုင်မယ်။</li>
+      <li>စာမျက်နှာအောက်ဆုံး Contact Form – Website Menu မှာ "ဆက်သွယ်ရန်" ကိုနှိပ်လိုက်တာနဲ့ အောက်ဆုံးရောက်သွားမယ်။</li>
+      <li>FAQ Section – မေးခွန်းနဲ့ အဖြေ တွေကို အပိုင်းလိုက်လွယ်ကူစွာ သွားနိုင်မယ်။</li>
+    </ul>
+  </p>
+  <div class="example">
+        <img src="images/3.1.png">
+        <div class="caption">Internal Link Flow</div>
+    </div>
+    <p>အပေါ်မှာပြထားတဲ့Figure 1.3ကတော့Internal Linkရဲ့ချိတ်ဆက်ပုံပဲဖြစ်ပါတယ်။ဒီပုံရဲ့ချိတ်ဆက်မှုကိုရှင်းပြပေးပါမယ်။
+      <ol> 
+        <li>Navigation Link မှာ href="#sectionName" ထည့်ပါ</li>
+        <li>သွားမယ့် Section ကို id="sectionName" နဲ့ သတ်မှတ်ပါ</li>
+        <li>Link ကို နှိပ်လိုက်တာနဲ့ Browser က Page အတွင်း Target Section ဆီ လှမ်းသွားမယ်</li>
+      </ol></p>
+      <p>Internal Link နဲ့ id Attribute သုံးခြင်းက တူညီတဲ့ Page အတွင်း section-to-section သွားရာမှာ အမြန်နှင့် အဆင်ပြေစေပါတယ်။ Website Navigation ကို အကျယ်တဝင်အသုံးချနိုင်ပြီး သုံးစွဲသူတွေ အကြောင်းအရာရှာဖွေရတာကို အလွန်လွယ်ကူစေပါတယ်။</p>
+      <hr class="blue-break">
+      <h3>3.3: Navigation Bar</h3>
+      <p>Navigation Bar (Navbar) ဆိုတာ Website တစ်ခုရဲ့ အဓိကမီနူး ဖြစ်ပြီး၊ သုံးစွဲသူတွေကို Website အတွင်း မတူညီတဲ့ အပိုင်းများ (Pages or Sections) ဆီ သွားနိုင်အောင် လမ်းညွှန်ပေးတဲ့ UI အစိတ်အပိုင်းတစ်ခုပါ။ ဥပမာ– Website ထဲက "Home | About | Courses | Contact" ဆိုတဲ့ အပေါ်ဘားတွေပဲဖြစ်ပါတယ်။Navigation Barကိုဘာအတွက်ရည်ရွယ်ထားတာလဲဆိုရင်Website အသုံးပြုသူတွေလိုချင်တဲ့အကြောင်းအရာကိုမြန်မြန်ဆန်ဆန်ရှာဖွေနိုင်အောင်နဲ့Website structure ကို ထင်ရှားစေတဲ့အတွက်ပဲဖြစ်ပါတယ်။</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Navigation Bar ရဲ့ အဓိကအစိတ်အပိုင်း</th>
+            <th>Navigation Bar အမျိုးအစား</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Logo/Brand Name - Website ရဲ့ အမည် သို့မဟုတ် logo</td>
+            <td>Horizontal Navbar - အပေါ်ဘား (အရပ်လိုက်)</td>
+          </tr>
+          <tr>
+            <td>Menu Links – Section သို့မဟုတ် Page ဆီ သွားဖို့ Link များ</td>
+            <td>Vertical Navbar – ဘယ်/ညာဘက်တန်းလိုက် Menu</td>
+          </tr>
+          <tr>
+            <td>Optional Features – Search box, Buttons, Icons (login, cart)</td>
+            <td>Responsive Navbar – Mobile View မှာ Hamburger Menu အဖြစ်ပြောင်းခြင်း</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Navigation Bar ဟာ Website တစ်ခုအတွက် မရှိမဖြစ်လိုအပ်တဲ့ Navigation Tool ဖြစ်ပြီး၊ အကြောင်းအရာတွေကို ရှာဖွေရန်လွယ်ကူစေတယ်၊ Website Design ကို Professional လိုက်ဖက်စေတယ်၊ သုံးစွဲသူတွေ အချိန်ကုန်သက်သာစေတယ်။</p>
+      <hr class="blue-break">
+    </div></section>
+
+    <section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-4" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 4: Images, Audio and Video</h2>
+    <h3>4.1: HTML မှာ Image ထည့်သွင်းနည်း</h3>
+    <p>HTML မှာ ဓာတ်ပုံတစ်ပုံထည့်ချင်ရင် &lt;img&gt; tag ကိုအသုံးပြုတယ်။ဓာတ်ပုံထည့်တာက webpage ကို လှပစေတယ်၊ သတင်းအချက်အလက်ကို မြန်ဆန်စွာနားလည်အောင်လည်း ကူညီပေးတယ်။</p>
+    <p>ဓာတ်ပုံထည့်တဲ့အချိန်မှာ အဓိကသတိထားရမယ့် Attribute တွေက –
+      <ul>
+        <li>src (source) → ဓာတ်ပုံရဲ့လိပ်စာ၊ local file path သို့မဟုတ် internet URL</li>
+        <li>alt (alternative text) → ဓာတ်ပုံ မပြနိုင်တဲ့အခါ ပြမယ့်စာသား (SEO & accessibility အတွက် အရေးကြီး)</li>
+        <li>width / height → ပုံအရွယ်အစားညှိ</li>
+        <li>title → ဓာတ်ပုံပေါ် mouse cursor ယားတဲ့အခါ ပေါ်မယ့် tooltip text</li>
+      </ul>
+    </p>
+    <div class="code-box">
+          <div class="code">
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+    &lt;title&gt;Image&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;img src="examplephoto.png"&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+        </div>
+          <div class="example">
+          <img src="images/4.1.png" width="500" height="300">
+        </div>
+      </div>
+      <p>ဒီပေါ်မှာပြထားတဲ့example code နဲ့output ကတော့ HTML မှာဘာAttribute မှမသုံးပဲ&lt;imf&gt; Tagကိုရေးပြထားတဲ့ပုံစံပဲဖြစ်ပါတယ်။</p>
+    <div class="code-box">
+          <div class="code">
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+    &lt;title&gt;Image&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;img src="examplephoto.png" alt="HTML image" width="200" height="200" title="HTML image"&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+        </div>
+          <div class="example">
+          <img src="images/4.2.png" width="500" height="300">
+        </div>
+      </div>
+      <p>ဒီပေါ်မှာပြထားတဲ့example code နဲ့output ကတော့HTML မှာAttribute တွေကိုသုံးပြီး&lt;img&gt; tagကိုအရွယ်အစားချိန်ညှိပြီးရေးပြထားတဲ့ပုံစံပဲဖြစ်ပါတယ်။</p>
+      <hr class="blue-break">
+    <h3>4.2: Using Images as Links</h3>
+    <p>တခါတလေ Webpage ထဲက ဓာတ်ပုံတစ်ပုံကို နှိပ်လိုက်တာနဲ့ တခြား Page သို့ သွားစေချင်တယ်။HTML ထဲမှာ &lt;a&gt; tag ကို ပုံ &lt;img&gt; နဲ့တွဲသုံးပြီး ပုံကို click လုပ်ရင် တခြား page သို့ သွားနိုင်တဲ့ link ဖြစ်အောင်လုပ်နိုင်တယ်။</p>
+    <p>ဉပမာအားဖြင့် –
+      <ul>
+        <li>Company logo ကို နှိပ်လိုက်တာနဲ့ Homepage သို့ သွားစေခြင်း</li>
+        <li>Product ဓာတ်ပုံကို နှိပ်လိုက်တာနဲ့ Product details သို့ သွားစေခြင်း</li>
+        <li>Promotion banner ကို နှိပ်တာနဲ့ Promotion page သို့ ပြောင်းခြင်း</li>
+      </ul>
+    </p>
+    <p>Image ကို Link အဖြစ် သုံးတာက Visual attention ကို အလွန်လွယ်ကူစွာ ဆွဲယူနိုင်တယ်။စာထက်ပုံကလွယ်ကူပြီး user ကို click လုပ်စေတယ်။Visual navigation အဖြစ်အသုံးပြုလို့ရတယ်။သီးသန့် Call-to-Action design တစ်ခုအဖြစ်လည်းရတယ်။</p>
+    <p>Image ကို Link အဖြစ် သုံးတာမှာသတိထားဖို့လိုတာလေးတွေကတော့-accessibility & SEO အတွက်ပုံမှာ alt attribute ထည့်ပေးရမယ်။File size မကြီးအောင် optimization လုပ်ထားရပါမယ်။</p>
+    <hr class="blue-break">
+    <h3>4.3: File Size နဲ့ Image Format မျိုးစုံ</h3>
+    <p>Webpage ထဲမှာ ဓာတ်ပုံအသုံးပြုမယ်ဆိုရင် File Format ရွေးချယ်မှုက အရေးကြီးတယ်။ Format မမှန်ရင် File size ကြီးပြီး Loading မမြန်၊ အရည်အသွေးကျနိုင်တယ်။ ဒါအပြင်image formatတွေ ကို သင့်တင့်စွာရွေးချယ်နိုင်ဖို့လဲလိုအပ်ပါတယ်။ဒါကြောင့်အောက်မှာtable နဲ့image format အကြောင်းနဲ့အသုံးပြုရမယ့်နေရာတွေကိုရှင်းပြပေးထားပါတယ်။</p>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Useful Place</th>
+            <th>Advantage</th>
+            <th>Disadvantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>JPEG (.jpg)</td>
+            <td>Photos, complex images</td>
+            <td>File size သေး, color richness များ</td>
+            <td>Transparent မထောက်ပံ့, compression artifacts ဖြစ်နိုင်</td>
+          </tr>
+          <tr>
+            <td>PNG (.png)</td>
+            <td>Logos, icons, transparent background images</td>
+            <td>Transparency support, lossless quality</td>
+            <td>File size ကြီးနိုင်</td>
+          </tr>
+          <tr>
+            <td>GIF (.gif)</td>
+            <td>Simple animations, small icons</td>
+            <td>Animation support, small file size for few colors</td>
+            <td>Limited to 256 colors, quality မကောင်းနိုင်</td>
+          </tr>
+          <tr>
+            <td>WebP (.webp)</td>
+            <td>Web optimization (images/photos/icons)</td>
+            <td>Small file size, good quality, transparency support</td>
+            <td>Old browsers မတချို့မထောက်ပံ့နိုင်</td>
+          </tr>
+          <tr>
+            <td>SVG (.svg)</td>
+            <td>Vector graphics, icons, logos</td>
+            <td>Infinite scalability, very small file size</td>
+            <td>Complex images/photographs မသင့်တင့်</td>
+          </tr>
+          <tr>
+            <td>BMP (.bmp)</td>
+            <td>Rarely used, simple uncompressed images</td>
+            <td>High quality</td>
+            <td>File size အလွန်ကြီး, web usage မသင့်တင့်</td>
+          </tr>
+        </tbody>
+      </table>
+    <hr class="blue-break">
+    <h3>4.4: Audio နဲ့ Video ကို Web Page ထဲထည့်သွင်းနည်း</h3>
+    <p>HTML ထဲမှာ &lt;audio&gt; နဲ့ &lt;video&gt; tag တွေကို အသုံးပြုပြီးWebsite ထဲမှာ သီချင်း၊ အသံသတင်း၊ ဗီဒီယိုတင်နိုင်တယ်။ဒီလိုလုပ်တာက သုံးစွဲသူအတွေ့အကြုံ (User Experience) ကို မြှင့်တင်ပေးတယ်။Audio (အသံ)ကိုအသုံးပြုနိုင်မယ့်နေရာများကတော့ – သတင်းစာ website တွေမှာ သတင်းအသံဖတ်ပေးခြင်း၊Education website တွေမှာ lecture voice notes ထည့်ခြင်း၊Podcast website တွေမှာ episode upload လုပ်ခြင်း နဲ့ Background music အနေနဲ့ တချို့သော personal portfolio sitesတွင်အသုံးပြုနိုင်ပါတယ်။ Video (ဗီဒီယို)အသုံးပြုနိုင်မယ့်နေရာများကတော့ – Education အနေနဲ့ သင်ခန်းစာ ဗီဒီယိုများတင်ခြင်း၊ Marketingအပိုင်းမှာတော့ Product promotion videoများလည်းတင်ပြပေးနိုင်တယ်၊သတင်းဗီဒီယိုများနဲ့ Live streaming videoတို့ကိုလည်းပြသပေးလို့ရါတယ်။</p>
+      <p>Audio နဲ့ Video ကိုသုံးခြင်းဖြင့်ဘယ်နေရာမှာအားသာချက်တွေရရှိနိုင်လဲဆိုရင်-
+      <ul>
+        <li>စာဖတ်ချင်မယ့်သူမဟုတ်ဘဲ နားဖြင့်နားထောင်ချင်သူတွေအတွက် အဆင်ပြေမယ်</li>
+        <li>တိကျတဲ့သံထွက်၊ အသံလှလှနဲ့ content ကိုပိုစွမ်းအားရှိစေတယ်</li>
+        <li>စာထက်ပိုပြီး လွယ်လွယ်နားလည်နိုင်တယ်</li>
+        <li>Webpage ပေါ်မှာ သုံးစွဲသူနဲ့ အချိန်ပိုလက်ခံနေရစေတယ် (Engagement time တိုးတယ်)</li>
+        <li>Social media share rate မြင့်တယ်</li>
+      </ul>
+    </p>
+      <p>Audio & Video သုံးတဲ့အချိန်မှာ သတိထားဖို့လိုအပ်တာတွေကတော့-
+      <ul>
+        <li>File size ကို သေးအောင် စနစ်တကျ (compress) လုပ်ရမယ်</li>
+        <li>Format သင့်တင့်မှု (e.g., MP3 for audio, MP4/WebM for video)</li>
+        <li>Mobile responsive ဖြစ်အောင် ပြင်ဆင်ရမယ်</li>
+        <li>Autoplay သုံးချင်ရင် သုံးစွဲသူအဆင်မပြေစေမလား စဉ်းစားရမယ်</li>
+      </ul>
+    </p>
+    <p>Audio နဲ့ Video ထည့်သွင်းတာက Website ကို အကြောင်းအရာပိုနက်ရှိုင်းစေပြီး သုံးစွဲသူနဲ့ ဆက်ဆံမှု (engagement) ပိုတိုးတယ်။ဒါပေမဲ့ Performance နဲ့ သုံးစွဲသူ အတွေ့အကြုံ (UX) ကိုလည်း တပြိုင်နက်ထဲ သတိထားဖို့လိုတယ်။</p>
+    <hr class="blue-break">
+  </div></section>
+
+  <section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-5" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 5: Table</h2>
+      <h3>5.1: Introducing Tables</h3>
+      <p>HTML Tables ဆိုတာ data တွေကို အတန်း (rows) နဲ့ အကွက် (columns) ပုံစံနဲ့ ခွဲထားနိုင်တဲ့ နည်းလမ်း တစ်ခုဖြစ်ပါတယ်။ဇယားကို သုံးပြီးတော့ –နေ့ရက်ဇယား (Calendar)၊ Students Marks Table၊ Price List၊ Time Schedule စသဖြင့် အချက်အလက်ကို စုစည်းပြီး အဆင်ပြေစွာ ဖော်ပြနိုင်တယ်။Tableမှာအဓိကအနေနဲ့Row (အတန်း)၊ Column (အကွက်) ၊ Cell (အကွက်)တို့ပါဝင်ပါတယ်။ ဥပမာအနေနဲ့ပြရမယ်ဆိုရင်တော့
+        <pre style="color: #8e24aa; font-size: 1.8rem;">             ---------------------------------
+             |   Student Name   |   Marks    |
+             ---------------------------------
+             |       Aye Aye    |     85     |
+             |       Mg Mg      |     90     |
+             |       Hla Hla    |     78     |
+             ---------------------------------</pre></p>
+      <p>ဒီလို data တွေကို စုစည်းဖော်ပြရင် user တွေအတွက် လွယ်ကူသလို စီမံခန့်ခွဲသူတွေအတွက်လည်း အသုံးဝင်ပါတယ်။</p>
+      <hr class="blue-break">
+      <h3>5.2: Basic Table Elements and Attributes</h3>
+      <p>HTML ဇယားတွေမှာ အခြေခံ tag တွေ၊ attribute တွေကို သုံးပြီး ပုံစံထွက်အောင် ဖန်တီးရတယ်။</p>
+      <p>Tableအတွက် အခြေခံ Elementsတွေကတော့-
+        <ol>
+          <li>&lt;table&gt; → ဇယားတစ်ခုအစပြုရန်</li>
+          <li>&lt;tr&gt; → တစ်ကြောင်း (row) ဖန်တီးရန်</li>
+          <li>&lt;td&gt; → အချက်အလက် cell တစ်ခုဖော်ပြရန်</li>
+          <li>&lt;th&gt; → Heading cell (အကျဉ်းချုပ်ခေါင်းစဉ် cell)</li>
+        </ol>
+      </p>
+      <p>HTML ဇယားတွေမှာအသုံးများတဲ့ Attributesတွေကတော့-
+        <ul>
+          <li>border → ဇယားအကွက်နဲ့အကွက်ကြားကို ဘောင်ထည့်ဖို့</li>
+          <li>cellpadding → cell အတွင်းပိုင်း spacing</li>
+          <li>cellspacing → cell အပြင်ဘက် spacing</li>
+          <li>width / height → ဇယား အကျယ်အနက် သတ်မှတ်ဖို့</li>
+        </ul>
+      </p>
+      <div class="code-box">
+    <div class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Table&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table border="2"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Student Names&lt;/th&gt;
+    &lt;th&gt;Mark&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Aye Aye&lt;/td&gt;
+    &lt;td&gt;85&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Mg Mg&lt;/td&gt;
+    &lt;td&gt;90&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Hla Hla&lt;/td&gt;
+    &lt;td&gt;78&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/5.1.png" alt="Example Output" width="400" height="500">
+    </div>
+</div>
+<p>ဒါကတော့table elementsတွေနဲ့ attribute ကိုသုံးပီးတော့ tableကိုနမူနာရေးပြထားတာပဲဖြစ်ပါတယ်။</p>
+   <hr class="blue-break">
+   <h3>5.3: Grouping Sections of a Table</h3>
+   <p>HTML Table မှာ thead, tbody, tfoot ဆိုတဲ့ element တွေက အရေးကြီးပါတယ်။ဒါက ဇယားကို အပိုင်းပိုင်း ခွဲပြီး စာသားဖတ်သူနဲ့ browser နှစ်ဖက်စလုံးအတွက် အဆင်ပြေစေတယ်။
+    <ul>
+      <li>&lt;thead&gt; → ဇယားရဲ့ အပေါ်ပိုင်း (သုံးသပ်ခေါင်းစဉ်)</li>
+      <li>&lt;tbody&gt; → အဓိက content (data တွေပါမယ့်အပိုင်း)</li>
+      <li>&lt;tfoot&gt; → အဆုံးပိုင်း (စုစုပေါင်း သို့မဟုတ် Note အစရှိသည်)</li>
+    </ul>
+    <pre style="color: #8e24aa; font-size: 1.8rem;">        -------------------------------
+        |   Subject   |   Marks       |   <-- thead
+        -------------------------------
+        |   English   |    85         |   <-- tbody
+        |   Math      |    90         |
+        |   Science   |    78         |
+        -------------------------------
+        |  Total      |   253         |   <-- tfoot
+        -------------------------------</pre>
+        <p>ဒီလို ခွဲသုံးတာကြောင့် table data တွေကို ဆက်လက်ဖွဲ့စည်းထားပြီး အလွယ်တကူနားလည်နိုင် သလို browser, search engine တွေကလည်း table ကို structured data အနေနဲ့ ခွဲစိပ်ဖတ်နိုင် တယ်။</p>
+    <hr class="blue-break">
+    <h3>5.4: Nested Tables</h3>
+    <p>Nested table ဆိုတာ ဇယားအတွင်း အခြားဇယား ထပ်ထည့်ထားခြင်း ကို ဆိုလိုပါတယ်။ဥပမာ – ကျောင်းသားတစ်ဦးရဲ့ အချက်အလက် ဇယားတစ်ခုထဲမှာ လိပ်စာ နဲ့ ဆက်သွယ်ရန်ဖုန်းနံပါတ်ကို ထပ်ပြီး အပိုဇယားအနေနဲ့ ထည့်ချင်တဲ့အခါ သုံးတယ်။</p>
+    <pre style="color: #8e24aa; font-size: 1.8rem;">        ----------------------------------------------------
+        |   Student Name   |   Details                     |
+        ----------------------------------------------------
+        |   Aye Aye        |   Address: Yangon             |
+        |                  |   -------------------------   |
+        |                  |   | Phone |   09xxxxxx     |  |  <-- nested table
+        |                  |   -------------------------   |
+        ----------------------------------------------------</pre>
+        <p>Nested tableကိုသုံးခြင်းဖြင့်Complex data တွေကို တစ်နေရာထဲမှာ စုစည်းပြနိုင်တယ်၊Report tables, timetable တို့မှာ အပိုင်းလိုက် ခွဲပြနိုင်တယ်။ဒါပေမဲ့သတီထားသင့်တဲ့အချက်တွေကတော့ - Nested tables အများကြီးသုံးမယ်ဆိုရင် Page loading နှေးနိုင်တယ်၊Mobile Responsive အတွက် အခက်အခဲတွေဖြစ်နိုင်တယ်။ဒါကြောင့် Nested Tables ကို လိုအပ်တဲ့နေရာမှာသာ သုံးရမယ်။</p>
+    <div class="code-box">
+    <div class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Nested Table Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+   &lt;table border="1" cellspacing="0" cellpadding="5"&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Student Name&lt;/th&gt;
+      &lt;th&gt;Details&lt;th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Aye Aye&lt;/td&gt;
+      &lt;td&gt;
+        Address: Yangon
+        &lt;br&gt;&lt;br&gt;
+        &lt;table border="1" cellspacing="0" cellpadding="5"&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Phone&lt;th/&gt;
+            &lt;td&gt;09xxxxxx&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/table&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/5.2.png" alt="Example Output" width="400" height="300">
+    </div>
+</div>
+<hr class="blue-break">
+</div></section>
+
+<section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-6" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 6: Forms</h2>
+    <p>Form ဆိုတာ အသုံးပြုသူ (user) ရဲ့ အချက်အလက်တွေကို ရယူဖို့ သုံးတဲ့ နည်းလမ်းတစ်ခုပါ။ဥပမာ –
+      <ul>
+          <li>Login form</li>
+          <li>Registration form</li>
+          <li>Search box</li>
+          <li>Survey form</li>
+        </ul>
+      </p>
+    <p>Form မရှိဘဲဆိုရင် website မှာ user တွေက သူတို့ရဲ့အချက်အလက်တွေ (စာသား, ရွေးချယ်မှု, password, file) တို့ကို ထည့်မပေးနိုင်ပါဘူး။ဒါကြောင့် HTML Form ဆိုတာ website နှင့် user ဆက်သွယ်ပေးတဲ့ အကြောင်းအရာအရေးကြီးဆုံး နည်းလမ်း ဖြစ်ပါတယ်။</p>
+    <hr class="blue-break">
+    <h3>6.1: Introducing Forms</h3>
+    <p>HTML Form ကို စတင်ဖန်တီးတဲ့အခါ &lt;form&gt; element ကို သုံးရမယ်။ဒီ &lt;form&gt; ထဲမှာ အမျိုးမျိုးသော input တွေ (text box, password, button, checkbox, radio, etc.) ထည့်သွင်းပေးနိုင်တယ်။Form ကို ယူပြီးပြောရရင် –
+      <ul>
+        <li>ပုံစံစာရွက် (Paper Form) နဲ့ တူတူပဲ၊ တစ်ယောက်ချင်းစာရင်းသွင်းရာမှာ သက်ဆိုင်ရာအချက်အလက်တွေဖြည့်ပေးရတာပဲ။</li>
+        <li>HTML form ကတော့ ဒီလိုပုံစံကို website ပေါ်မှာ ဖန်တီးပေးတဲ့ နည်းလမ်း ဖြစ်တယ်။</li>
+      </ul>
+    </p>
+      <div class="code-box">
+    <div class="code">
+        &lt;!DOCTYPE html&gt;
+        &lt;html&gt;
+        &lt;head&gt;
+          &lt;title&gt;Simple Form&lt;/title&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+          &lt;h2&gt;Student Contact Form&lt;/h2&gt;
+          &lt;form&gt;
+            &lt;p&gt;
+              Name: &lt;input type="text" name="name"&gt;
+            &lt;/p&gt;
+            &lt;p&gt;
+              Email: &lt;input type="email" name="email"&gt;
+            &lt;/p&gt;
+            &lt;p&gt;
+              Phone: &lt;input type="text" name="phone"&gt;
+            &lt;/p&gt;
+            &lt;p&gt;
+              &lt;input type="submit" value="Submit"&gt;
+            &lt;/p&gt;
+          &lt;/form&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/6.1.png" alt="Example Output" width="400" height="300">
+    </div>
+</div>
+    <p>ဒီပုံထဲမှာ Text Input, Submit Button တို့ပါဝင်တဲ့ အလွယ်ဆုံး form ကို မြင်ရမယ်။Form ဆိုတာ အသုံးပြုသူနဲ့ Website တို့ ဆက်သွယ်တဲ့ ချိန်ဆ ဆိုတာ သိထားရမယ်။</p>
+    <hr class="blue-break">
+    <h3>6.2: Creating a Form with the &lt;form&gt; Element</h3>
+    <p>&lt;form&gt; element သုံးပြီး Form တစ်ခုကို ဖန်တီးတဲ့အခါ attributes (သတ်မှတ်ချက်များ) အများကြီးရှိပါတယ်။
+      <ol>
+        <li>action attribute – အသုံးပြုသူပေးတဲ့ data ကို ပေးပို့မယ့် server သို့မဟုတ် page ကို ညွှန်းပေးတယ်။
+            <ul><li>ဥပမာ → action="submit.php" ဆိုရင် Form data ကို submit.php သို့ ပေးပို့မယ်။</li></ul></li>
+        <li>method attribute – Data ပေးပို့တဲ့နည်းကို သတ်မှတ်ပေးတယ်။
+            <ul>
+              <li>GET → URL မှာ parameter အနေနဲ့ပေါ်တယ်။</li>
+              <li>POST → URL မှာမပေါ်ဘဲ ပိုလုံခြုံတဲ့နည်းဖြစ်တယ်။</li>
+            </ul></li>
+        <li>id / name attribute – Form ကို ခွဲခြားဖို့ သုံးတယ်။</li>
+        <li>enctype attribute – File upload လိုမျိုး binary data ပေးပို့ဖို့ သုံးတယ်။</li>
+        <li>target attribute – Result ကို ဘယ်နေရာမှာ ဖော်ပြမလဲ ဆိုတာ သတ်မှတ်တယ် (ဥပမာ – new tab, same page, etc.)။</li>
+      </ol>
+    </p>
+    <div class="code-box">
+    <pre style="color: #8e24aa; font-size: 1.2rem;">     User Fills Form
+        ↓
+   Press Submit Button
+        ↓
+   Data Goes to Server (action)
+        ↓
+   Server Processes Data
+  </pre>
+  </div>
+  <p>ဒီ diagram ကီုကြည့်ခြင်းဖြင့် Form ရဲ့ အဓိကအလုပ်က အသုံးပြုသူ input → server သို့ ပေးပို့ခြင်းဖြစ်ကြောင်းကိုသေချာသိနိုင်မှာပဲဖြစ်ပါတယ်။</p>
+  <hr class="blue-break">
+  <h3>6.3: Form Controls (Form အတွင်းရှိ control များ)</h3>
+  <p>Form control ဆိုတာ အသုံးပြုသူ data ထည့်နိုင်အောင် လုပ်ပေးတဲ့ အစိတ်အပိုင်းများ ဖြစ်တယ်။အများဆုံးသုံးကြတာတွေက –
+    <ol>
+      <li>Text Inputs – အသုံးပြုသူ စာရိုက်နိုင်တဲ့ input box
+        <ul><li>eg. Name, Email, Address</li></ul></li>
+      <li>Buttons – Submit, Reset, or Custom Action ပြုလုပ်နိုင်သည့် button</li>
+      <li>Checkboxes – အများအပြားထဲက များစွာရွေးချယ်နိုင်သည့် control
+        <ul><li>eg. Hobbies → [✔] Reading, [✔] Music, [ ] Sports</li></ul></li>
+      <li>Radio Buttons – Option အများကြားထဲက တစ်ခုသာရွေးချယ်နိုင်သည့် control
+        <ul><li>eg. Gender → (•) Male ( ) Female</li></ul></li>
+      </ol>
+    </p>
+    <div class="code-box">
+    <div class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Simple Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form&gt;
+    &lt;p&gt;
+      Name: &lt;input type="text" name="name"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      Gender: 
+      &lt;input type="radio" name="gender" value="male" checked&gt; Male
+      &lt;input type="radio" name="gender" value="female"&gt; Female
+    &lt;/p&gt;
+    &lt;p&gt;
+      Hobbies: 
+      &lt;input type="checkbox" name="hobby_music" checked&gt; Music
+      &lt;input type="checkbox" name="hobby_sports"&gt; Sports
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;input type="submit" value="Submit"&gt;
+    &lt;/p&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    <div class="example">
+        <img src="images/6.2.png" alt="Example Output" width="400" height="300">
+    </div>
+</div>
+    <p>Form controls တွေက user တွေကို အချက်အလက်ထည့်နိုင်အောင် လုပ်ပေးတဲ့ ခလုတ်များ ဖြစ်တယ်။ဒါကြောင့် HTML form ထဲမှာ အရေးကြီးဆုံးအပိုင်းဖြစ်တယ်။</p>
+    <hr class="blue-break">
+    <h3>6.4: Advanced Features: Grouping, Labels, Sending Data</h3>
+    <p>အခြေခံ form လေ့လာပြီးနောက်ပိုင်းမှာ ပိုပြီး professional forms ဖန်တီးနိုင်ဖို့ လေ့လာရမယ့်အပိုင်းတွေရှိတယ် –
+      <ol>
+        <li>Grouping with &lt;fieldset&gt; and &lt;legend&gt;
+          <ul>
+            <li>Form controls တွေကို အုပ်စုလိုက် ခွဲဖို့ သုံးတယ်။</li>
+            <li>eg. Personal Info / Contact Info လိုမျိုး အပိုင်းလိုက်ခွဲနိုင်တယ်။</li>
+          </ul>
+        </li>
+        <li>Labels (&lt;label&gt;)
+          <ul>
+            <li>Input field တွေနဲ့ text ကို ချိတ်ဆက်ပေးတယ်။</li>
+            <li>eg. "Name:" ဆိုတဲ့စာနဲ့ text box တစ်ခုကို ချိတ်ထားလို့ click လုပ်ရင် form field ကို focus လုပ်နိုင်တယ်။</li>
+          </ul>
+        </li>
+        <li>Sending Data to Server
+          <ul>
+            <li>Form ကို Submit လုပ်တဲ့အချိန် GET/POST နည်းလမ်းနဲ့ Data ပေးပို့တယ်။</li>
+            <li>Server က Data ကို ရယူပြီး Database ထဲထည့်နိုင်တယ်။</li>
+          </ul>
+        </li>
+      </ol>
+    </p>
+    <pre style="color: #8e24aa; font-size: 1.2rem;">    -----------------------------------------
+    |   Personal Information                |
+    |   -------------------------------     |
+    |   Name: [_________]                   |
+    |   Email: [_________]                  |
+    -----------------------------------------
+    |   Contact Information                 |
+    |   -------------------------------     |
+    |   Phone: [_________]                  |
+    |   Address: [_________]                |
+    -----------------------------------------
+  </pre>
+  <p>ဒီလို Grouping, Labels တွေသုံးပြီး ဖန်တီးရင် အဆင်ပြေပြီး စနစ်တကျဖတ်နိုင်တဲ့ form ဖြစ်လာမယ်။HTML Forms ဆိုတာ Website အတွက် အဓိကအရေးကြီးတဲ့အပိုင်းဖြစ်ပြီး User → Server အချက်အလက်ဖလှယ်မှုကို စတင်ပေးတယ်။</p>
+  <hr class="blue-break">
+</div></section>
+
+
+<section class="section">
+  <div style="margin-bottom: 60px;">
+    <h2 class ="section-title" id="chapter-7" style="color: #8e24aa; font-size: 2rem; margin-bottom: 15px;">Chapter 7: Frames</h2>
+    <p>Frames ဆိုတာ HTML ရဲ့ အရင်ခေတ်တွေမှာ တစ်ခုတည်းသော Browser window ထဲမှာ အခြား web pages တွေကို ခွဲထားပြီး တပြိုင်နက် ပြပေးနိုင်ဖို့ အသုံးပြုတဲ့ နည်းလမ်း ဖြစ်ပါတယ်။ဥပမာ –
+      <ul>
+        <li>ဘယ်ဘက်ဘက် Sidebar တစ်ခုမှာ Menu ထားပြီး</li>
+        <li>ညာဘက်အပိုင်းမှာ အသေးစိတ် Content ပြချင်ရင် Frame သုံးနိုင်တယ်။</li>
+      </ul>
+    </p>
+    <p>မကြာသေးခင်က modern websites တွေမှာ CSS, JavaScript နည်းပညာတွေက တိုးတက်လာတဲ့အတွက် Frames ကို အများကြီး မသုံးတော့ပေမယ့်၊ HTML history နဲ့ Web design အခြေခံကို နားလည်ဖို့ Frame ကို လေ့လာရသင့်တယ်။</p>
+    <hr class="blue-break">
+    <h3>7.1: Introducing Frames & The &lt;frameset&gt; Element</h3>
+    <p>Frameset ဆိုတာ Frames တွေကို ဖန်တီးဖို့ အသုံးပြုတဲ့ HTML tag ဖြစ်တယ်။&lt;frameset&gt; ကတော့ &lt;body&gt; element အစားသုံးရတယ်။</p>
+    <p>Frameset Attributes –
+      <ul>
+        <li>cols – Browser window ကို column (စောင်းလိုက်) အနေနဲ့ ခွဲမယ်။</li>
+        <li>rows – Browser window ကို row (တန်းလိုက်) အနေနဲ့ ခွဲမယ်။</li>
+      </ul>
+    </p>
+    <pre style="color: #8e24aa; font-size: 1.2rem;">    +---------------------------+
+    |           Top             |  ← row (header frame)
+    +-------------+-------------+
+    |    Left     |    Right    |  ← cols (content split)
+    +-------------+-------------+</pre>
+    <p>ဒီdiagram မှာ တစ်ခါတည်းမှာ တစ်ခုထက်ပိုတဲ့ Page တွေ ကို Browser တစ်ခုထဲမှာ ဖော်ပြနိုင်တာကို မြင်ရမယ်။</p>
+    <hr class="blue-break">
+    <h3>7.2: The &lt;frame&gt; Element & Controls</h3>
+    <p>Frameset ထဲမှာ အမှန်တကယ် အလုပ်လုပ်တဲ့အပိုင်းက &lt;frame&gt; element ဖြစ်တယ်။&lt;frame&gt; သုံးပြီး တစ်ခုချင်း page ကို ချိန်ထားပေးရမယ်။Common Frame Attributes –
+      <ol>
+        <li>src – သီးသန့် page file ကို သတ်မှတ်မယ် (eg. menu.html, home.html)</li>
+        <li>name – Frame ကို အမည်ပေးမယ် (links ချိန်မယ့်အခါ အသုံးဝင်တယ်)</li>
+        <li>scrolling – Frame ထဲမှာ scroll bar ချဲ့မလားဆိုတာ သတ်မှတ်မယ်</li>
+        <li>frameborder – Frame အစွန်းမှာ Border သတ်မလား</li>
+        <li>marginwidth / marginheight – Frame ထဲက အနားကွာချက်</li>
+      </ol>
+    </p>
+    <div class="example">
+    <img src="images/7.1.png" width="700"/>
+  </div>
+  <p>ဒီလိုဖြစ်ရင် user က menu.html ထဲက link ကို နှိပ်တာနဲ့ Content frame ထဲမှာ အချက်အလက် အသစ်တွေ ပြမယ်။</p>
+  <hr class="blue-break">
+  <h3>7.3: Advanced Frames (Linking, Nested Frames & Iframe)</h3>
+  <p>Frames အခြေခံနားလည်ပြီးရင် ပိုပြီး ကျယ်ပြန့်တဲ့ နည်းလမ်းတွေကို သုံးနိုင်တယ် –</p>
+  <ol>
+    <li>Creating Links Between Frames</li>
+    <ul>
+      <li><code class="btn">&lt;a href="page.html" target="main"&gt;</code> ဆိုတဲ့ link ကို သုံးပြီး Menu frame ထဲက link ကို click လိုက်တာနဲ့ Main frame ထဲမှာ page ပြတယ်။</li>
+      <li>ဒါကြောင့် name attribute သုံးတာ အရေးကြီးတယ်။</li>
+    </ul>
+    <li>Nested Framesets</li>
+    <ul>
+      <li>Frameset ထဲမှာ နောက်ထပ် Frameset ထည့်လို့ရတယ်။</li>
+      <li>eg. အပေါ်ဘက် row တစ်ခုမှာ Header ထားပြီး၊ အောက်မှာ Left/Right ခွဲချင်ရင် nested frames သုံးနိုင်တယ်။</li>
+    </ul>
+    <li>Inline Frames (&lt;iframe&gt;)</li>
+    <ul>
+      <li>Modern HTML မှာ အများဆုံးသုံးတာက &lt;iframe&gt; ဖြစ်တယ်။</li>
+      <li>Iframe ဆိုတာ Browser တစ်ခုထဲမှာ တခြား page တစ်ခုကို ထည့်ချင်တဲ့အခါ သုံးတယ်။</li>
+      <li>eg. YouTube video, Google Maps ကို embed လုပ်ချင်တဲ့အခါ iframe သုံးတယ်။</li>
+    </ul>
+  </ol>
+  <p>Frames ဆိုတာ တစ်ခုတည်း Browser Window ထဲမှာ တစ်ခုထက်ပိုတဲ့ page တွေ ဖော်ပြနိုင်တဲ့ နည်းလမ်း ဖြစ်ပါတယ်။ကျောင်းသားတွေ အဓိက သတိထားသင့်တာက –Frameset (cols/rows),Frame (src, name, border, scrolling, margin),Advanced Frames (Links, Nested, Iframe)တို့ပဲဖြစ်ပါတယ်။နောက်ပိုင်း modern websites မှာ &lt;iframe&gt; သုံးတာ အများဆုံး ဖြစ်ပြီး၊ &lt;frameset&gt; နဲ့ &lt;frame&gt; ကိုတော့ နည်းနည်းပဲ အသုံးပြုကြပါတော့တယ်။</p>
+<hr class="blue-break">
+</div></section>
+
+  <!-- Link Section -->
+  <section class="link">
+    <h3 class="section-title">Resource Link</h3>
+    <div class="box">
+    <a href="Wiley_Wrox_Beginning_HTML,_XHTML,_CSS,_and_JavaScript_Duckett.pdf">
+      <span class="icon">📂</span> Resource File
+    </a>
+  </div>
+  <div class="box" onclick="toggleFiles(this)">
+    <a href="javascript:void(0)">
+      <span class="icon">📘</span> Lecture Files
+    </a>
+    <div class="extra-files">
+      <a href="lectures/L-1.pptx">Lecture 1 - Structuring Documents for the Web</a>
+      <a href="lectures/L-2.pptx">Lecture 2 - Links and Navigation</a>
+      <a href="lectures/L-3.pptx">Lecture 3 - Images, Audio, and Video </a>
+      <a href="lectures/L-4.pptx">Lecture 4 - Tables</a>
+      <a href="lectures/L-5.pptx">Lecture 5 - Forms</a>
+      <a href="lectures/L-6.pptx">Lecture 6 - Frames</a>
+    </div>
+  </div>
+  <div class="box" onclick="toggleFiles(this)">
+    <a href="javascript:void(0)">
+      <span class="icon">🔗</span> Recommendation Links
+    </a>
+    <div class="extra-content">
+      <table class="lecture-table">
+        <tr>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Link</th>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>FreeCodeCamp</td>
+          <td><a href="https://www.youtube.com/@freecodecamp" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>W3Schools</td>
+          <td><a href="https://www.w3schools.com" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Traversy Media</td>
+          <td><a href="https://www.youtube.com/@TraversyMedia" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>MDN Docs</td>
+          <td><a href="https://developer.mozilla.org" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Net Ninja</td>
+          <td><a href="https://www.youtube.com/channel/UCW5YeuERMmlnqo4oq8vwUpg?utm_source=chatgpt.com" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Codecademy</td>
+          <td><a href="https://www.codecademy.com/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Web Dev Simplified</td>
+          <td><a href="https://www.youtube.com/c/WebDevSimplified" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Educative.io</td>
+          <td><a href="https://www.educative.io" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Academind</td>
+          <td><a href="https://www.youtube.com/c/Academind" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Khan Academy</td>
+          <td><a href="https://www.khanacademy.org/computing" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Programming with Mosh</td>
+          <td><a href="https://www.youtube.com/c/programmingwithmosh" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Coursera</td>
+          <td><a href="https://www.coursera.org/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Design Course</td>
+          <td><a href="https://www.youtube.com/c/DesignCourse" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>CSS-Tricks</td>
+          <td><a href="https://www.css-tricks.com/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Kevin Powell</td>
+          <td><a href="https://www.youtube.com/c/KevinPowell" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>JavaScript.info</td>
+          <td><a href="https://javascript.info/" target="_blank">Visit</a></td>
+        </tr>
+      </table>
+    </div>
+  </div></section>
+    <script>
+    function toggleFiles(box) {
+      box.classList.toggle("active");
+    }</script></p></div></section>
+
+  <!-- Footer -->
+  <footer>
+    ©2024-2025 WYTU 2ndYear GroupIV Project. All rights reserved.
+  </footer>
+</body>
+</html>

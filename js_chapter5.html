@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Course - Chapter 5: Arrays & Objects</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+        padding: 20px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 1.8rem;
+        margin-left: 15px;
+      }
+
+      .logo-icon {
+        background: white;
+        color: #ff5722;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin-left: 25px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 8px 15px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        margin-bottom: 50px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .chapter-info {
+        background: rgba(255, 152, 0, 0.9);
+        display: inline-block;
+        padding: 8px 25px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #ff5722;
+        color: white;
+        padding: 14px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+      }
+
+      .btn:hover {
+        background: #e64a19;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Main Content */
+      .chapter-content {
+        margin-bottom: 60px;
+      }
+
+      .section-title {
+        color: #ff5722;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #ff9800;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: #ff5722;
+      }
+
+      h3 {
+        color: #ff9800;
+        font-size: 1.8rem;
+        margin: 30px 0 20px;
+        padding-left: 15px;
+        border-left: 4px solid #ff9800;
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #444;
+      }
+
+      /* Boxes */
+      .concept-box {
+        background: #ffecb3;
+        border-left: 5px solid #ff9800;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .note-box {
+        background: #fff8e1;
+        border-left: 5px solid #ffc107;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .warning-box {
+        background: #ffebee;
+        border-left: 5px solid #f44336;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      /* Code Styling */
+      .code-container {
+        background: #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .code {
+        color: #f8f8f2;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .code-comment {
+        color: #75715e;
+      }
+
+      .code-keyword {
+        color: #f92672;
+      }
+
+      .code-function {
+        color: #66d9ef;
+      }
+
+      .code-string {
+        color: #a6e22e;
+      }
+
+      .code-number {
+        color: #ae81ff;
+      }
+
+      .code-var {
+        color: #fd971f;
+      }
+
+      /* Table Styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #ff9800;
+        color: white;
+        font-weight: 600;
+        text-align: left;
+        padding: 15px 20px;
+        font-size: 1.2rem;
+      }
+
+      td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        font-size: 1.1rem;
+      }
+
+      tr:nth-child(even) {
+        background: #ffecb3;
+      }
+
+      tr:hover {
+        background: #ffe082;
+      }
+
+      /* Vertical Layout Enhancements */
+      .vertical-section {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .section-header {
+        background: #ff9800;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+      }
+
+      .section-divider {
+        height: 3px;
+        background: linear-gradient(to right, #ff9800, #ff5722);
+        margin: 40px 0;
+        border: none;
+      }
+
+      .content-block {
+        margin: 30px 0;
+        padding: 20px;
+        border-left: 4px solid #ff5722;
+        background: #ffecb3;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .example-box {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #ff9800;
+        margin: 25px 0;
+      }
+
+      .example-title {
+        color: #ff9800;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      /* Visualization Styles */
+      .visualization {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .array-visual {
+        background: #ffecb3;
+        border-radius: 10px;
+        padding: 20px;
+        min-width: 300px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid #ff9800;
+      }
+
+      .array-item {
+        display: inline-block;
+        background: white;
+        border: 2px solid #ff9800;
+        border-radius: 5px;
+        padding: 10px 15px;
+        margin: 5px;
+        min-width: 60px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .array-index {
+        display: block;
+        font-size: 0.8rem;
+        color: #ff5722;
+        margin-top: 5px;
+      }
+
+      .object-visual {
+        background: #ffe0b2;
+        border-radius: 10px;
+        padding: 20px;
+        min-width: 300px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid #ff9800;
+      }
+
+      .object-property {
+        padding: 8px 0;
+        border-bottom: 1px dashed #ff9800;
+      }
+
+      .prop-name {
+        color: #ff5722;
+        font-weight: bold;
+        display: inline-block;
+        width: 120px;
+      }
+
+      .prop-value {
+        color: #333;
+      }
+
+      /* Interactive Examples */
+      .interactive-box {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-left: 5px solid #ff9800;
+        margin: 30px 0;
+      }
+
+      .example-controls {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+      }
+
+      .example-btn {
+        background: #ff9800;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-weight: bold;
+      }
+
+      .example-btn:hover {
+        background: #ff5722;
+      }
+
+      .example-output {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        margin-top: 15px;
+        min-height: 100px;
+        font-family: monospace;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+        color: white;
+        padding: 50px 0 30px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 300px;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        color: #ff9800;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #bbbbbb;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ffcc80;
+        padding-left: 5px;
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid #ff9800;
+        font-size: 1.1rem;
+        color: #bbbbbb;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo {
+          margin-bottom: 20px;
+          justify-content: center;
+        }
+
+        nav ul {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        nav li {
+          margin: 5px 10px;
+        }
+
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        .footer-section {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">JS</div>
+            <h1>JavaScript Courses</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#curriculum">Curriculum</a></li>
+              <li><a href="index.html#courses">Programs</a></li>
+              <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="chapter-info">Chapter 5</div>
+          <h2>Arrays & Objects</h2>
+          <p style="color: #bbbbbb">
+            Arrays နှင့် Objects များသည် JavaScript တွင် အချက်အလက်များကို
+            စနစ်တကျ စုစည်းထားရန် အသုံးပြုပါသည်။
+          </p>
+          <a href="#content" class="btn">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="content">
+      <div class="chapter-content">
+        <!-- Introduction Section -->
+        <div class="vertical-section">
+          <h2 class="section-title">Arrays (အခန်းများ)</h2>
+
+          <div class="concept-box">
+            <p>
+              <strong>Array</strong> ဆိုသည်မှာ မတူညီသော အချက်အလက်များကို
+              စုစည်းထားသည့် စာရင်းတစ်ခုဖြစ်ပါသည်။ Array တစ်ခုတွင်
+              အချက်အလက်များကို index နံပါတ်ဖြင့် ခေါ်ယူအသုံးပြုနိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div class="visualization">
+            <div class="array-visual">
+              <h3 style="text-align: center; color: #ff5722">
+                Array Visualization
+              </h3>
+              <div style="text-align: center; margin-top: 15px">
+                <div class="array-item">
+                  "ပန်း"<span class="array-index">0</span>
+                </div>
+                <div class="array-item">
+                  "သစ်ပင်"<span class="array-index">1</span>
+                </div>
+                <div class="array-item">
+                  "ဆိတ်"<span class="array-index">2</span>
+                </div>
+                <div class="array-item">
+                  "ကြက်"<span class="array-index">3</span>
+                </div>
+                <div class="array-item">
+                  "ခွေး"<span class="array-index">4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Array Methods -->
+        <div class="vertical-section">
+          <h3>Array ဖန်တီးခြင်းနှင့် အသုံးပြုခြင်း</h3>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// Array ဖန်တီးခြင်း</span>
+<span class="code-keyword">let</span> <span class="code-var">fruits</span> = [<span class="code-string">"ပန်းသီး"</span>, <span class="code-string">"သရက်သီး"</span>, <span class="code-string">"ငှက်ပျောသီး"</span>];
+<span class="code-keyword">let</span> <span class="code-var">numbers</span> = [<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>];
+<span class="code-keyword">let</span> <span class="code-var">mixed</span> = [<span class="code-string">"စာသား"</span>, <span class="code-number">25</span>, <span class="code-keyword">true</span>];
+
+<span class="code-comment">// Array မှတန်ဖိုးများကို ရယူခြင်း</span>
+console.log(fruits[<span class="code-number">0</span>]); <span class="code-comment">// "ပန်းသီး"</span>
+console.log(numbers[<span class="code-number">2</span>]); <span class="code-comment">// 30</span>
+
+<span class="code-comment">// Array ၏ အရှည်ကို ရယူခြင်း</span>
+console.log(fruits.length); <span class="code-comment">// 3</span>
+
+<span class="code-comment">// Array ကို ပြုပြင်ခြင်း</span>
+fruits[<span class="code-number">1</span>] = <span class="code-string">"သံပုရာသီး"</span>; <span class="code-comment">// [ "ပန်းသီး", "သံပုရာသီး", "ငှက်ပျောသီး" ]</span>
+fruits.push(<span class="code-string">"ဖရဲသီး"</span>);    <span class="code-comment">// Array ၏ နောက်ဆုံးတွင် ထည့်ခြင်း</span>
+fruits.pop();             <span class="code-comment">// Array ၏ နောက်ဆုံးမှ ဖယ်ရှားခြင်း</span>
+          </pre>
+          </div>
+
+          <div class="note-box">
+            <p>
+              <strong>မှတ်ချက်:</strong> Array index များသည် 0 (သုည) မှ
+              စတင်ပါသည်။ ပထမဆုံးအချက်အလက်ကို index 0 ဖြင့် ရည်ညွှန်းပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Array Methods -->
+        <div class="vertical-section">
+          <h3>Array Methods (နည်းလမ်းများ)</h3>
+
+          <table>
+            <tr>
+              <th>Method</th>
+              <th>ဖော်ပြချက်</th>
+              <th>ဥပမာ</th>
+            </tr>
+            <tr>
+              <td>push()</td>
+              <td>Array ၏ နောက်ဆုံးတွင် အချက်အလက်ထည့်ခြင်း</td>
+              <td>fruits.push("Orange")</td>
+            </tr>
+            <tr>
+              <td>pop()</td>
+              <td>Array ၏ နောက်ဆုံးမှ အချက်အလက်ဖယ်ရှားခြင်း</td>
+              <td>fruits.pop()</td>
+            </tr>
+            <tr>
+              <td>shift()</td>
+              <td>Array ၏ ပထမဆုံးမှ အချက်အလက်ဖယ်ရှားခြင်း</td>
+              <td>fruits.shift()</td>
+            </tr>
+            <tr>
+              <td>unshift()</td>
+              <td>Array ၏ ပထမဆုံးတွင် အချက်အလက်ထည့်ခြင်း</td>
+              <td>fruits.unshift("Lemon")</td>
+            </tr>
+            <tr>
+              <td>slice()</td>
+              <td>Array ၏ တစ်စိတ်တစ်ပိုင်းကို ဖြတ်ယူခြင်း</td>
+              <td>fruits.slice(1, 3)</td>
+            </tr>
+            <tr>
+              <td>splice()</td>
+              <td>Array ၏ အလယ်တွင် အချက်အလက် ထည့်ခြင်း/ဖယ်ရှားခြင်း</td>
+              <td>fruits.splice(2, 0, "Mango")</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Objects Section -->
+        <div class="vertical-section">
+          <h2 class="section-title">Objects (အရာဝတ္ထုများ)</h2>
+
+          <div class="concept-box">
+            <p>
+              <strong>Object</strong> ဆိုသည်မှာ အချက်အလက်များကို key-value
+              စုံတွဲများဖြင့် သိမ်းဆည်းထားသည့် အရာဖြစ်ပါသည်။ Object များသည်
+              အရာဝတ္ထုများ၏ ဂုဏ်သတ္တိများနှင့် လုပ်ဆောင်ချက်များကို
+              ကိုယ်စားပြုရန် အသုံးပြုပါသည်။
+            </p>
+          </div>
+
+          <div class="visualization">
+            <div class="object-visual">
+              <h3 style="text-align: center; color: #ff5722">
+                Object Visualization
+              </h3>
+              <div style="margin-top: 15px">
+                <div class="object-property">
+                  <span class="prop-name">နာမည်:</span>
+                  <span class="prop-value">"အောင်အောင်"</span>
+                </div>
+                <div class="object-property">
+                  <span class="prop-name">အသက်:</span>
+                  <span class="prop-value">25</span>
+                </div>
+                <div class="object-property">
+                  <span class="prop-name">မြို့:</span>
+                  <span class="prop-value">"ရန်ကုန်"</span>
+                </div>
+                <div class="object-property">
+                  <span class="prop-name">အလုပ်:</span>
+                  <span class="prop-value">"ဆော့ဝဲအင်ဂျင်နီယာ"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Object Methods -->
+        <div class="vertical-section">
+          <h3>Object ဖန်တီးခြင်းနှင့် အသုံးပြုခြင်း</h3>
+
+          <div class="code-container">
+            <pre class="code">
+<span class="code-comment">// Object ဖန်တီးခြင်း</span>
+<span class="code-keyword">let</span> <span class="code-var">person</span> = {
+  <span class="code-keyword">name</span>: <span class="code-string">"မြတ်မင်း"</span>,
+  <span class="code-keyword">age</span>: <span class="code-number">30</span>,
+  <span class="code-keyword">city</span>: <span class="code-string">"မန္တလေး"</span>,
+  <span class="code-keyword">isStudent</span>: <span class="code-keyword">false</span>,
+  <span class="code-keyword">greet</span>: <span class="code-keyword">function</span>() {
+    console.log(<span class="code-string">"မင်္ဂလာပါ! ကျွန်တော်နာမည် "</span> + <span class="code-keyword">this</span>.name + <span class="code-string">" ပါ။"</span>);
+  }
+};
+
+<span class="code-comment">// Object မှတန်ဖိုးများကို ရယူခြင်း</span>
+console.log(person.name);   <span class="code-comment">// "မြတ်မင်း"</span>
+console.log(person[<span class="code-string">"age"</span>]); <span class="code-comment">// 30</span>
+
+<span class="code-comment">// Object ကို ပြုပြင်ခြင်း</span>
+person.age = <span class="code-number">31</span>;
+person.job = <span class="code-string">"ဆရာ"</span>;
+
+<span class="code-comment">// Object method ကို ခေါ်ယူခြင်း</span>
+person.greet(); <span class="code-comment">// "မင်္ဂလာပါ! ကျွန်တော်နာမည် မြတ်မင်း ပါ။"</span>
+          </pre>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Practical Examples -->
+        <div class="vertical-section">
+          <h3>လက်တွေ့အသုံးချနည်းများ</h3>
+
+          <div class="example-box">
+            <h4 class="example-title">ဥပမာ ၁: Array များကို စီခြင်း</h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// Array ကို အစီအစဉ်လိုက်စီခြင်း</span>
+<span class="code-keyword">let</span> <span class="code-var">numbers</span> = [<span class="code-number">42</span>, <span class="code-number">15</span>, <span class="code-number">7</span>, <span class="code-number">100</span>, <span class="code-number">3</span>];
+numbers.sort(<span class="code-keyword">function</span>(a, b) {
+  <span class="code-keyword">return</span> a - b;
+});
+
+console.log(numbers); <span class="code-comment">// [3, 7, 15, 42, 100]</span>
+
+<span class="code-comment">// String array ကို စီခြင်း</span>
+<span class="code-keyword">let</span> <span class="code-var">fruits</span> = [<span class="code-string">"သရက်"</span>, <span class="code-string">"ပန်းသီး"</span>, <span class="code-string">"ငှက်ပျော"</span>, <span class="code-string">"ဖရဲ"</span>];
+fruits.sort();
+console.log(fruits); <span class="code-comment">// ["ငှက်ပျော", "ပန်းသီး", "ဖရဲ", "သရက်"]</span>
+            </pre>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <h4 class="example-title">
+              ဥပမာ ၂: Object များဖြင့် အချက်အလက်စုစည်းခြင်း
+            </h4>
+            <div class="code-container">
+              <pre class="code">
+<span class="code-comment">// စာအုပ်များ၏ Array</span>
+<span class="code-keyword">let</span> <span class="code-var">books</span> = [
+  {
+    <span class="code-keyword">title</span>: <span class="code-string">"JavaScript နည်းပညာ"</span>,
+    <span class="code-keyword">author</span>: <span class="code-string">"ဒေါ်အေးမြ"</span>,
+    <span class="code-keyword">pages</span>: <span class="code-number">300</span>,
+    <span class="code-keyword">isAvailable</span>: <span class="code-keyword">true</span>
+  },
+  {
+    <span class="code-keyword">title</span>: <span class="code-string">"Python နှင့် AI"</span>,
+    <span class="code-keyword">author</span>: <span class="code-string">"ဦးအောင်ကျော်"</span>,
+    <span class="code-keyword">pages</span>: <span class="code-number">450</span>,
+    <span class="code-keyword">isAvailable</span>: <span class="code-keyword">false</span>
+  },
+  {
+    <span class="code-keyword">title</span>: <span class="code-string">"Web Development"</span>,
+    <span class="code-keyword">author</span>: <span class="code-string">"မောင်မြင့်ဦး"</span>,
+    <span class="code-keyword">pages</span>: <span class="code-number">280</span>,
+    <span class="code-keyword">isAvailable</span>: <span class="code-keyword">true</span>
+  }
+];
+
+<span class="code-comment">// ရရှိနိုင်သော စာအုပ်များကို စစ်ထုတ်ခြင်း</span>
+<span class="code-keyword">let</span> <span class="code-var">availableBooks</span> = books.filter(<span class="code-keyword">function</span>(book) {
+  <span class="code-keyword">return</span> book.isAvailable;
+});
+
+console.log(availableBooks);
+            </pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Interactive Section -->
+        <div class="vertical-section">
+          <h3>လက်တွေ့စမ်းသပ်ကြည့်ရန်</h3>
+
+          <div class="interactive-box">
+            <h4>Array လုပ်ဆောင်ချက်များ</h4>
+            <div class="example-controls">
+              <button class="example-btn" onclick="addToArray()">
+                Array တွင် ထည့်ရန်
+              </button>
+              <button class="example-btn" onclick="removeFromArray()">
+                Array မှ ဖယ်ရန်
+              </button>
+              <button class="example-btn" onclick="sortArray()">
+                အစီအစဉ်လိုက်စီရန်
+              </button>
+              <button class="example-btn" onclick="reverseArray()">
+                ပြောင်းပြန်စီရန်
+              </button>
+            </div>
+            <div class="example-output" id="arrayOutput">
+              <p>Array: ["ပန်းသီး", "ငှက်ပျောသီး", "သရက်သီး"]</p>
+            </div>
+          </div>
+
+          <div class="interactive-box">
+            <h4>Object လုပ်ဆောင်ချက်များ</h4>
+            <div class="example-controls">
+              <button class="example-btn" onclick="showObject()">
+                Object ကိုပြရန်
+              </button>
+              <button class="example-btn" onclick="addProperty()">
+                ဂုဏ်သတ္တိထည့်ရန်
+              </button>
+              <button class="example-btn" onclick="callMethod()">
+                Method ခေါ်ယူရန်
+              </button>
+            </div>
+            <div class="example-output" id="objectOutput">
+              <p>Object ကိုပြသရန် ခလုတ်ကိုနှိပ်ပါ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Points Section -->
+        <div class="vertical-section">
+          <div class="section-header">အဓိက အချက်များ</div>
+
+          <div class="content-block">
+            <h4>Arrays</h4>
+            <p>
+              Array များသည် အချက်အလက်များကို စာရင်းလိုက် စုစည်းထားရန်
+              အသုံးပြုပါသည်။ Array ၏ အရှည်ကို length ဖြင့် ရယူနိုင်ပြီး index
+              နံပါတ်ဖြင့် အချက်အလက်များကို ရယူနိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Objects</h4>
+            <p>
+              Object များသည် အချက်အလက်များကို key-value စုံတွဲများဖြင့်
+              သိမ်းဆည်းထားရန် အသုံးပြုပါသည်။ Object တစ်ခုတွင် ဂုဏ်သတ္တိများနှင့်
+              လုပ်ဆောင်ချက်များ (methods) ပါဝင်နိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Array Methods</h4>
+            <p>
+              Array များနှင့် အလုပ်လုပ်ရန် အသုံးဝင်သော method များစွာရှိပါသည် -
+              push, pop, shift, unshift, slice, splice, map, filter, reduce,
+              sort, forEach စသည်တို့ဖြစ်ပါသည်။
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h4>Object Access</h4>
+            <p>
+              Object များမှတန်ဖိုးများကို dot notation (object.property)
+              သို့မဟုတ် bracket notation (object['property']) ဖြင့်
+              ရယူနိုင်ပါသည်။
+            </p>
+          </div>
+          <a
+            href="js_chapter6.html"
+            align="center"
+            class="btn"
+            style="display: block; width: 100%; margin-bottom: 15px"
+            >နောက်Chapterသို့</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>JavaScript Course</h3>
+          <p style="color: #bbbbbb">
+            အခြေခံမှစ၍ အဆင့်မြင့် JavaScript နည်းပညာများကို လေ့လာနိုင်ရန်
+            ရည်ရွယ်ပါသည်။
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>အခန်းဆက်များ</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="javascript.html">Chapter 1: JavaScript Introduction</a>
+            </li>
+            <li>
+              <a href="js_chapter2.html">Chapter 2: Variables & Data Types</a>
+            </li>
+            <li>
+              <a href="js_chapter3.html">Chapter 3: Control Structures</a>
+            </li>
+            <li><a href="js_chapter4.html">Chapter 4: Functions</a></li>
+            <li><a href="js_chapter5.html">Chapter 5: Arrays & Objects</a></li>
+            <li><a href="js_chapter6.html">Chapter 6: DOM & Events</a></li>
+            <li>
+              <a href="js_chapter7.html"
+                >Chpater 7: Advanced JavaScript Concepts</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Array for interactive example
+      let fruitsArray = ["ပန်းသီး", "ငှက်ပျောသီး", "သရက်သီး"];
+
+      // Object for interactive example
+      let student = {
+        name: "မောင်မျိုးမင်း",
+        age: 22,
+        major: "ကွန်ပျူတာသိပ္ပံ",
+        greet: function () {
+          return "မင်္ဂလာပါ! ကျွန်တော်နာမည် " + this.name + " ဖြစ်ပါတယ်။";
+        },
+      };
+
+      // Interactive functions
+      function addToArray() {
+        const newFruit = prompt("ထည့်လိုသော အသီးအမည်:");
+        if (newFruit) {
+          fruitsArray.push(newFruit);
+          updateArrayOutput();
+        }
+      }
+
+      function removeFromArray() {
+        if (fruitsArray.length > 0) {
+          fruitsArray.pop();
+          updateArrayOutput();
+        } else {
+          document.getElementById("arrayOutput").innerHTML =
+            "<p>Array ထဲတွင် ဖယ်ရန် အချက်အလက်မရှိပါ</p>";
+        }
+      }
+
+      function sortArray() {
+        fruitsArray.sort();
+        updateArrayOutput();
+      }
+
+      function reverseArray() {
+        fruitsArray.reverse();
+        updateArrayOutput();
+      }
+
+      function updateArrayOutput() {
+        const output = document.getElementById("arrayOutput");
+        output.innerHTML = `<p>Array: [${fruitsArray
+          .map((fruit) => `"${fruit}"`)
+          .join(", ")}]</p>`;
+        output.innerHTML += `<p>Array အရှည်: ${fruitsArray.length}</p>`;
+      }
+
+      function showObject() {
+        const output = document.getElementById("objectOutput");
+        output.innerHTML = `
+        <p>Object ဂုဏ်သတ္တိများ:</p>
+        <ul>
+          <li>နာမည်: ${student.name}</li>
+          <li>အသက်: ${student.age}</li>
+          <li>ဘာသာရပ်: ${student.major}</li>
+        </ul>
+      `;
+      }
+
+      function addProperty() {
+        const propName = prompt("ဂုဏ်သတ္တိ အမည် (ဥပမာ: university):");
+        const propValue = prompt("တန်ဖိုး:");
+
+        if (propName && propValue) {
+          student[propName] = propValue;
+          showObject();
+        }
+      }
+
+      function callMethod() {
+        const output = document.getElementById("objectOutput");
+        if (student.greet) {
+          output.innerHTML = `<p>${student.greet()}</p>`;
+        } else {
+          output.innerHTML = "<p>Object တွင် greet method မရှိပါ</p>";
+        }
+      }
+    </script>
+  </body>
+</html>

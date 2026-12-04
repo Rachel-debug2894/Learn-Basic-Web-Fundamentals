@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS Course</title>
+	<style>
+	  body {
+      font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e3f2fd;
+      margin: 0;
+      color: #333;
+      font-size: 20px;}
+
+      header {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 40px;
+      background-color: #ADDCFC;
+      margin-top: 0px;
+      font-size: 18px;}
+      header h2{
+  margin: 0;
+  color: black;
+}
+      .nav-container {
+      padding-right: 60px;}
+      nav a{
+      text-decoration: none;
+      color: black !important ;
+      font-weight: 500;
+      margin: 0 15px;
+    }
+    nav a:hover {
+      color: #01579b !important;
+      text-decoration: underline;
+    }
+      .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4e00c2;}
+
+      .hero {
+      background-image:  url("images/CSS Background.jpg");
+      background-size: cover;
+      text-align: center;
+      padding: 130px 20px;
+      }
+      .hero h2 {
+      font-size: 3rem;
+      color: white;}
+      .hero p {
+      font-size: 1.5rem;
+      color: white;}
+      .btn {
+      background: linear-gradient(135deg, #e3faff, #a0d4ff, #4769E3);
+      color: #01579b;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);}
+      .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);}
+
+      .section {
+      padding: 50px;
+      background: linear-gradient(135deg, #e3faff, #a0d4ff);
+      border-radius: 20px;
+      margin: 40px auto;
+      width: 70%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(200, 200, 255, 0.3);
+      transition: all 0.3s ease-in-out;}
+      .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #01579b;
+      margin: 40px 0 20px;}
+      .overview {
+      background-color: #ffffff;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      line-height: 1.6;
+      border-left: 5px solid #29b6f6;
+      border-right: 5px solid #29b6f6;
+      }
+      .overview ul {
+      padding-left: 20px;}
+
+      .sidebar {
+      background: linear-gradient(135deg, #e3faff, #a0d4ff);
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);}
+    .sidebar-title {
+      color: #333;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;}
+      .topics-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;  }
+      .topics-list li {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.3s ease;}
+    .topics-list li:hover {
+      background: rgba(255,255,255,0.6);
+      padding-left: 20px;}
+    .topics-list li a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1.1rem;
+      display: block;}
+
+      .section h3{
+      color: #0277bd; 
+      font-size: 1.8rem; 
+      margin-bottom: 15px;}
+      .lesson {
+      background-color: #ffffff;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 900px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+      .lesson h3 {
+      color: #0288d1;
+      font-size: 1.5rem;
+      margin-bottom: 10px;}
+      .lesson p {
+      font-size: 1rem;
+      line-height: 1.6;}
+
+      .code-box
+      {display: flex;
+      align-items: flex-start;
+      width: 30cm;
+      background-color: black; 
+      border-left: 5px solid #29b6f6;
+      padding: 20px; 
+      margin-top: 20px; 
+      font-family: Consolas, monospace;
+      font-size: 17px; 
+      border-radius: 8px;
+      color: white;}
+      .example {
+      padding: 10px;
+      max-width: 30%;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      flex: 1;
+      text-align: center;
+      background: #ffffff;
+    }
+
+      .blue-break {
+      height: 2px;
+      background: linear-gradient(90deg, transparent,#01579b, transparent);
+      margin: 40px 0;
+      border: none;}
+
+      .first-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+      .first-table th,
+      .first-table td {
+      border: 1px solid #b3d1ff;
+      padding: 10px;
+      text-align: left;
+    }
+      .first-table th {
+      background-color: #0059b3;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;}
+      .first-table tr {
+      background-color: #f4f9ff;
+      color: #333;
+      font-size: 1.2rem;}
+      tr:nth-child(even) td {
+      background-color: #d6ebff;}
+
+      .about-img {
+      max-height: 300px;
+      
+      margin-top: 30px;}
+
+      a {
+      color: #0077cc;        
+      text-decoration: none; 
+      font-weight: bold;}
+      a:visited {
+      color: #0077cc;     
+      text-decoration: none;}
+      a:hover {
+      color: #005fa3;         
+      text-decoration: none;}
+      a:active {
+      color: #0077cc;
+      text-decoration: none;}
+
+      .link {
+      background-color: #e1f5fe;
+      padding: 50px 20px;}
+      .box {
+      background: linear-gradient(135deg, #e3faff, #a0d4ff, #3366cc);
+      border-radius: 15px;
+      padding: 20px 15px;
+      margin: 20px auto;
+      width: 30%;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      position: relative;}
+      .box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);}
+      .box a {
+      color: #0077cc;
+      font-weight: 600;
+      font-size: 1.5rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;}
+      .box a:hover {
+      color: #005fa3;}
+      .icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #dff2fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 18px;
+      color: #0077cc;}
+      .extra-files {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      margin-left: 45px;}
+      .extra-files a {
+      display: block;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #0088dd;
+      margin: 8px 0;}
+      .extra-files a:hover {
+      color: #005fa3;}
+      .box.active .extra-files {
+      max-height: 500px; 
+      padding-top: 10px;}
+      .extra-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      margin-top: 15px;
+      font-size: 0.9em;}
+
+    .box.active .extra-content {
+      max-height: 1000px; 
+      padding-top: 10px;}
+    
+      footer {
+      background-color: #ADDCFC;
+      text-align: center;
+      padding: 30px;
+      font-size: 18px;
+      margin-top: 50px;}
+</style>
+</head>
+<body>
+	<header>
+<h2>CodeTrio<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-ubuntu" viewBox="0 0 16 16">
+  <path d="M2.273 9.53a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.547Zm9.467-4.984a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546M7.4 13.108a5.54 5.54 0 0 1-3.775-2.88 3.27 3.27 0 0 1-1.944.24 7.4 7.4 0 0 0 5.328 4.465c.53.113 1.072.169 1.614.166a3.25 3.25 0 0 1-.666-1.9 6 6 0 0 1-.557-.091m3.828 2.285a2.273 2.273 0 1 0 0-4.546 2.273 2.273 0 0 0 0 4.546m3.163-3.108a7.44 7.44 0 0 0 .373-8.726 3.3 3.3 0 0 1-1.278 1.498 5.57 5.57 0 0 1-.183 5.535 3.26 3.26 0 0 1 1.088 1.693M2.098 3.998a3.3 3.3 0 0 1 1.897.486 5.54 5.54 0 0 1 4.464-2.388c.037-.67.277-1.313.69-1.843a7.47 7.47 0 0 0-7.051 3.745"/>
+</svg></h2>
+<div class="nav-container">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#curriculum">Curriculum</a>
+      <a href="index.html#courses">Programs</a>
+      <a href="index.html#contact">Contact Us</a>
+    </nav></div></header>
+
+    <section class="hero">
+    <h2>CSS COURSE</h2>
+    <p>CSS ဆိုတာ Style Language တစ်ခုဖြစ်ပါတယ်။ Cascading Style Sheet ဟု <br>အပြည့်အစုံခေါ်ကြပြီး HTML ဖြင့်ရေးသားထားသော<br>Web Page များအား ဒီဇိုင်းဖန်တီးရာတွင် အသုံးပြုသည်။</p>
+    <a href="#lessons" class="btn">Start Learning</a>
+  </section>
+
+  <section>
+    <h3 class="section-title">Course Overview</h3>
+    <div class="overview">
+      <p>This course is designed for absolute beginners who want to learn how to build a basic but beautiful web page using HTML. Throughout this course, you'll learn:</p>
+      <ul>
+        <li>Introduction of CSS</li>
+        <li>More Cascading Style Sheet (like Presentation of links, Backgrounds of document, Appearance of tables, etc)  </li>
+        <li>Understanding the aims of the site correctly, and getting the information to fulfill these aims </li>
+        <li>Design Issues (like Line length, Gaps between lines, Contrast, Choice of fonts, etc)</li>
+      </ul>
+    </div>
+  </section>
+  <div class="sidebar">
+  <h3 class="sidebar-title">CSS Course Content</h3>
+      <ul class="topics-list">
+      <li><a href="#chapter-1">
+      <i class="fas fa-arrow-right"></i>Chapter 1: Cascading Style Sheet</a></li><li><a href="#chapter-2">
+      <i class="fas fa-arrow-right"></i>Chapter 2: More Cascading Style Sheet</a></li>
+      <li><a href="#chapter-3"><i class="fas fa-arrow-right"></i>Chapter 3: Page Layout</a></li>
+      <li><a href="#chapter-4"><i class="fas fa-arrow-right"></i>Chapter 4: Design Issue</a></li></ul></div>
+
+  <section id="lessons">
+  	<section class="section-title">
+      <section class="btn" style="padding: 30px 30px;"> CSS သင်ခန်းစာများ</section></section>
+  <section class="section" id="chapter-1">
+  	<div style="margin-bottom: 60px;">
+    <h3 align="center">Chapter (1)<br>Cascading Style Sheet</h3>
+  	<h3>1.1 CSS မိတ်ဆက်</h3>
+  	<p>HTML က Markup Language ဖြစ်ပြီး, CSS ကိုတော့ Style Language လို့ ခေါ်ပါတယ်။ HTML ကို Web စာမျက်နှာအတွင်းရှိ Content များကို စုစည်းပေးခြင်း၊ တည်ဆောက်ခြင်း အတွက်အသုံးပြုပြီး CSS ကတော့ အဲဒီ Content များရဲ့ အရွယ်အစား၊ အရောင်၊ အကွာအဝေး အစရှိသည်ဖြင့် အသွင်အပြင်အလှဆင်ပေးခြင်းကိုလုပ်ဆောင်ပေးပါတယ်။<br>CSS ရဲ့ အရှည်က Cascading Style Sheets ဖြစ်ပြီး "Cascading" ဆိုသည်မှာ Style သတ်မှတ်ချက်များ အများအပြားကို အဆင့်လိုက် ပေါင်းစပ်အသုံးချခြင်းကို ဆိုလိုတာဖြစ်ပါတယ်။၊<br><br>
+  	CSS code တစ်ကြောင်းတွင် အပိုင်း (၂)ပိုင်းပါဝင်ပါတယ်။<br>
+  	<ul><li><strong>Selector -</strong> Selector ဆိုတာက ဘယ် HTML element/ element အစုအဖွဲ့ကို style သတ်မှတ်မလဲ ဆိုတာကို ပြသပေးတာဖြစ်ပါတယ်။ ကော်မာ(,) ကိုသုံးပြီးလည်း element များစွာကို သတ်မှတ်နိုင်ပါတယ်။</li>
+  	<li><strong>Declaration -</strong> Declaration ဆိုတာက Selector မှ သတ်မှတ်ထားသော element တွေကို ဘယ်လို style ပေးမလဲဆိုတာ ဖော်ပြပေးတာ ဖြစ်ပါတယ်။</li></ul>
+    <div class="example">
+    <img src="images/css pic.1.png"></div></p></div></section>
+    <section class="section">
+    <div style="margin-bottom: 60px;">
+  		<h3>1.2 CSS ရေးနည်း</h3>
+  		<p>Document တစ်ခုအတွက် CSS Style တွေကို ပုံစံ (၃) မျိုးနဲ့ ရေးသားနိုင်ပါတယ်။
+  		<ul><li><strong>Incline CSS -</strong> HTML Element နဲ့အတူ style attribute ကိုသုံးပြီး CSS code တွေကို တွဲရေးတဲ့နည်းဖြစ်ပါတယ်။</li>
+  			<div class="code-box" style="width:15cm;">
+  	<pre style="margin: 0;">
+  	&lt;!DOCTYPE html&gt;
+  	&lt;html lang="en"&gt;
+  	&lt;head&gt;
+  	&lt;title&gt;Document&lt;/title&gt;
+  	&lt;/head&gt;
+  	&lt;body&gt; <mark>style</mark>="background: cyan; color: brown;"&gt;
+  	...
+  	&lt;/body&gt;
+  	&lt;/html&gt;</pre></div><br><br>
+  	   <li><strong>Internal CSS -</strong> &lt;head&gt; element အတွင်းမှာပဲ &lt;style&gt; ကိုသုံးပြီး CSS code တွေရေးခြင်းဖြစ်ပါတယ်။</li>
+  	<div class="code-box" style="width:15cm;">
+  	<pre style="margin: 0;">
+  	&lt;!DOCTYPE html&gt;
+  	&lt;html lang="en"&gt;
+  	&lt;head&gt;
+  	&lt;title&gt;Document&lt;/title&gt;
+  	<mark>&lt;style&gt;</mark>
+  	    body {
+  	    	background: cyan; color: brown;
+  	    }
+  	<mark>&lt;/style&gt;</mark>
+  	&lt;body&gt;
+  	...
+  	&lt;/body&gt;
+  	&lt;/html&gt;</pre></div><br><br>
+  	   <li><strong>External CSS - </strong>HTML ကိုသပ်သပ်ရေး CSS ကို .css နဲ့သပ်သပ်ရေးပြီး HTML file မှာ link ပြန်ချိတ်ပေးခြင်းဖြစ်ပါတယ်။</li>
+  	<div class="code-box" style="width:15cm;">
+    <pre style="margin: 0;">
+    <strong>HTML</strong><br>
+  	&lt;!DOCTYPE html&gt;
+  	&lt;html lang="en"&gt;
+  	&lt;head&gt;
+  	&lt;title&gt;Document&lt;/title&gt;
+  	&lt;link rel="stylesheet" herf="<mark>style.css</mark>"&gt;
+  	&lt;/head&gt;
+  	&lt;body&gt;
+  	...
+  	&lt;/body&gt;
+  	&lt;/html&gt;
+
+
+    <strong>CSS-style.css</strong><br>
+  	body {background: cyan;
+  		color: brown;}</pre></div></ul></p></div></section>
+    <section class="section">
+    <div style="margin-bottom: 60px;">
+      <h3>1.3 CSS Properties</h3>
+      <p>Web စာမျက်နှာထဲက Element တစ်ခုခုကို အရောင်(သို့မဟုတ်) အရွယ်အစား သတ်မှတ်နိုင်မယ့် property များစွာရှိပါတယ်။<br>
+      အောက်တွင် Property များကို ၎င်းတို့လုပ်ဆောင်နိုင်သော function များအလိုက် အုပ်စုဖွဲ့၍ ဇယားဖြင့်ဖော်ပြထားသည်။<br><br>
+      <table class="first-table" style="font-size:16px;"><tr><th>FONT</th>
+      <th>TEXT</th>
+      <th>BACKGROUND</th>
+      <th>BORDER</th>
+      <th>MARGIN</th>
+      <th>PADDING</th>
+      <th>DIMENSION</th>
+      <th>POSITIONING</th>
+      <th>GENERATED CONTENT</th></tr>
+      <tr><td>font</td>
+      <td>color</td>
+      <td>background</td>
+      <td>border</td>
+      <td>margin</td>
+      <td>padding</td>
+      <td>height</td>
+      <td>bottom</td>
+      <td>content</td></tr>
+      <tr><td>font-family</td>
+      <td>direction</td>
+      <td>background-attachment</td>
+      <td>border-color</td>
+      <td>margin-buttom</td>
+      <td>padding-buttom</td>
+      <td>line-height</td>
+      <td>clip</td>
+      <td>counter-increment</td></tr>
+      <tr><td>font-size</td>
+      <td>letter-spacing</td>
+      <td>background-color</td>
+      <td>border-style</td>
+      <td>margin-left</td>
+      <td>padding-left</td>
+      <td>max-height</td>
+      <td>left</td>
+      <td>counter-reset</td></tr>
+      <tr><td>font-size-adjust</td>
+      <td>text-align</td>
+      <td>background-image</td>
+      <td>border-width</td>
+      <td>margin-right</td>
+      <td>padding-right</td>
+      <td>max-width</td>
+      <td>overflow</td>
+      <td>quotes</td></tr>
+      <tr><td>font-stretch</td>
+      <td>text-decoration</td>
+      <td>background-position</td>
+      <td>border-bottom</td>
+      <td>margin-top</td>
+      <td>padding-top</td>
+      <td>min-height</td>
+      <td>right</td>
+      <th>CLASSIFICATION</th></tr>
+      <tr><td>font-style</td>
+      <td>text-indent</td>
+      <td>background-repeat</td>
+      <td>border-bottom-style</td>
+      <th>TABLE</th>
+      <th>LIST and MARKER</th>
+      <td>min-width</td>
+      <td>top</td>
+      <td>clear</td></tr>
+      <tr><td>font-variant</td>
+      <td>text-shadow</td>
+      <th>OUTLINES</th>
+      <td>border-bottom-width</td>
+      <td>border-collapse</td>
+      <td>list-style</td>
+      <td>width</td>
+      <td>vertical-align</td>
+      <td>cursor</td></tr>
+      <tr><td>font-weight</td>
+      <td>text-transform</td>
+      <td>outline</td>
+      <td>border-left</td>
+      <td>border-spacing</td>
+      <td>list-style-position</td>
+      <td></td>
+      <td>z-index</td>
+      <td>display</td></tr>
+      <tr><td></td>
+      <td>unicode-bidi</td>
+      <td>outline-color</td>
+      <td>border-left-color</td>
+      <td>caption-side</td>
+      <td>list-style-type</td>
+      <td></td><td></td>
+      <td>float</td></tr>
+      <tr><td></td>
+      <td>white-space</td>
+      <td>outline-style</td>
+      <td>border-left-style</td>
+      <td>empty-cells</td>
+      <td>list-style-image</td>
+      <td></td><td></td>
+      <td>position</td></tr>
+      <tr><td></td>
+      <td>word-spacing</td>
+      <td>outline-width</td>
+      <td>border-left-width</td>
+      <td>table-layout</td>
+      <td>marker-offset</td><td></td><td></td><td>visibility</td></tr></table></p>
+    <div class="code-box" style="width:25cm;">
+    <pre style="margin: 0;">
+      &lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;title&gt;&lt;/title&gt;
+    &lt;style&gt;
+     body {font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      color: #333333;
+      margin: 20px;}
+     h1 {
+      color: lightseagreen;   
+      font-family: 'Georgia', serif; 
+      text-align: center;     
+      font-size: 2.5em;     
+      border-bottom: 2px solid #5c67f2; 
+      padding-bottom: 5px;   
+      margin-bottom: 20px;}
+     h2 {
+      color: palevioletred;}
+     p {
+      font-size: 1.1em;
+      line-height: 1.6;}
+      .favorite {
+      color: hotpink;
+      font-weight: bold;
+      font-style: italic;
+      background-color: lightskyblue;
+      padding: 2px 5px;
+      border-radius: 4px;} &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;h1&gt;About Me&lt;/h1&gt;
+  &lt;h2&gt;Favorite Movie&lt;/h2&gt;
+  &lt;p&gt;My favorite movie is &lt;span class="favorite"&gt;Interstellar&lt;/span&gt;.&lt;/p&gt;
+  &lt;h2&gt;Favorite Food&lt;/h2&gt;
+  &lt;p&gt;My favorite food is &lt;span class="favorite"&gt;Pizza&lt;/span&gt;.&lt;/p&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</pre>
+    <div class="example" style="max-width:50%; margin-left: -170px;">
+    <img src="images/css pic.1.2.png" style="max-height:250px;"></div></div></p></div></section>
+    <section class="section">
+    <div style="margin-bottom: 60px;">
+      <h3>1.4 Selectors</h3>
+      <p>Selector ဆိုတာ CSS ထဲမှာ HTML element တွေကို ရွေးချယ်ဖို့အသုံးပြုတဲ့ keyword ဖြစ်ပါတယ်။<br>HTML file ထဲက ဘယ် element ကို style ဖန်တီးချင်သလဲဆိုတာ Selector က သတ်မှတ်ပေးတယ်။<br>Selector ကို property နဲ့ value တွေတွဲဖက်ပြီး လုပ်ဆောင်ပါတယ်။<br>CSS တွင်ရှိသော selector များကိုအကြမ်းဖျင်းအားဖြင့်ဖော်ပြပေးပါမယ်။
+      <ul><li>The Universal Selector</li><br>
+        HTML document ထဲက elements အားလုံးကိုရွေးချယ်နိုင်တယ်။
+        rule တစ်ခုတည်းကို Page အတွင်းမှာရှိတဲ့ elements အားလုံးမှာ အသုံးချချင်တဲ့အခါ သုံးတယ်။
+        <div class="code-box" style="width:15cm;">
+        <pre style="margin: 0;">
+        * {
+        font-family: Arial, sans-serif;
+        background-color: #e3f2fd;
+        margin: 0;
+        color: #333;}</pre></div><br><br>
+      <li>The Type Selector</li><br>
+      HTML tag နဲ့ ရွေးချယ်ပြီးတော့ အမျိုးအစားတူတဲ့ element အားလုံးမှာ တူညီတဲ့ style သတ်မှတ်ချင်တဲ့အခါ အသုံးပြုပါတယ်။
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        p {
+        color: red;
+        font-size: 1rem;
+        line-height: 1.6;}</pre></div><br><br>
+      <li>The Class Selector</li><br>
+      Class attribute နဲ့ ရွေးချယ်ပြီးတော့ Class တူ element များစွာကို တူညီတဲ့ style သတ်မှတ်ချင်တဲ့အခါ အသုံးပြုပါတယ်။
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        .box {
+         border: 1px solid black;
+         padding: 20px; 
+         margin-top: 20px; 
+         font-family: monospace;}</pre></div><br><br>
+        <li>The ID Selector</li><br>
+        Element တစ်ခုကို id နဲ့ တိတိကျကျရွေးချယ်ပြီး  အသုံးပြုပါတယ်။  (id တူ element နှစ်ခု မရှိသင့်ပါ)
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        #main {
+        background: yellow;
+        font-size: 1rem;
+        line-height: 1.6;}</pre></div><br><br>
+      <li>The Child Selector</li><br>
+      Element တစ်ခုအောက်မှာရှိတဲ့ direct child element ကိုသာ ရွေးချယ်ပြီး style သတ်မှတ်ပေးပါတယ်။ 
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        div > p {
+        color: blue;
+        font-size: 24px;
+        color: green;}</pre></div><br><br>
+      <li>The Descendant Selector</li><br>
+      Selector က သတ်မှတ်ထားသော element တစ်ခုရဲ့ direct child element သာမက နောက်ဆက်တွဲ element များကိုပါ ရွေးချယ်ပြောင်းလဲပေးနိုင်ပါတယ်။<br>ပြထားသော ဥပမာတွင် div ထဲမှ &lt;p&gt; တခုတည်းသာမက ထို div ထဲရှိ အခြား element များဖြစ်သော &lt;selection&gt;, &lt;class&gt; အစရှိသည်တို့၏ &lt;p&gt; များအပေါ်မှာပါသက်ရောက်နိုင်သည်။
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        div p {
+        color: blue;
+        font-size: 24px;
+        color: green;}</pre></div><br><br>
+      <li>The Attribute Selector</li><br>
+       Attribute Selector ကတော့ Element ရဲ့ Attribute ကိုကြည့်၍ Select လုပ်ခြင်းဖြစ်ပြီး Tag အမျိုးအစားမလိုဘဲ သတ်မှတ်ထားတဲ့ attribute(value) ဖြစ်ရင်ရွေးချယ်ပါတယ်။<br>img[alt] ဆိုရင် &lt;img&gt; Element တွေထဲကမှ alt Attribute ရှိတဲ့ Element ကြေတွကိုချည်းပဲ ရွေးလိုက်တာပါ။ alt Attribute မရှိရင် ထည့်မရွေးပါဘူး။<br> input[type=submit] ဆိုရင်တော့ &lt;input&gt; Element တွေထဲကမှ type=submit တွေကိုချည်းပဲ ရွေးခြင်းဖြစ်ပါတယ်။
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        img[alt] {
+        max-height: 300px;
+        margin-left: 20px;}
+
+        input[type=submit] {
+        width: 30cm;
+        padding: 20px; 
+        font-size: 24px;}</pre>
+      </div></ul></p></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3 align="center">Chapter (2)<br>More Cascading Style Sheet</h3>
+      <h3>2.1 Links</h3>
+      <p>Browser မှာ link တွေကိုဖော်ပြတဲ့အခါ ပိုမိုပေါ်လွင်ထင်ရှားစေရန် pseudo-class တွေနဲ့တွဲပြီးရေးသားကြပါတယ်။<br>
+      အသုံးများတဲ့ pseudo-class 3 မျိုးကိုဖော်ပြပေးထားပါတယ်။
+      <ul><li> hover -  Link တွေပေါ်မှာ Pointer ဖြတ်သွားရင် (သို့မဟုတ်) Link တွေကို Pointer နဲ့ ထောက်လိုက်ရင် အရောင်ပြောင်းသွားပါတယ်။</li>
+        <li> active - Link တွေကိုနှိပ်လိုက်တဲ့အခါ အရောင်ပြောင်းသွားပါတယ်။</li>
+        <li> visited - Link တွေကို တစ်ခါနှိပ်ပြီး ဝင်ကြည့်ပြီးတဲ့အခါ အရောင်ပြောင်းသွားပါတယ်။</li></ul></p></div>
+      <div class="code-box" style="width:25cm;">
+      <pre style="margin: 0;">
+        a {color: blue;}
+        a:hover {color: green;}
+        a:active {color: red;}
+        a:visited {color: brown;}
+
+        &lt;body>
+        &lt;ul>&lt;li>&lt;a href="#1">Link 1&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#2">Link 2&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="#3">Link 3&lt;/a>&lt;/li>&lt;/ul>
+        &lt;/body></pre>
+        <div class="example" style="margin-left:100px;">
+        <img src="images/css pic.2.1.png" style="max-height: 300px;"></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>2.2 Background Properties</h3>
+      <p><ul><li>background - color</li>
+        <p>background color ကို Color Name, RGB, Hex, RGBA အစရှိသည်တို့နဲ့ရေးနိုင်ပါတယ်။<br> color name နဲ့ရေးမယ်ဆိုရင် blue, green, white အစရှိသည်ဖြင့် အရောင်နာမည်ကိုတိုက်ရိုက်ရေးပြီးအသုံးပြုပါတယ်။<br> rgb ကတော့ အနီ အစိမ်း အပြာတို့ရဲ့အရောင်တန်ဖိုးတွေနဲ့ရေးရခြင်းဖြစ်ပါတယ်။ ဥပမာ - rgb(21, 179, 201);<br> Hex ကိုတော့ # နဲ့ ရေးရပါတယ်။ ဥပမာ - #C0EEF5<br>
+        RGBA ကတော့  RGB ကိုနောက်ဆုံးကနေ  တစ်ဝက်တစ်ပျက် ထွင်းဖောက်မြင်ရတဲ့ Alpha Transparency ပါသွားတာပါ။
+        ဥပမာ - rgba(255, 0, 0, 0.5);</p>
+        <li> background - image Property 
+        <p>background ကို အရောင်မဟုတ်ဘဲ image နဲ့သုံးချင်တဲ့အခါ url နဲ့ရေးပါတယ်။<br> ဥပမာ - body {background-image: <mark>url(“images/background.gif”);}</mark></p><br>
+        <div class="example" style="max-width:50%;">
+        <img src="images/css pic.2.2.png" style="border-radius:6px;"></div></li><br>
+        <li>background - repeat </li>
+        <p>ပုံတစ်ပုံကိုထပ်ကာထပ်ကာသုံးခြင်းဖြင့် web page တစ်ခုလုံးအပြည့်ပေါ်ချင်ရင် "repeat" ၊ ဒေါင်လိုက်အနေအထားနဲ့ပေါ်ချင်ရင် "repeat-y" ၊
+        အလျားလိုက်အနေအထားနဲ့ပေါ်ချင်ရင် "repeat-x"၊ တစ်ပုံတည်းသာပေါ်ချင်ရင် "no-repeat" စသဖြင့်အသုံးပြုနိုင်ပါတယ်။
+        <div class="code-box" style="width:17cm;">
+        <pre style="margin: 0;">
+      body {
+          background-image: url(“images/background_small.gif”);
+          background-repeat: repeat-x; }
+
+      body {
+          background-image: url(“images/background_small.gif”);
+          background-repeat: repeat-y; }</pre></div></p>
+        <li> background - attachment </li>
+        <p><ul><li>fixed - web page တစ်ခုကို အပေါ်ကို scroll လုပ်သည်ဖြစ်စေ အောက်ကို scroll လုပ်သည်ဖြစ်စေ background ထားထားသော image သည်နေရာမပြောင်းလဲဘဲ တစ်နေရာတွင်သာရှိသည်။</li>
+        <li>scroll - web page ကို အပေါ်အောက် scroll လုပ်လျှင် image သည်လည်း page နဲ့အတူလိုက်၍ရွေ့လျားသည်။</li></ul></p>
+        <div class="code-box" style="width:15cm;">
+        <pre style="margin: 0;">
+      body {
+        background-image: url(“images/background_small.gif”);
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #eaeaea; }</pre></div></ul></p></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>2.3 Lists</h3>
+      <p><ul><li>list-style-type</li>
+      <p>marker [bullet (သို့မဟုတ်) နံပါတ်] ၏ပုံသဏ္ဌာန်ကို ပြောင်းလဲရာတွင်အသုံးပြုသည်။<br>
+      <div class="code-box" style="width:25cm;">
+      <pre style="margin: 0;">
+      ဥပမာ -
+      li.a {list-style-type:none;}
+      li.b {list-style-type:disc;}
+      li.c {list-style-type:circle;}
+      li.d {list-style-type:square;}
+      li.e {list-style-type:decimal;}
+      li.f {list-style-type:lower-alpha;}
+      li.g {list-style-type:upper-alpha;}
+      li.h {list-style-type:lower-roman;}
+      li.i {list-style-type:upper-roman;}</pre>
+      <div class="example" style="margin-left:10%; max-width: 400px;">
+      <img src="images/css pic.2.3.png" style="max-height: 300px; "></div></div></p>
+      <li>list - style - position</li>
+      <p><ul><li>inside - marker ကို စာပိုဒ်၏အတွင်းထဲတွင်ပေါ်စေရန်အသုံးပြုသည်။</li>
+      <li>outside - marker ကို စာပိုဒ်၏ဘယ်ဘက်အပြင်ဘက်တွင်ပေါ်စေရန်အသုံးပြုသည်။</li></ul><div class="code-box" style="width:25cm;">
+        <br><br><br>
+        ul {list-style-position: outside;}<br>
+        ol {list-style-position: inside;}
+        <div class="example" style="margin-left:80px; max-width: 50%;">
+        <img src="images/css pic.2.4.png" style="max-height: 300px;"></div></div><br>
+      <li> list - style - image</li>
+      <p>background-image ကဲ့သို့ပင် url ကိုအသုံးပြု၍ရေးသည်။</p></p>
+      <div class="code-box" style="width:25cm;">
+        <br><br><br>
+        il {list-style-image: url("images/bulletpoint.gif");}
+        <div class="example" style="max-width: 55%;">
+        <img src="images/css pic.2.5.png" style="max-height: 300px;"></div>
+    </p></div></ul></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>2.4 Miscellaneous Properties</h3>
+      <p><ul><li>The cursor Properties</li>
+      <p> Mouse Pointer ရဲ့အသွင်အပြင်ကိုပြောင်းရန် cursor Property ကိုအသုံးပြုပါတယ်။<br>
+      pointer, wait, crosshair, text, move စသဖြင့်အမျိုးမျိုးရှိပါတယ်။</p>
+      <div class="example" style="max-width:50%;">
+      <img src="images/css pic.2.6.png"></div><br><br>
+      <li>The Display Property</li>
+      <p> Element တွေမှာ မတူကွဲပြားတဲ့ Display Type အမျိုးမျိုးရှိပြီး အခြေခံအကျဆုံးနဲ့ အရေးအကြီးဆုံး Display Type (၂) မျိုးရှိပါတယ်။ block နဲ့ inline တို့ဖြစ်ကြပါတယ်။
+      <ul><li>block element တွေက နေရာရှိသလောက် အပြည့်နေရာယူဖော်ပြပါတယ်။</li>
+      <li>inline element တွေကတော့ သူ့ Content ရှိသလောက်ပဲနေရာယူထားပါတယ်။</li></ul></p>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+        <strong>HTML</strong>
+        &lt;div>A block&lt;/div>
+        &lt;div>Another block&lt;/div>
+        &lt;span>Some content&lt;span>
+        &lt;span>More content&lt;span>
+        <br><br>
+        <strong>CSS</strong>
+        div, span {
+          width: 200px;
+          height: 100px;
+          background: cyan;
+          margin-bottom: 20px;
+          padding: 10px;
+        }</pre>
+        <div class="example" style="margin-left:250px;">
+        <img src="images/css pic.2.7.png" class="about-img"></div></div><br>
+      <li>The Visibility Property</li>
+      <p><ul><li>visible - content တွေကိုပုံမှန်အတိုင်း အသုံးပြုသူတွေမြင်ရအောင် ပြချင်တဲ့အခါသုံးတယ်။ </li>
+        <li>hidden - content တွေက page layout အပေါ်သက်ရောက်မှုရှိနေပေမယ့် အသုံးပြုသူတွေမမြင်ရအောင် ကွယ်ဝှက်ထားချင်တဲ့အခါသုံးတယ်။</li></ul></p>
+        <div class="code-box" style="width:18cm;">
+      <pre style="margin: 0;">
+      &lt;body>
+      &lt;p>Here is a paragraph of text.&lt;/p>
+      &lt;p>Here is a paragraph of text.&lt;/p>
+      &lt;p class="invisible">This paragraph of text should be invisible.&lt;/p>
+      &lt;p>Here is a paragraph of text.&lt;/p>
+      &lt;/body>
+
+      p.invisible {visibility:hidden;}</pre></div></ul></p></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>2.5 Positioning</h3>
+      <p> Element တွေဖော်ပြရမယ့်တည်နေရာကို ကိုယ့်စိတ်တိုင်းကျ အတိအကျ သတ်မှတ်ပေးချင်တဲ့အခါ position property တွေကိုအသုံးပြုပါတယ်။<br>
+      အသုံးများတဲ့ property တွေကတော့ absolute, fixed, relative, z-index အစရှိသည်တို့ပဲဖြစ်ပါတယ်။<ul>
+      <li>Absolute - Element ကို ပုံမှန် flow မှာမဟုတ်ဘဲ တိကျသောနေရာမှာ တည်ဆောက်နိုင်စေသည်။<br>Element တစ်ခုကို position: absolute; သတ်မှတ်ပေးပြီး နေရာချလိုသည့်နေရာကို box offset properties (top, right, bottom, left) တွေနဲ့ နေရာချနိုင်သည်။</li>
+      <li>Fixed - absolute နဲ့ အခြေခံအားဖြင့် တူပေမယ့် absolute က scroll ဆွဲလိုက်ရင် Scroll နဲ့အတူပါသွားပြီး fixed ကတော့ scrollနဲ့မပါဘဲသတ်မှတ်ထားတဲ့နေရာမှာပဲ အမြဲရှိနေပါတယ်။</li>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+        <strong>HTML</strong>
+        &lt;div class="box1">&lt;/div>
+        &lt;div class="box2">&lt;/div><br><br>
+        <strong>CSS</strong>
+        .box1 {
+          width: 300px;
+          height: 200px;
+          background: cyan;
+          position: <mark>absolute</mark>;
+          top: 100px;
+          left: 100px;
+        }
+        .box2 {
+          width: 300px;
+          height: 200px;
+          background: yellow;
+          position: <mark>fixed</mark>;
+          top: 150px;
+          left: 150px;
+        }</pre>
+        <div class="example" style="margin-left:250px;">
+        <img src="images/css pic.2.8.png" class="about-img"></div></div><br>
+      <li>Relative -normal flow ထဲမှာ box တစ်ခုကို  သက်ဆိုင်ရာတည်နေရာအပေါ် မူတည်ပြီး ရွှေ့ချင်တဲ့အခါ သုံးပါတယ်။<br> ဥပမာအားဖြင့် normal flow ထဲမှာ ပေါ်မည့်နေရာထက် 30 pixels အောက်သို့ (သို့မဟုတ်) 100 pixels ညာဘက်သို့ ရွှေ့နိုင်အောင်သတ်မှတ်ပေးခြင်းဖြစ်ပါတယ်။</li>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+        <strong>HTML</strong>
+        &lt;div class="box1">
+        &lt;div class="box2">&lt;/div>
+        &lt;/div><br><br>
+        <strong>CSS</strong>
+        .box1 {
+          width: 600px;
+          height: 400px;
+          background: cyan;
+          position: <mark>relative</mark>;
+          margin: 20px auto;
+        }
+        .box2 {
+          width: 300px;
+          height: 200px;
+          background: yellow;
+          position: <mark>absolute</mark>;
+          top: 50px;
+          left: 50px;
+        }</pre>
+        <div class="example" style="margin-left:150px; max-width: 40%;">
+        <img src="images/css pic.2.9.png" class="about-img"></div></div><br>
+      <li>z-index - element တွေ overlap ဖြစ်တဲ့အခါ box တွေကတစ်ခုနဲ့တစ်ခုထပ်လျက်အနေအထားနဲ့အလုပ်လုပ်ကြပါတယ်။<br>ထိုကဲ့သို့အချိန်မျိုးမှာ ဘယ် box ကိုအပေါ်ကထပ်ပြီးထားချင်လဲဆိုတာကို z-index ကိုအသုံးပြုပြီးသတ်မှတ်နိုင်ပါတယ်။ </li>
+      <li>opacity - element တွေထပ်လျက်အနေအထားနဲ့အလုပ်လုပ်ကြတဲ့အခါ element တွေရဲ့ Transparency level ကိုညှိဖို့တွက်သုံးပါတယ်။</li> 
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+        <strong>HTML</strong>
+        &lt;div class="box1">&lt;/div>
+        &lt;div class="box2">&lt;/div>
+        <br><br>
+        <strong>CSS</strong>
+        .box1 {
+          width: 300px;
+          height: 200px;
+          background: cyan;
+          position: absolute;
+          top: 100px;
+          left: 100px;
+          <mark>z-index</mark>: 2;
+          <mark>opacity</mark>: 0.5;
+        }
+        .box2 {
+          width: 300px;
+          height: 200px;
+          background: yellow;
+          position: absolute;
+          top: 150px;
+          left: 150px;
+        }</pre>
+        <div class="example" style="margin-left:250px;">
+        <img src="images/css pic.2.10.png" class="about-img"></div></div></p></ul></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3 align="center">Chapter (3)<br>Page Layout</h3>
+      <h3>3.1 Understanding the Site</h3>
+      <p>Page layout ကို စတင်မလုပ်ခင် website ရဲ့ content structure ကို သေချာ နားလည်ရပါမယ်။ ဒီအဆင့်မှာ အဓိက အချက်တွေက<ul><ol>Content Analysis <br><br>
+        <ul><li>Site မှာ အဓိက content, subtopics, images, videos, multimedia elements, and extra information များရှိပါသည်။</li><li>ဘယ်အချက်က visitor အတွက် အရေးကြီးမလဲ၊ ဘယ် content ကို sidebar သို့ footer သို့ သယ်သွားမလဲ စဉ်းစားပါ။</li></ul></ol><br>
+        <ol>Audience Consideration<br><br>
+        <ul><li>Website အမျိုးအစားပေါ်မူတည်ပြီး usage pattern, color, font, layout, images အသုံးပြုပုံ ကွာခြားနိုင်ပါတယ်။</li><li>Eg - study website & online shop website</li></ul></ol><br>
+        <ol>Navigation Planning<br><br>
+        <ul><li>Visitor ရှာချင်တဲ့ content ကို လွယ်ကူစွာရှာလို့ရနိုင်အောင် menus, links, and site map planning လုပ်ပါ။</li>
+        <li>Eg.Clear navigation structure → home, categories, authors, events, contact</li></ul></ol><br>
+        <ol>Wireframe & Layout Planning<br><br>
+        <ul><li>Site ကို rough sketch (wireframe) နဲ့ visualize လုပ်ခြင်းဖြစ်ပါတယ်။</li>
+        <li>Eg - Header, nav bar, main content, sidebar, footer placement plan</li></ul></ol><br>
+        <ol>Content Prioritization<br><br>
+        <ul><li>Homepage → featured content, calls-to-action</li><br>
+        <li>Sidebar → secondary info, ads, author list</li><br><li>Footer → contact info, social links, copyright</li></ul></ol></ul></p>
+      <table class="first-table" style="margin-left:100px; width:50%;">
+      <tr><th>Section</th><th>Content Example</th></tr>
+      <tr><td>Header</td>
+          <td>Logo, main navigation menu</td></tr>
+      <tr><td>Main</td>
+          <td>Featured books, new arrivals</td></tr>
+      <tr><td>Sidebar</td>
+          <td>Popular authors, upcoming events</td></tr>
+      <tr><td>Footer</td><td>Contact info, copyright, social links</td></tr>
+      </table></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>3.2 Page Size & Screen Resolution</h3>
+      <p>Page layout design အတွက် width, height, and screen resolution ကို နားလည်ရပါမယ်။<br>Desktop, tablet, mobile devices အမျိုးမျိုးမှာ website ရဲ့ content အားလုံးအဆင်ပြေစွာ ပြသနိုင်ရမယ်။</p>
+      <ul><ol>Fixed Width Layout<br><br>
+      <ul><li>Page width ကို pixel (px) နဲ့ သတ်မှတ်ခြင်း → Desktop screen အတွက် သင့်တော်သည်။</li>
+      <li>Advantages: design predictability, alignment အတွက်ပိုမိုအဆင်ပြေစေသည်။</li>
+      <li>Disadvantages: small screens တွင် scrolling or content cut-off ဖြစ်နိုင်ပါတယ်။</li></ul></ol><br>
+      <ol>Fluid Layout (Percentage/Relative Width)<br><br>
+      <ul><li>Page width ကို % သုံးပြီး device screen size အလိုက် auto adjust လုပ်စေနိုင်ပါတယ်။</li>
+      <li>Advantages: responsive, flexible design</li>
+      <li>Disadvantages: complex layout management, images & content scaling challenges</li></ul></ol><br>
+      <ol>Responsive Design Consideration<br><br>
+      <ul><li>Media queries: screen size အလိုက် layout adjust လုပ်နိုင်ပါတယ်။</li>
+      <li>Minimum & maximum width: readability, scrolling, element alignment</li>
+      <li>Test across multiple devices & browsers → Desktop, Tablet, Mobile</li></ul></ol><br>
+      <div class="code-box" style="width:20cm;">
+      <pre style="margin: 0;">
+        <mark>.fixed</mark> {
+        width: 960px;
+        margin: 20px auto;
+        background-color: lightyellow;
+        padding: 20px;
+        }
+       <mark>.fluid</mark>{
+        width: 80%;
+        margin: 20px auto;
+        background-color: lightgreen;
+        padding: 20px;
+        }
+       @media (max-width: 600px) {
+        .fixed, .fluid {
+        width: 95%;
+        padding: 10px;
+        }}</pre></div><br>
+      Note - Fixed layout သည် design predictability အတွက်ကောင်းမွန်ပြီး fluid layout သည် responsive devices အတွက်လိုအပ်သည်။</div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>3.3 Page Design (Visual & Layout Design)</h3>
+      <p>Page design မှာ visual hierarchy, typography, color, spacing, images, alignment တို့ကို သေချာစွာ စီမံရပါမယ်။</p>
+      <ul><ol>Visual Hierarchy<br><br>
+      <ul><li>Header → main heading</li>
+      <li>Section headings → subtopics</li>
+      <li>Font size, color, weight သုံးပြီး importance ဖော်ပြရန်</li></ul></ol><br>
+      <ol>Typography<br><br>
+      <ul><li>Font-family, size, line-height, letter-spacing စီမံခြင်း</li>
+      <li>Readability မြင့်မားစေရန် paragraph spacing, line-height သတ်မှတ်ခြင်း</li></ul></ol><br>
+      <ol>Color & Contrast<br><br>
+      <ul><li>Background နှင့် text အတွက် sufficient contrast</li>
+      <li>Call-to-action button များအတွက် attention-grabbing color</li></ul></ol><br>
+      <ol>Spacing & Whitespace<br><br>
+      <ul><li>Margin, padding ကို အသုံးပြုပြီး content အား clutter မဖြစ်အောင် စီမံထားခြင်း</li>
+      <li>Layout balance ကို maintain လုပ်ရန်</li></ul></ol><br>
+      <ol>Consistency<br><br>
+      <ul><li>All pages တွင် font, color, navigation style အတိုင်းအတာထားခြင်း</li>
+      <li>User experience consistency အတွက် အရေးကြီးသည်</li></ul></ol></ul>
+    <div class="code-box" style="width:26cm;">
+    <pre style="margin: 0;">
+  <strong>HTML</strong>
+   &lt;body>
+   &lt;h1>Bookstore Website&lt;/h1>
+   &lt;nav>
+   &lt;ul>
+    &lt;li>&lt;a href="#">Home&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Categories&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Events&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Contact&lt;/a>&lt;/li>
+  &lt;/ul>&lt;/nav>
+  &lt;main>
+  &lt;div class="content">
+    &lt;h2>Featured Books&lt;/h2>
+    &lt;p>Check out our latest and most popular books 
+    this month.&lt;/p>
+    &lt;a href="#" class="cta">Shop Now&lt;/a>
+    &lt;h3>New Arrivals&lt;/h3>
+    &lt;p>Discover the latest releases in all genres.
+    &lt;/p>&lt;/div>
+  &lt;aside>
+    &lt;h3>Popular Authors&lt;/h3>
+    &lt;p>See books by top authors.&lt;/p>
+    &lt;h3>Upcoming Events&lt;/h3>
+    &lt;p>Book signings and reading events.&lt;/p>
+  &lt;/aside>
+  &lt;/main>
+  &lt;/body>
+ 
+ <strong>CSS</strong>
+  body {                                                            main {
+    font-family: 'Segoe UI', Arial, sans-serif;                        display: flex;
+    margin: 0;                                                         margin: 20px;
+    padding: 0;                                                        gap: 20px;}
+    background-color: #f4f4f4;                                      .content {
+    line-height: 1.6;                                                  flex: 3;
+    color: #333;}                                                      background-color: white;
+  header {                                                             padding: 20px;}
+    background-color: #4CAF50;                                      aside {
+    color: white;                                                      flex: 1;
+    padding: 30px 20px;                                                background-color: #e7e7e7;
+    text-align: center;}                                               padding: 20px;}
+  nav {                                                             .cta {
+    background-color: #333;}                                            display: inline-block;
+  nav ul {                                                              background-color: #ff6600;
+    list-style: none;                                                   color: white;
+    margin: 0;                                                          padding: 10px 20px;
+    padding: 0;                                                         text-decoration: none;
+    display: flex;                                                      margin-top: 10px;
+    justify-content: center;}                                           border-radius: 5px;}
+  nav li {                                                           .cta:hover {
+    margin: 0;}                                                         background-color: #e65c00;}
+  nav li a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;}
+  nav li a:hover {
+    background-color: #111;}</pre>
+    <div class="example" style="margin-left:-430px; max-width: 50%;">
+    <img src="images/css pic.3.1.png" style="max-height: 350px; margin-top: 20px;"></div></div></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>3.4 Page Structuring with Semantic HTML</h3>
+      <p>Website layout ကို အဆင်ပြေစွာ ဖန်တီးရန် Semantic HTML ကို အသုံးပြုရပါမယ်။ Semantic HTML ဆိုတာ content အား အဓိပ္ပါယ်နဲ့ အဆင့်သတ်မှတ်ထားသော tag များကို<br>အသုံးပြုခြင်းဖြစ်ပြီး SEO (search engine optimization) နှင့် accessibility (screen reader အသုံးပြုသူများအတွက်) အတွက် အထူးအရေးကြီးသည်။<br>Semantic elements များကို သုံးခြင်းဖြင့် modular layout (နောက်တစ်ခါ reuse လုပ်လို့ရမည့် block design) ဖန်တီးနိုင်ပြီး site maintenance လည်း လွယ်ကူသွားသည်။</p>
+      <ul><ol>Header<br><br>
+      <ul><li>Page / section အတွက် အပေါ်ထပ်ခေါင်းစဉ် ကို ပြသရာတွင် သုံးသည်။</li>
+      <li>Site identity ကို visitor အတွက် သိသာစေခြင်း</li></ul></ol>
+      <div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;header>
+      &lt;h1>စာအုပ်ဆိုင်&lt;/h1>
+      &lt;p>စာအုပ်အသစ်များရနိုင်သောနေရာ&lt;/p>
+      &lt;/header>
+
+
+      /* Page အပေါ်ဆုံးတွင် website name, logo, tagline များထည့်နိုင်သည်။ */</pre></div><br><br>
+      <ol>Nav (Navigation Menu)<br><br>
+      <ul><li>User များအတွက် content ရှာရ လွယ်အောင် လမ်းညွှန်ပေးခြင်း</li>
+      <li>Website ၏ navigation links (menu) များပါဝင်မည်။</li></ul></ol>
+      <div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;nav>
+      &lt;a href="index.html">Home&lt;/a> |
+      &lt;a href="books.html">Books&lt;/a> |
+      &lt;a href="contact.html">Contact&lt;/a>
+      &lt;/nav></pre></div><br><br>
+      <ol>Main/Section/Article (Main Content Area)<br><br>
+      <ul><li>main → အဓိက content area</li>
+      <li>article → သီးသန့် content item, ဥပမာ blog post, book description</li></ul></ol>
+      <div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;main>
+      &lt;h2>အကြောင်းအရာ&lt;/h2>
+      &lt;p>ဤနေရာတွင် စာအုပ်အသစ်များ၏ အချက်အလက်များကို ပြသမည်။&lt;/p>
+      &lt;/main>
+
+
+      /* Page တစ်ခုထဲတွင် &lt;main> tag ကို တစ်ကြိမ်သာ သုံးသင့်သည်။ */</pre></div><br><br>
+      <ol>Section<br><br>
+      <ul><li>Content ကို အပိုင်းလိုက် ခွဲခြား ပြသရန် သုံးသည်။</li></ul></ol>
+      <div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;section>
+      &lt;h3>ကာတွန်းစာအုပ်များ&lt;/h3>
+      &lt;p>မြန်မာ၊ အင်္ဂလိပ်ကာတွန်းစာအုပ်များ&lt;/p>
+      &lt;/section>
+
+      &lt;section>
+      &lt;h3>စာပေစာအုပ်များ&lt;/h3>
+      &lt;p>ဝတ္ထု၊ ကဗျာစာအုပ်များ&lt;/p>
+      &lt;/section></pre></div><br><br>
+      <ol>Aside (Sidebar/Secondary Content)<br><br>
+      <ul><li>Main content နှင့် ဆက်စပ်သော်လည်း အဓိကမဟုတ်သော အချက်အလက်များ (ads, related links, side notes) များကို ထည့်ရန် သုံးသည်။</li>
+      <li>Main content ကို distraction မဖြစ်အောင် သီးခြားထားခြင်း</li></ul></ol>
+      <div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;aside>
+      &lt;h3>Special Offer &lt;/h3>
+      &lt;p>စာအုပ်အသစ် 20% discount! &lt;/p>
+      &lt;/aside></pre></div><br><br>
+      <ol>Footer<br><br>
+      <ul><li>Page ၏ အောက်ခြေ တွင် copyright, contact info, navigation links ထည့်ရန် သုံးသည်။</li>
+      <li>Page အားလုံးမှာ consistency ထိန်းသိမ်းရန်</li></ul></ol><div class="code-box" style="width:17cm;">
+      <pre style="margin: 0;">
+      &lt;footer>
+      &lt;p>&copy; 2025 စာအုပ်ဆိုင်&lt;/p>
+      &lt;a href="privacy.html">Privacy Policy&lt;/a>
+      &lt;/footer></pre></div>
+</ul></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>3.5 CSS Layout Techniques (Float, Flexbox, Grid)</h3>
+      <p>Website layout ဖန်တီးရာတွင် CSS ကို အသုံးပြုပြီး element alignment, spacing, columns, rows, responsiveness ကို ထိန်းနိုင်ပါသည်။<br> float, flexbox, grid တို့ကို အသုံးပြုပြီး content blocks စီစဉ်ခြင်းနည်းလမ်းများကို ဖော်ပြထားသည်။</p>
+      <ul><li>Float & Clear: Sidebar, columns, simple multi-column layout များဖန်တီးရန် အသုံးပြုသည်</li>
+      <div class="code-box" style="width: 25cm;">
+      <pre style="margin: 0;">
+      .main {
+        float: left;
+        width: 65%;
+        background-color: lightblue;
+        padding: 20px;
+        box-sizing: border-box;}
+     .sidebar {
+        float: right;
+        width: 30%;
+        background-color: lightcoral;
+        padding: 20px;
+        box-sizing: border-box;}</pre>
+        <div class="example" style="margin-left:50px; max-width: 80%; margin-top: 30px;">
+        <img src="images/css pic.3.2.png" style="max-height: 60px;">
+        <img src="images/css pic.3.3.png" style="max-height: 60px;"></div></div><br>
+      <li>Flexbox: Modern, flexible layout technique; spacing, alignment လွယ်ကူစွာ ထိန်းနိုင်သည်</li>
+      <div class="code-box" style="width:25cm;">
+      <pre style="margin: 0;">
+      .flex-container {
+        display: flex;
+        gap: 10px;
+        background-color: #f0f0f0;
+        padding: 10px;}
+      .flex-box {
+        flex: 1;
+        background-color: lightgreen;
+        padding: 20px;
+        text-align: center;}</pre>
+        <div class="example" style="margin-left:10px; max-width: 65%; margin-top: 30px;">
+      <img src="images/css pic.3.4.png" style="max-height:60px; margin-top: 20px;"></div></div><br>
+      <li>Grid: Complex layout designs အတွက် rows & columns ကို ပြည့်စုံစွာ စီမံနိုင်သည်</li>
+      <div class="code-box" style="width:25cm;">
+      <pre style="margin: 0;">
+    .grid-container {
+       display: grid;
+       grid-template-columns: 2fr 1fr;
+       grid-gap: 10px;
+       background-color: #f8f8f8;
+       padding: 10px;}
+    .grid-item {
+       background-color: lightpink;
+       padding: 20px;
+       text-align: center;}</pre>
+       <div class="example" style="margin-left:10px; max-width: 60%; margin-top: 20px;">
+      <img src="images/css pic.3.5.png" style="max-height:140px;"></div></div><br>
+      <p>Note<ul><li>Float → simple multi-column layout, legacy support</li>
+      <li>Flexbox → modern, flexible layout, alignment, spacing လွယ်ကူ</li>
+      <li>Grid → complex layout, rows & columns, modern responsive design</li></ul></p></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>3.6 Responsive Layout & Browser Considerations</h3>
+      <ul><ol>Media Queries → Media query သည် screen width, height, orientation အလိုက် CSS rules အလုပ်လုပ်အောင် စီစဉ်ပေးနိုင်သည်။<br><br>
+      <ul><li>CSS ကို screen width, device type, orientation အလိုက် ပြောင်းလဲသတ်မှတ်နိုင်သည်</li>
+      <li>Example: desktop → 3 columns, tablet → 2 columns, mobile → 1 column</li></ul></ol>
+      <div class="code-box" style="width:13cm;">
+      <pre style="margin: 0;">
+       /* Desktop (default) */
+       body {
+       background-color: lightblue;}
+
+       /* Mobile (max width 600px) */
+       @media (max-width: 600px) {
+       body {
+       background-color: lightcoral;}}</pre></div><br><br>
+      <ol>Mobile-First Design → ပထမဦးဆုံး small screen (mobile) အတွက် CSS ထည့်ပြီး, နောက်မှ large screens အတွက် media query ဖြင့် ပြန်တိုးချဲ့သည်။<br><br>
+      <ul><li>Mobile screen ကို အခြေခံပြီး design ပြုလုပ်ပြီး larger devices အတွက် ပြင်ဆင်ခြင်း</li>
+      <li>Lightweight, fast-loading, responsive</li></ul></ol><div class="code-box" style="width:13cm;">
+      <pre style="margin: 0;">
+       /* Mobile-first */
+        .container {
+         font-size: 16px;}
+
+       /* Larger screens (desktop) */
+        @media (min-width: 1024px) {
+        .container {
+         font-size: 20px;}}</pre></div><br><br>
+      <ol>Flexible Units<br><br>
+      <ul><li>Width, padding, margin များတွင် %, em, rem သုံးခြင်း</li>
+      <li>Absolute unit (px) သုံးခြင်းက small screens အတွက် ပြဿနာဖြစ်နိုင်သည်</li></ul></ol>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+      .box {
+       width: 50%;      /* container width ရဲ့ အနက်တစ်ဝက် */
+       padding: 2em;}   /* font size အပေါ်မူတည် */
+
+       /* Screen ကြီးလာရင် box က auto ထပ်ကျယ်ပြီး, font size ပြောင်းရင် padding လည်း ပြောင်းမယ်။ */
+</pre></div><br><br>
+      <ol>Images & Media<br><br>
+      <ul><li>Images ကို max-width: 100%; height: auto; သုံးခြင်း</li>
+      <li>Videos & media elements ကို responsive container ထဲသို့ ထည့်ခြင်း</li></ul></ol>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+       img {
+       max-width: 100%;
+       height: auto;
+       display: block;}
+
+       /* Image က container အကျယ်ထက် မကျော်ဘဲ, screen အလိုက် အလိုက်တိုး/ကျုံ့ ပြသမယ်။ */
+</pre></div><br><br>
+      <ol>Browser Considerations → Modern browsers တွင် Flexbox/Grid အားလုံး support ကောင်းပြီး, အဟောင်း browser များအတွက် fallback ထည့်နိုင်သည်။<br><br>
+      <ul><li>Modern browsers (Chrome, Firefox, Edge, Safari) တွင် support လည်းကောင်း</li>
+      <li>Legacy browser အတွက် fallbacks (Flex → float, Grid → Flexbox) ထည့်နိုင်ရန်</li></ul></ol>
+      <div class="code-box" style="width:20cm;">
+      <pre style="margin: 0;">
+      /* Old browsers (float fallback) */
+        .column {
+         float: left;
+         width: 50%;}
+
+      /* Modern browsers */
+        @supports (display: flex) {
+       .container {
+        display: flex;}}
+
+      /* Old browser → float ကိုအသုံးပြုမယ်, Modern browser → flexbox သုံးမယ်။ */</pre></div></div></ul></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3 align="center">Chapter(4)<br>Design Issue</h3>
+      <h3>4.1 Typography</h3>
+      <p>Typography ဆိုတာ စာအက္ခရာတွေကို သေချာထည့်သွင်းဖော်ပြပြီး စာဖတ်သူဖတ်ရလွယ်အောင် ဒီဇိုင်းဆွဲခြင်းအနုပညာ” လို့ခေါ်နိုင်ပါတယ်။<ul><li>Font</li>
+      <li>Size</li>
+      <li>Line length</li>
+      <li>Line spacing</li>
+      <li>Letter & word spacing</li>
+      <li>Contrast စတဲ့ အချက်တွေကို သိသိသာသာ စီမံခန့်ခွဲထားတဲ့ အနုပညာ ကို Typography လို့ခေါ်ပါတယ်။</li></ul></p>
+      <p>Issue တွေကိုဆက်မလေ့လာခင် typography ရဲ့ term နှစ်ခုကိုအရင်ရှင်းပြပါမယ်။<ul><li>Legible - စာပိုဒ်ကိုဖတ်တဲ့အခါ စာလုံးတစ်လုံးချင်းစီကို မျက်စိနဲ့အလွယ်တကူ ခွဲခြားနိုင်စွမ်းကိုဆိုလိုပါတယ်။<br>(ဥပမာ - number ဖြစ်တဲ့ "1" နဲ့ စာလုံးဖြစ်တဲ့ "I" တို့ကို သဲကွဲစွာမမြင်ရဘူးဆိုရင် legible မဖြစ်ပါဘူး)</li>
+      <li>Readable - စာပိုဒ်ကိုဖတ်တဲ့အခါ အချိန်အကြာကြီးအထိ အခက်အခဲမရှိဘဲ သက်တောင့်သက်သာဖတ်နိုင်စွမ်းကိုဆိုလိုပါတယ်။
+        <br>(line length, spacing, constract, chunking တို့အပေါ်မူတည်ပါတယ်။)</li></ul></p>
+      <h2>4.1.1 Line Length</h2>
+      <p>စာကြောင်းတစ်ကြောင်းမှာ စာလုံးမည်မျှရှိသင့်သလဲ ဆိုတဲ့ အတိုင်းအတာပါ။အများအားဖြင့် → 50–75 characters per line ဆိုတာ စံအဖြစ် သတ်မှတ်ထားပါတယ်။<br>စာလုံးအများကြီးတစ်ကြောင်းထဲမှာထည့်လိုက်ရင် ဖတ်သူမျက်စိ လွယ်ကူစွာ နောက်ကြောင်းအဆက်သွားဖို့ အခက်အခဲဖြစ်တတ်ပါတယ်။</p>
+      <h2>Line Height – Leading</h2>
+      <p>Line height ကို printing tradition ထဲမှာ leading (စာကြောင်းကြားမှာ ထည့်သည့် စာလုံးတိုင်အလွှာ) လို့ခေါ်ပါတယ်။</p><ul><li>လိုအပ်ချက်: 120% – 150% of font size → စာဖတ်သူအတွက် သက်တောင့်သက်သာ ဖြစ်စေတယ်။</li></ul>
+      <h2>Line Height – Baseline Grid</h2>
+      <p>Baseline grid ဆိုတာက စာကြောင်းအကုန်အတိုင် တူညီတဲ့ လိုင်းပေါ်မှာ အတိအကျ ကျစေဖို့ စီမံထားတဲ့ invisible grid တစ်ခုပါ။i<br>ဒီစနစ်က စာဖတ်သူမျက်စိကို တူညီစွာ စီးဆင်းနိုင်အောင် ကူညီပေးတယ်။</p>
+      <ul><li>Setting Headings on the Grid</li>
+      <p>Headings တွေကို grid ပေါ်မှာ သတ်မှတ်ရာမှာ အလွယ်ဆုံးနည်းလမ်းကတော့ CSS မှာ line-height property ကို grid height နဲ့ အချိုးတူ စာရေဖြင့် သတ်မှတ်ပေးခြင်း ဖြစ်ပါတယ်။</p>
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        p   {font-size:0.75em;       /* 16x0.75 =12 */
+            line-height:1.5em;}      /* 12*1.5=18 */
+        h1  {font-size:1.5em;        /* 16x1.5=24 */
+            line-height:1.5em;}      /* 24x1.5=36 */
+        h2  {font-size:1.125em;      /* 16x1.125=18 */
+            line-height:2em;}        /* 18x2=36 */
+        h3  {font-size:0.875em;      /* 16x0.875=14 */
+            line-height:2.6em;}      /* 14*2.6= 36 */</pre></div><br><br>
+      <li>Aligning Other Items to the Grid</li>
+      <p>စာသားတွေကို grid ပေါ်မှာ ထိန်းသိမ်းထားဖို့နည်းလမ်း ၂ မျိုးရှိပါတယ်</p>
+      <ul><li>Main body text နဲ့ တူညီတဲ့ line height သုံးခြင်း</li><li>Leading ကို grid height ၏ fraction (ဥပမာ ၂/၃) အဖြစ် သတ်မှတ်ခြင်း → ဤနည်းနဲ့ စာကြောင်းတိုင်း (ဥပမာ၊ လေးကြောင်းတိုင်း) ပြန်ပြီး grid နဲ့ တွဲမည်။ (ဒီနည်းကို incremental leading လို့ခေါ်ကြပါတယ်။”)</li></ul>
+      <div class="code-box" style="width:15cm;">
+      <pre style="margin: 0;">
+        .pull_quote {
+          font-size: 0.92em;     /* 12 x 0.92 = 11 */
+          line-height:1.64em;    /* 11 x 1.64 = 18 */
+          float:right;
+          width:100px;}
+       .pull_quote2 {
+          font-size: 0.92em;      /* 12 x 0.92 = 11 */
+          line-height: 1.2em;     /* 13 x 1.2 = 13.5 */
+          margin-top: 0.2em;
+          float:right;
+          width:100px;}</pre></div></ul></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h2>4.1.2 Relationship Between Sizes of Letter</h2>
+      <ul><li>Tracking</li>
+      <p>Tracking ဆိုတာက typographers တွေသုံးတဲ့ စကားလုံးဖြစ်ပြီး၊ စာလုံးတွေကြား အကွာအဝေးကို ဖေါ်ပြပါတယ် CSS မှာ letter-spacing property ကို အသုံးပြုပြီး စာလုံးကြား အကွာအဝေးကို ထိန်းချုပ်နိုင်ပါတယ်။</p>
+      <li>Hierarchy</li>
+      <p>Typography မှာ စာလုံးအရွယ်အစား (Font size) အဆင့်သတ်မှတ်ခြင်း ကို Hierarchy လို့ခေါ်တယ်။</p>
+      <ul><li>Headings → အရေးကြီးဆုံး အချက်အလက်</li>
+      <li>Subheadings → အနည်းအရေးပါသေးသေး သတင်းအချက်အလက်</li><li>Body text → ပုံမှန်စာသား</li></ul><p>Eg. font ratio - H1 : H2 : H3 : Body → 3 : 2 : 1.5 : 1</p><li>White Space</li>
+      <p>White space (သို့) Negative space ဆိုတာက page ပေါ်ရှိ element တွေကြား အကွာအဝေးကို ခေါ်ဆိုခြင်းဖြစ်ပြီး၊ အဖြူရောင်ဖြစ်ရန် မလိုအပ်ပါ၊ အရေးမှာ element တွေကြား gap ကို ဖော်ပြတာပဲ ဖြစ်ပါတယ်။</p>
+      <ul><li>Macro white space → page ပေါ်ရှိ လေးစားဖို့အကြီးဆုံး element တွေကြား အကွာအဝေး</li><li>Micro white space → text, headings, list items စတာတွေကြား အကွာအဝေး</li></ul>
+      <div class="code-box" style="width:23cm;">
+      <pre style="margin: 0;">
+        /* Macro White Space: large elements spacing */
+         .main-header {
+          margin: 40px 0; }     /* Large spacing between header/footer and content */
+
+        /* Headings & Tracking */
+         h1 {
+         font-size: 48px;
+         line-height: 48px;
+         letter-spacing: 2px;    /* Slightly more spacing for emphasis */
+         margin-bottom: 24px;}
+
+        /* Micro White Space: paragraphs and list items */
+         p {
+         font-size: 16px;
+         margin-bottom: 16px;     /* Paragraph spacing */
+         letter-spacing: 0.5px;}  /* Tracking for body text */
+         ul li {
+         font-size: 16px;
+         margin-bottom: 8px;}     /* Spacing between list items */
+         <div class="example" style="margin-left:30px; max-width: 70%; margin-top: 30px;">
+        <img src="images/css pic.4.1.png" style="max-height: 200px;"></div></pre></div></ul></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h2>4.1.3 Chunking & Contrast</h2>
+      <p>Chunking - Chunking ဆိုတာက စာသားတွေကို ဖတ်သူအတွက် လွယ်ကူစွာ သိရှိနိုင်အောင် သေးသေးလေး အုပ်စုအလိုက် ခွဲခြားခြင်း ဖြစ်ပါတယ်။</p><ul><li>စာကြောင်းအရှည်များ → ဖတ်ရခက် → Chunking လုပ်ရန်လို Paragraphs, lists, headings နဲ့ subheadings အတိုင်း သေးသေး chunks အဖြစ် ဖော်ပြခြင်း</li></ul>
+      <p>Contrast - Contrast ဆိုတာက စာလုံးအရွယ်, font weight, color, background color, spacing စတာတွေကြား ကွာခြားမှုဖြစ်ပါတယ်။</p>
+      <ul><li>Contrast က readability + attention အတွက် အရေးကြီး</li><li>Heading vs Body text → font size + weight contrast</li><li>Text vs Background → color contrast</li></ul>
+      <div class="example" style="margin-left:10px; max-width: 60%; margin-top: 30px;">
+      <img src="images/css pic.4.2.png" style="max-height:500px; border-radius: 6px;"></div></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>4.2 Navigation</h3>
+      <p>User တစ်ဦးဟာ website ကို သုံးစွဲရာမှာ များသောအားဖြင့် 
+      <ol><li>navigation bar မှာပေးထားတဲ့ Menu ကို အသုံးပြုပြီး</li><li>Content ထဲမှာပါတဲ့ Link တွေသုံးပြီး</li>
+      <li>အချက်အလက်တွေရဲ့ သက်ဆိုင်တဲ့ item တွေကို Search လုပ်ပြီး လမ်းကြောင်းရှာဖွေကြပါတယ်။</li></ol></p>
+      <h2>Menu</h2>
+      <p>Menu ဆိုတာဟာ စာမျက်နှာတစ်ခုထက်ပိုပြီးပါဝင်တဲ့ website တိုင်းအတွက် အဓိက အစိတ်အပိုင်းတစ်ခုဖြစ်ပါတယ်။<br>user တွေဝင်ကြည့်ချင်တဲ့ content တွေကို လမ်းညွှန်ပေးရုံမဟုတ်ဘဲ ထို menu တွေကိုကြည့်တာနဲ့ ဒီ website ဟာ ဘာလုပ်တဲ့ website လဲ ဘယ်လိုဖွဲ့စည်းထားတာလဲဆိုတာကိုပါ နားလည်စေနိုင်ပါတယ်။<br>menu ရေးတဲ့အခါမှာ သတိထားရမယ့်အချက်တွေရှိပါတယ်။</p>
+      <ol><li> Menus should be concise</li>
+      <p>→ menu တွေဟာ ဖတ်ရန်လျှင်မြန်လွယ်ကူရမည်ဖြစ်တာကြောင့် ရေးတဲ့အခါမှာ item 8 မျိုးထက်ပို၍မရေးသင့်ပါ။</p>
+      <li>Menus should have clear labels</li>
+      <p>→ Menu အမည်တွေကို user တွေအလွယ်တကူ နားလည်အောင် ရိုးရှင်းစွာရေးသင့်ပါတယ်။<br>ဥပမာ Courses ဆိုတဲ့နေရာမှာ Learning Options လိုမျိုး ရှုပ်ထွေးခက်ခဲတဲ့စကားလုံးမျိုး မသုံးသင့်ပါ။</p>
+      <li>Menus should focus on what visitors want to achieve</li>
+      <p>→ Menu content ကို ကိုယ့်အမြင်တစ်ခုတည်းမဟုတ်ပဲ user တွေဘာလိုချင်လဲဆိုတာကိုပါ ထည့်သွင်းစဥ်းစားပြီး ရေးသင့်ပါတယ်။</p>
+      <li>Menu Items Should Be Interactive</li>
+      <p>→ User တွေဟာ သူတို့ ဘယ် menu ကိုနှိပ်ချင်တာလဲဆိုတာကို ကွဲပြားစွာမြင်နိုင်အောင် item တွေ တခုနဲ့တခုပူးကပ်မနေဘဲ သင့်တော်တဲ့အကွာအဝေးရှိနေဖို့လည်းအရေးကြီးပါတယ်။</p>
+      <li>Menus should be consistent across all pages</li><p>→ Website ရဲ့ စာမျက်နှာတိုင်းမှာ Menu ရဲ့ ပုံစံ၊ အရွယ်အစား၊ နေရာ စသည်တို့က တစ်သတ်မတ်တည်းဖြစ်နေသင့်ပါတယ်။</p>
+      <li>If You Use Icons, Provide a Text Equivalent, Too</li>
+      <p>→ menu မှာ icon တစ်ခုတည်းသာအသုံးပြုထားရင် user တွေ နားမလည်ဘဲရှုပ်ထွေးသွားနိုင်တာကြောင့် icon သုံးချင်တဲ့အခါ description နဲ့အတူ တွဲရေးပေးသင့်ပါတယ်။</p></ol>
+      <h2>Link</h2>
+      <p>User တွေဟာ menu တွေ အပြင်၊ စာမျက်နှာအများစုမှာ ပါဝင်တဲ့ hyperlink တွေကို အသုံးပြုပြီးလည်း navigation  လုပ်နိုင်ပါတယ်။<br>
+      Text link နဲ့ Image as link ဆိုပြီး နှစ်မျိုးရှိပြီး ရေးနည်းကတော့ အရှေ့သင်ခန်းစာတွေမှာဖော်ပြခဲ့သလိုမျိုးပဲဖြစ်ပါတယ်။</p>
+      <h2>Search</h2>
+      <p>Navigation တွင် search bar ထားပေးခြင်းအားဖြင့် ဘယ်အချက်အလက်ကိုမဆို user များအလွယ်တကူရှာဖွေနိုင်ပါတယ်။<br>ရိုးရိုး search bar သာမက User တွေ လိုချင်သမျှ အချက်အလက်ကို ကိုယ့် website ထဲမှာပဲ Google ကနေရှာပေးမယ့် form ဖြစ်တဲ့ Google Search ကိုလည်းထည့်သွင်းနိုင်ပါတယ်။</p>
+      <div class="code-box" style="width:18cm;">
+      <pre style="margin: 0;">
+        &lt;form method="get" action="http://www.google.com/search"> 
+        &lt;input type="text" name="q" size="31" maxlength="255" value=" "/> 
+        &lt;input type="submit" value="Search"/> 
+        &lt;input type="radio" name="sitesearch" value="wrox.com"/> 
+        &lt;/form></pre></div>
+        <div class="example" style="margin-left:10px; max-width: 70%; margin-top: 30px;">
+      <img src="images/css pic.4.3.png" style="max-height:300px;"></div></div></section>
+
+    <section class="section">
+      <div style="margin-bottom: 60px;">
+      <h3>4.3 Forms</h3>
+      <p>Form ဆိုတာဟာ သုံးသူတွေကို website နဲ့ အပြန်အလှန် ဆက်ဆံနိုင်အောင် ဖန်တီးထားတဲ့ အစိတ်အပိုင်း တစ်ခုဖြစ်ပါတယ်။Website တစ်ခုမှာ Form တွေကို သုံးပြီး</p>
+      <ol><li>User တွေရဲ့ အချက်အလက်ကို စုဆောင်းခြင်း</li>
+      <p>Eg – Contact Form, Registration Form, Survey Form</p><li>အကြံပြုချက် လက်ခံခြင်း</li><p>Eg – Feedback Form, Comment Form</p><li>Services (သို့) products တွေကိုတောင်းဆိုခြင်း</li><p>Eg – Booking Form, Order Form</p><li>Search or filter content</li>
+      <p>Eg – Site Search Box, Filter Form</p></ol>
+      <h2>Before Designing the Form</h2>
+      <p>Form ကို ဖန်တီးခင်မှာ အရေးကြီးဆုံး အချက်တွေက – သင့်ရည်ရွယ်ချက်နဲ့ သုံးသူလိုအပ်ချက်ကို သတ်မှတ်ခြင်း ဖြစ်ပါတယ်။ ဒီအပိုင်းကို နက်နဲစွာရှင်းလင်းဖို့ အခြေခံနှစ်ချက် ကို သုံးရမှာဖြစ်ပါတယ်</p>
+      <ul><li>Listing Required Information First</li>
+      <p>Form တစ်ခုမှာ သုံးသူက ဘာအချက်အလက်တွေ ဖြည့်ရမယ်ဆိုတာ အစဉ်လိုက် စာရင်းထုတ်ထားရမယ်။
+      <ul><li>Login information:  Username and password</li><li>Name:  First name, last name</li><li>Land address:  Street address, city, zip code</li>
+      <li>Contact information:  E-mail address, area code, phone number</li></ul></p>
+      <li>Group Related Information</li>
+      <p>အချက်အလက်တွေကိုအုပ်စုလိုက် ခွဲခြားခြင်း ဟာ user တွေကို form ရဲ့ အစိတ်အပိုင်းများကို အလွယ်တကူ နားလည်စေပြီး ဘယ် form ကို ဘာအတွက်ဖြည့်ရမယ်ဆိုတာကို ပိုမိုထင်ရှားစေပါတယ်။<ul><li>
+      Personal Information → Name, Date of Birth, Address</li><li>Account Information → Username, Password, Confirm Password</li><li>Preferences → Newsletter Subscription, Notifications</li></ul></p></ul>
+      <h2>Designing the Form</h2>
+      <ul><li>Selecting the Right Type of Form Control</li><p>သိမ်းဆည်းမယ့် info အမျိုးအစားပေါ်မူတည်ပြီးတော့  form control တွေကိုရွေးချယ်နိုင်ပါတယ်။</p>
+      <ul><li>Text fields → Name (သို့) Address ကဲ့သို့ အသေးစိတ်အချက်အလက်များထည့်ရန်</li><li>Password fields → password ကဲ့သို့ အရေးကြီးသော များထည့်ရန်</li><li>Email fields → email format များအလိုအလျောက်ပေါ်လာရန်</li><li>Radio buttons/Checkboxes → တိုတောင်းသော option များရွေးချယ်ရန်</li><li>Select boxes (Dropdowns) → များပြားသော option များထဲမှရွေးချယ်ရန်</li></ul></ul>
+      <h2>Layout Of Forms</h2>
+      <p>Form တစ်ခုကို ရေးတဲ့အချိန်မှာ layout ဟာလည်း အရေးကြီးတဲ့အချက်တစ်ခုဖြစ်ပါတယ်။<br> layout နဲ့ပြင်ဆင်ထားမှသာ user တွေ နားလည်လွယ်၊ ဖြည့်ရလွယ်တဲ့ form ဖြစ်စေနိုင်တာကြောင့် ရေးတဲ့အခါမှာ ဂရုစိုက်သင့်တဲ့အချက်တွေရှိပါတယ်။</p>
+      <ul><li>Labeling Controls</li>
+      <p>Form layout အတွက် အရေးကြီးဆုံး ပထမအချက်က control တွေကို label ထားပေးခြင်း ဖြစ်ပါတယ်။ Control တစ်ခုချင်းစီမှာ သုံးသူတွေ ဘာအချက်အလက်ကို ထည့်သွင်းရမလဲ၊ ဘယ်နေရာမှာ ထည့်ရမလဲ ဆိုတာ ရှင်းလင်းသေချာစွာ နားလည်နိုင်ဖို့ label ထည့်ပေးထားရမယ်။<br>ဥပမာ - email ဖြည့်ရမယ့် နေရာမှာ ဘာ label မှမရေးဘဲ box အလွတ်ပဲထားထားရင် user တွေက ဘာဖြည့်ရမှန်းမသိဖြစ်တတ်တာကြောင့် box အရှေ့မှာ Email Address ဆိုတဲ့ label မျိုးရေးထားခြင်းကို ဆိုလိုပါတယ်။</p><li>Required Information</li>
+      <p>Form ဖြည့်တဲ့အခါ user တွေအနေနဲ့ optional မေးခွန်းတွေ ပါတတ်သလို မဖြစ်မနေရေးဖြည့်ရမယ့် required မေးခွန်းတွေ ပါဝင်ပါတယ်။<br>
+      → asterisk သင်္ကေတ (*) သို့မဟုတ် “(required)” ဆိုတဲ့ စာတန်းပေါ်လာအောင်လုပ်နိုင်ပါတယ်။ (field အားလုံးကို required မဖြစ်အောင်တော့ ဂရုစိုက်သင့်ပါတယ်။)</p>
+      <li>Careful Placement of Buttons</li>
+      <p>→ Webpage မှာ button တွေကို ထားတဲ့ နေရာကို အထူးသတိထားရပါမယ်။ Button တွေကို သက်ဆိုင်ရာ form အပိုင်းနဲ့ အနီးစပ်ဆုံးမှာထားသင့်ပါတယ်။<br> ဥပမာအနေနဲ့ Online shop website မှာဆို product ဝယ်ယူမယ့် customer တွေအတွက် ‘Buy’ button က page မှာ ကွက်ကွက်ကွင်းကွင်းဖြစ်နေသင့်ပါတယ်။<br>
+      → နောက်တစ်ခုက user တွေ အများဆုံးနဲ့အဓိကသုံးတတ်တဲ့ button တွေကို ထင်ရှားအောင်၊ အသုံးနည်းလောက်မယ့် တွေကို အသုံးများတဲ့ button တွေလောက်မပေါ်လွင်အောင် ပြင်ဆင်သင့်ပါတယ်။<br> ဥပမာ form တစ်ခုမှာ ‘Reset’ နဲ့ ‘Submit’ ဆိုတဲ့ button နှစ်ခု ထားရင်တော့ ‘Submit’ button က ‘Reset’ button ထက် ပိုပြီး ထင်ရှားနေရပါမယ်။</p>
+      <div class="example" style="margin-left:10px; max-width: 55%; margin-top: 30px;">
+      <img src="images/css pic.4.4.png" style="height:400px; width:500px;"></div></ul></div>
+      <h3 style="text-align: center; color: white;">End of Lecture</h3></section>
+
+    <section class="link">
+    <h3 class="section-title">Resource Link</h3>
+    <div class="box">
+    <a href="Wiley_Wrox_Beginning_HTML,_XHTML,_CSS,_and_JavaScript_Duckett.pdf">
+      <span class="icon">📂</span> Resource File
+    </a>
+  </div>
+  <div class="box" onclick="toggleFiles(this)">
+    <a href="javascript:void(0)">
+      <span class="icon">📘</span> Lecture Files
+    </a>
+    <div class="extra-files">
+      <a href="lectures/IT-22025 Chapter 7.pptx">Lecture 1 - Cascading Style Sheet</a>
+      <a href="lectures/IT-22025 Chapter 8.pptx">Lecture 2 - More Cascading Style Sheet</a>
+      <a href="lectures/IT-22025 Chapter 9.pptx">Lecture 3 - Page Layout</a>
+      <a href="lectures/IT-22025 Chapter 10.pptx">Lecture 4 - Design Issue</a>
+    </div>
+  </div>
+  <div class="box" onclick="toggleFiles(this)">
+    <a href="javascript:void(0)">
+      <span class="icon">🔗</span> Recommendation Links
+    </a>
+    <div class="extra-content">
+      <table class="first-table">
+        <tr>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Link</th>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>FreeCodeCamp</td>
+          <td><a href="https://www.youtube.com/@freecodecamp" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>W3Schools</td>
+          <td><a href="https://www.w3schools.com" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Traversy Media</td>
+          <td><a href="https://www.youtube.com/@TraversyMedia" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>MDN Docs</td>
+          <td><a href="https://developer.mozilla.org" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Net Ninja</td>
+          <td><a href="https://www.youtube.com/channel/UCW5YeuERMmlnqo4oq8vwUpg?utm_source=chatgpt.com" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Codecademy</td>
+          <td><a href="https://www.codecademy.com/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Web Dev Simplified</td>
+          <td><a href="https://www.youtube.com/c/WebDevSimplified" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Educative.io</td>
+          <td><a href="https://www.educative.io" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Academind</td>
+          <td><a href="https://www.youtube.com/c/Academind" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Khan Academy</td>
+          <td><a href="https://www.khanacademy.org/computing" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Programming with Mosh</td>
+          <td><a href="https://www.youtube.com/c/programmingwithmosh" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>Coursera</td>
+          <td><a href="https://www.coursera.org/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Design Course</td>
+          <td><a href="https://www.youtube.com/c/DesignCourse" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>CSS-Tricks</td>
+          <td><a href="https://www.css-tricks.com/" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>📺 YouTube</td>
+          <td>Kevin Powell</td>
+          <td><a href="https://www.youtube.com/c/KevinPowell" target="_blank">Visit</a></td>
+        </tr>
+        <tr>
+          <td>🌐 Website</td>
+          <td>JavaScript.info</td>
+          <td><a href="https://javascript.info/" target="_blank">Visit</a></td>
+        </tr>
+      </table>
+    </div>
+  </div></section>
+    <script>
+    function toggleFiles(box) {
+      box.classList.toggle("active");
+    }</script>
+    
+  <footer>
+    ©2024-2025 WYTU 2ndYear GroupIV Project. All rights reserved.
+  </footer>
+</body>
+</html>
